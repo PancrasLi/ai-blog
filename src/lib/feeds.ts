@@ -170,7 +170,7 @@ export function generateLlmsTxt(): string {
     ...enPosts.map(
       (post) =>
         `- [${oneLine(post.metadata.title)}](${SITE_URL}/en/posts/${post.slug}): ${
-          post.metadata.updated || post.metadata.date
+          post.metadata.date
         } · ${oneLine(post.metadata.summary)}`
     ),
     ...enTopics.map(
