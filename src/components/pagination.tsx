@@ -19,8 +19,7 @@ function getPageItems(current: number, total: number): (number | 'ellipsis')[] {
   return items;
 }
 
-const baseBtn =
-  'inline-flex h-9 min-w-9 items-center justify-center gap-1 rounded-full px-3 text-sm font-medium transition-all duration-200';
+const baseBtn = 'btn-min btn-min-secondary min-w-11 px-3 sm:min-w-9';
 
 export function Pagination({
   currentPage,
@@ -36,43 +35,38 @@ export function Pagination({
   return (
     <nav
       aria-label="分页导航"
-      className="flex items-center justify-center gap-2 pt-12 flex-wrap"
+      className="flex flex-wrap items-center justify-center gap-x-2 gap-y-2 pt-10 sm:pt-12"
     >
       {currentPage > 1 ? (
-        <Link
-          href={pageHref(currentPage - 1)}
-          className={`${baseBtn} border border-border/70 bg-card/60 text-foreground hover:border-brand/40 hover:text-brand hover:shadow-glow-sm`}
-        >
-          <ChevronLeft className="h-4 w-4" />
-          上一页
+        <Link href={pageHref(currentPage - 1)} className={baseBtn}>
+          <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+          <span className="hidden sm:inline">上一页</span>
+          <span className="sr-only sm:hidden">上一页</span>
         </Link>
       ) : (
-        <span className={`${baseBtn} border border-border/50 text-muted-foreground/50 cursor-not-allowed`}>
-          <ChevronLeft className="h-4 w-4" />
-          上一页
+        <span className={`${baseBtn} cursor-not-allowed opacity-45`} aria-disabled="true">
+          <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+          <span className="hidden sm:inline">上一页</span>
+          <span className="sr-only sm:hidden">上一页</span>
         </span>
       )}
 
-      <div className="flex items-center gap-1.5">
+      <div className="flex items-center gap-1 sm:gap-1.5">
         {items.map((item, idx) =>
           item === 'ellipsis' ? (
-            <span key={`e-${idx}`} className="px-1.5 text-muted-foreground">
+            <span key={`e-${idx}`} className="px-0.5 text-sm text-muted-foreground sm:px-1.5">
               ···
             </span>
           ) : item === currentPage ? (
             <span
               key={item}
               aria-current="page"
-              className={`${baseBtn} bg-gradient-to-r from-brand to-brand-violet text-white shadow-glow-sm`}
+              className={`${baseBtn} btn-min-active`}
             >
               {item}
             </span>
           ) : (
-            <Link
-              key={item}
-              href={pageHref(item)}
-              className={`${baseBtn} border border-border/70 bg-card/60 text-muted-foreground hover:border-brand/40 hover:text-foreground`}
-            >
+            <Link key={item} href={pageHref(item)} className={`${baseBtn} text-muted-foreground`}>
               {item}
             </Link>
           )
@@ -80,17 +74,16 @@ export function Pagination({
       </div>
 
       {currentPage < totalPages ? (
-        <Link
-          href={pageHref(currentPage + 1)}
-          className={`${baseBtn} border border-border/70 bg-card/60 text-foreground hover:border-brand/40 hover:text-brand hover:shadow-glow-sm`}
-        >
-          下一页
-          <ChevronRight className="h-4 w-4" />
+        <Link href={pageHref(currentPage + 1)} className={baseBtn}>
+          <span className="hidden sm:inline">下一页</span>
+          <span className="sr-only sm:hidden">下一页</span>
+          <ChevronRight className="h-4 w-4" aria-hidden="true" />
         </Link>
       ) : (
-        <span className={`${baseBtn} border border-border/50 text-muted-foreground/50 cursor-not-allowed`}>
-          下一页
-          <ChevronRight className="h-4 w-4" />
+        <span className={`${baseBtn} cursor-not-allowed opacity-45`} aria-disabled="true">
+          <span className="hidden sm:inline">下一页</span>
+          <span className="sr-only sm:hidden">下一页</span>
+          <ChevronRight className="h-4 w-4" aria-hidden="true" />
         </span>
       )}
     </nav>

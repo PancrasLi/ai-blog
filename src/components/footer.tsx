@@ -8,11 +8,11 @@ export function Footer() {
       {/* 顶部渐变细线 */}
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand/50 to-transparent" />
 
-      <div className="container mx-auto px-4 py-14 space-y-10">
+      <div className="container mx-auto px-4 pb-[max(3.5rem,env(safe-area-inset-bottom))] pt-14 space-y-10">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* 品牌 */}
           <div className="md:col-span-5 space-y-4">
-            <Link href="/" className="inline-flex items-center group" aria-label="inig.ai 首页">
+            <Link href="/" className="inline-flex min-h-11 items-center group sm:min-h-0" aria-label="inig.ai 首页">
               <InigLogo className="h-9 transition-transform duration-300 group-hover:scale-[1.03]" />
             </Link>
             <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
@@ -32,32 +32,32 @@ export function Footer() {
             <h3 className="text-sm font-semibold text-foreground">探索</h3>
             <ul className="space-y-2.5 text-sm text-muted-foreground">
               <li>
-                <Link href="/" className="transition-colors hover:text-brand">
+                <Link href="/" className="inline-flex min-h-11 min-w-11 items-center transition-colors hover:text-brand sm:min-h-0 sm:min-w-0">
                   最新文章
                 </Link>
               </li>
               <li>
-                <Link href="/topics" className="transition-colors hover:text-brand">
+                <Link href="/topics" className="inline-flex min-h-11 min-w-11 items-center transition-colors hover:text-brand sm:min-h-0 sm:min-w-0">
                   专题
                 </Link>
               </li>
               <li>
-                <Link href="/tags" className="transition-colors hover:text-brand">
+                <Link href="/tags" className="inline-flex min-h-11 min-w-11 items-center transition-colors hover:text-brand sm:min-h-0 sm:min-w-0">
                   全部标签
                 </Link>
               </li>
               <li>
-                <Link href="/skills" className="transition-colors hover:text-brand">
+                <Link href="/skills" className="inline-flex min-h-11 min-w-11 items-center transition-colors hover:text-brand sm:min-h-0 sm:min-w-0">
                   AI Skills
                 </Link>
               </li>
               <li>
-                <Link href="/en" hrefLang="en" className="transition-colors hover:text-brand">
+                <Link href="/en" hrefLang="en" className="inline-flex min-h-11 min-w-11 items-center transition-colors hover:text-brand sm:min-h-0 sm:min-w-0">
                   English
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="transition-colors hover:text-brand">
+                <Link href="/about" className="inline-flex min-h-11 min-w-11 items-center transition-colors hover:text-brand sm:min-h-0 sm:min-w-0">
                   博客介绍
                 </Link>
               </li>
@@ -68,12 +68,12 @@ export function Footer() {
             <h3 className="text-sm font-semibold text-foreground">栏目</h3>
             <ul className="space-y-2.5 text-sm text-muted-foreground">
               <li>
-                <Link href="/education" className="transition-colors hover:text-brand">
+                <Link href="/education" className="inline-flex min-h-11 min-w-11 items-center transition-colors hover:text-brand sm:min-h-0 sm:min-w-0">
                   教育资讯
                 </Link>
               </li>
               <li>
-                <Link href="/entertainment" className="transition-colors hover:text-brand">
+                <Link href="/entertainment" className="inline-flex min-h-11 min-w-11 items-center transition-colors hover:text-brand sm:min-h-0 sm:min-w-0">
                   H5 游戏
                 </Link>
               </li>
@@ -82,13 +82,13 @@ export function Footer() {
                   href="https://github.com/PancrasLi/ai-blog#readme"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="transition-colors hover:text-brand"
+                  className="inline-flex min-h-11 min-w-11 items-center transition-colors hover:text-brand sm:min-h-0 sm:min-w-0"
                 >
                   关于我们
                 </a>
               </li>
               <li>
-                <a href="mailto:service@inig.ai" className="transition-colors hover:text-brand">
+                <a href="mailto:service@inig.ai" className="inline-flex min-h-11 min-w-11 items-center transition-colors hover:text-brand sm:min-h-0 sm:min-w-0">
                   联系方式
                 </a>
               </li>
@@ -101,7 +101,7 @@ export function Footer() {
               {['Next.js', 'Tailwind CSS', 'Shadcn/UI', 'GitHub Pages'].map((item) => (
                 <span
                   key={item}
-                  className="rounded-full border border-border/70 bg-card/60 px-2.5 py-1 transition-colors hover:border-brand/40 hover:text-foreground"
+                  className="rounded-md border border-border/70 bg-card/60 px-2.5 py-1"
                 >
                   {item}
                 </span>

@@ -99,7 +99,7 @@ export default function EnRootLayout({
           href="/rss.xml"
           hrefLang="zh-CN"
         />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
       </head>
       <body className="min-h-screen bg-background font-sans antialiased flex flex-col">
         <JsonLd data={websiteJsonLd} />

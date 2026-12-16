@@ -83,7 +83,9 @@ export function TableOfContents({
               href={`#${h.id}`}
               onClick={variant === 'mobile' ? closeMobile : undefined}
               aria-current={active ? 'location' : undefined}
-              className={`block rounded-md py-1 pl-3 pr-2 leading-snug line-clamp-2 transition-all duration-200 ${
+              className={`flex items-center rounded-md pl-3 pr-2 leading-snug line-clamp-2 transition-all duration-200 ${
+                variant === 'mobile' ? 'min-h-11 py-2' : 'py-1'
+              } ${
                 active
                   ? 'border-l-2 border-brand bg-brand/[0.07] font-medium text-brand'
                   : 'border-l-2 border-transparent text-muted-foreground hover:border-border hover:text-foreground'
@@ -101,9 +103,9 @@ export function TableOfContents({
     return (
       <details
         ref={detailsRef}
-        className="lg:hidden mb-8 group rounded-2xl border border-border/70 bg-card/50 backdrop-blur-sm p-4 open:shadow-card"
+        className="lg:hidden mb-8 group rounded-xl border border-border bg-card/50 p-2 open:shadow-card sm:p-4"
       >
-        <summary className="flex cursor-pointer list-none items-center justify-between text-sm font-semibold text-foreground [&::-webkit-details-marker]:hidden">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between text-sm font-semibold text-foreground [&::-webkit-details-marker]:hidden">
           <span className="inline-flex items-center gap-2">
             <List className="h-4 w-4 text-brand" aria-hidden="true" />
             {t.mobileTitle}

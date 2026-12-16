@@ -39,7 +39,7 @@ export default async function PageN({ params }: Props) {
       <section className="pt-16 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+          className="btn-min btn-min-ghost btn-min-sm -ml-3"
         >
           <ArrowLeft className="h-4 w-4" />
           返回首页

@@ -58,28 +58,28 @@ export function Navbar() {
     <header
       className={`sticky top-0 z-50 w-full transition-all duration-300 ${
         scrolled
-          ? 'border-b border-border/70 glass shadow-sm shadow-black/[0.03]'
-          : 'border-b border-transparent bg-background/80 backdrop-blur-md'
+          ? 'border-b border-border/70 bg-background/95 backdrop-blur-md'
+          : 'border-b border-border/60 bg-background/90 backdrop-blur-md'
       }`}
     >
       <nav className="container mx-auto px-4 h-16 flex items-center justify-between gap-3" aria-label="主导航">
         {/* Logo */}
         <Link
           href="/"
-          className="group flex items-center rounded-lg py-1 transition-transform duration-300 hover:scale-[1.03]"
+          className="flex min-h-11 items-center rounded-lg py-1 sm:min-h-0"
           aria-label="inig.ai 首页"
         >
           <InigLogo className="h-7" />
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-0.5 rounded-full border border-border/60 bg-muted/40 p-1">
+        <div className="hidden md:flex items-center gap-1">
           {NAV_LINKS.map((link) => {
             const active = !link.external && isActive(link.href);
-            const cls = `relative inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-sm font-medium transition-all duration-200 ${
+            const cls = `inline-flex h-9 items-center gap-1 rounded-lg px-3 text-sm font-medium transition-colors duration-150 ${
               active
-                ? 'bg-background text-foreground shadow-sm'
-                : 'text-muted-foreground hover:text-foreground hover:bg-background/60'
+                ? 'bg-muted text-foreground'
+                : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'
             }`;
             return link.external ? (
               <a
@@ -107,16 +107,16 @@ export function Navbar() {
         </div>
 
         {/* Right Actions */}
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={openSearchDialog}
-            className="group inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/60 px-2.5 sm:px-3 h-9 text-sm text-muted-foreground hover:text-foreground hover:border-brand/40 hover:shadow-glow-sm transition-all duration-200"
+            className="btn-min btn-min-ghost btn-min-sm min-w-11 sm:min-w-0"
             aria-label="搜索文章"
           >
-            <Search className="h-4 w-4" />
+            <Search className="h-4 w-4" aria-hidden="true" />
             <span className="hidden sm:inline">搜索</span>
-            <kbd className="hidden lg:inline-flex items-center rounded border border-border bg-muted px-1.5 py-0.5 text-[10px] font-sans text-muted-foreground group-hover:text-foreground">
+            <kbd className="hidden items-center rounded border border-border bg-muted px-1.5 py-0.5 font-sans text-[10px] text-muted-foreground lg:inline-flex">
               ⌘K
             </kbd>
           </button>
@@ -126,13 +126,17 @@ export function Navbar() {
           <Button
             variant="ghost"
             size="icon"
-            className="md:hidden rounded-full h-9 w-9"
+            className="md:hidden"
             onClick={() => setMobileMenuOpen((v) => !v)}
             aria-label={mobileMenuOpen ? '关闭菜单' : '打开菜单'}
             aria-expanded={mobileMenuOpen}
             aria-controls="zh-mobile-menu"
           >
-            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileMenuOpen ? (
+              <X className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5" aria-hidden="true" />
+            )}
           </Button>
         </div>
       </nav>
@@ -148,7 +152,7 @@ export function Navbar() {
         <div className="container mx-auto px-4 py-3 space-y-1">
           {NAV_LINKS.map((link) => {
             const active = !link.external && isActive(link.href);
-            const cls = `flex items-center justify-between rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
+            const cls = `flex min-h-11 items-center justify-between rounded-lg px-4 py-2.5 text-sm font-medium transition-colors ${
               active ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'
             }`;
             const tabIndex = mobileMenuOpen ? 0 : -1;

@@ -55,14 +55,14 @@ export default async function TagPage({ params }: Props) {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <Link
               href="/tags"
-              className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+              className="btn-min btn-min-ghost btn-min-sm -ml-3"
             >
               <ArrowLeft className="h-4 w-4" />
               全部标签
             </Link>
             <Link
               href="/topics"
-              className="inline-flex items-center gap-1.5 text-sm text-brand transition-colors hover:text-brand-violet"
+              className="btn-min btn-min-ghost btn-min-sm -mr-3 text-brand hover:text-brand"
             >
               按专题浏览
               <ArrowRight className="h-4 w-4" />

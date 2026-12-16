@@ -88,21 +88,18 @@ export default function EnHomePage() {
           English translations of selected inig.ai articles. The full archive is published daily
           in Simplified Chinese.
         </p>
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5">
           <SearchTriggerButton label="Search articles" />
           <Link
             href="/"
             hrefLang="zh-CN"
-            className="inline-flex h-11 items-center gap-2 rounded-full border border-border/70 bg-card/60 px-4 text-sm font-medium text-foreground transition-all duration-200 hover:border-brand/40 hover:text-brand"
+            className="btn-min btn-min-secondary px-4"
           >
             <Languages className="h-4 w-4" aria-hidden="true" />
             Read in 简体中文
           </Link>
           {topics.length > 0 && (
-            <Link
-              href="/en/topics"
-              className="inline-flex h-11 items-center gap-1.5 rounded-full border border-brand/30 bg-brand/[0.07] px-4 text-sm font-medium text-brand transition-all duration-200 hover:bg-brand/15"
-            >
+            <Link href="/en/topics" className="btn-min btn-min-ghost px-4">
               Browse topics
               <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
@@ -130,12 +127,12 @@ export default function EnHomePage() {
             <h2 id="en-topics-heading" className="text-sm font-semibold uppercase tracking-wider text-muted-foreground">
               Topics
             </h2>
-            <div className="flex flex-wrap gap-2.5">
+            <div className="flex flex-wrap gap-2">
               {topics.map((topic) => (
                 <Link
                   key={topic.slug}
                   href={`/en/topics/${topic.slug}`}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card/60 px-4 py-2 text-sm text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/40 hover:text-brand"
+                  className="btn-min btn-min-secondary btn-min-chip"
                 >
                   {topicNameEn(topic)}
                 </Link>

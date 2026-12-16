@@ -33,7 +33,7 @@ export function CodeBlock({ code, language }: { code: string; language?: string 
           type="button"
           onClick={copy}
           aria-label={copied ? '已复制代码' : '复制代码'}
-          className="inline-flex items-center gap-1.5 rounded-md border border-white/10 px-2 py-1 text-xs text-gray-400 transition-colors hover:border-white/20 hover:bg-white/10 hover:text-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-[#0d1020]"
+          className="inline-flex h-11 items-center gap-1.5 rounded-lg border border-white/10 px-3 text-xs text-gray-400 transition-colors hover:border-white/20 hover:bg-white/10 hover:text-gray-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-[#0d1020] sm:h-8 sm:px-2"
         >
           {copied ? (
             <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />

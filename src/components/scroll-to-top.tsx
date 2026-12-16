@@ -46,7 +46,7 @@ export function ScrollToTop({ label = '返回顶部' }: { label?: string }) {
       title={label}
       tabIndex={isVisible ? 0 : -1}
       aria-hidden={!isVisible}
-      className={`fixed bottom-5 right-4 sm:bottom-8 sm:right-8 z-40 group h-11 w-11 sm:h-12 sm:w-12 rounded-full border border-border bg-background/80 backdrop-blur-md shadow-lg shadow-black/5 hover:border-brand/50 hover:shadow-glow-sm transition-all duration-300 ${
+      className={`btn-min btn-min-secondary fixed bottom-[max(1.25rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] sm:bottom-8 sm:right-8 z-40 h-11 w-11 min-h-0 sm:h-11 sm:w-11 rounded-full p-0 transition-all duration-300 ${
         isVisible
           ? 'opacity-100 translate-y-0 pointer-events-auto'
           : 'opacity-0 translate-y-4 pointer-events-none'
@@ -85,7 +85,7 @@ export function ScrollToTop({ label = '返回顶部' }: { label?: string }) {
           </linearGradient>
         </defs>
       </svg>
-      <ArrowUp className="relative z-10 mx-auto h-4 w-4 sm:h-5 sm:w-5 text-foreground transition-transform duration-300 group-hover:-translate-y-0.5" />
+      <ArrowUp className="relative z-10 h-4 w-4 text-foreground sm:h-5 sm:w-5" aria-hidden="true" />
     </button>
   );
 }

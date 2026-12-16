@@ -13,7 +13,7 @@ export function ThemeToggle() {
       size="icon"
       onClick={() => setTheme(resolvedTheme === 'dark' ? 'light' : 'dark')}
       aria-label="切换主题"
-      className="relative rounded-full h-9 w-9 hover:bg-muted transition-colors"
+      className="relative"
     >
       {/* 图标完全由 CSS 的 dark 类控制，首屏无需等待挂载，避免空白/闪烁 */}
       <Sun className="h-[18px] w-[18px] rotate-0 scale-100 transition-all duration-300 dark:-rotate-90 dark:scale-0" />

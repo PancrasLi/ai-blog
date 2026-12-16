@@ -207,7 +207,7 @@ export default async function PostPage({ params }: Props) {
 
       {/* 面包屑 */}
       <nav aria-label="面包屑" className="max-w-3xl mx-auto flex items-center gap-1.5 text-sm text-muted-foreground">
-        <Link href="/" className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 transition-colors hover:bg-muted hover:text-foreground">
+        <Link href="/" className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 transition-colors hover:bg-muted hover:text-foreground">
           <Home className="h-3.5 w-3.5" />
           首页
         </Link>
@@ -216,7 +216,7 @@ export default async function PostPage({ params }: Props) {
           <>
             <Link
               href={`/topics/${primaryTopic.slug}`}
-              className="truncate rounded-full px-2 py-1 transition-colors hover:bg-muted hover:text-foreground"
+              className="inline-flex min-h-11 items-center truncate rounded-lg px-2 transition-colors hover:bg-muted hover:text-foreground"
             >
               {primaryTopic.name}
             </Link>
@@ -232,27 +232,27 @@ export default async function PostPage({ params }: Props) {
           {title}
         </h1>
 
-        <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-muted-foreground">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card/60 px-3 py-1.5">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground sm:text-sm">
+          <span className="inline-flex items-center gap-1.5">
             <Calendar className="h-3.5 w-3.5 text-brand" />
             <time dateTime={date}>{formatDate(date)}</time>
           </span>
           {showUpdated && updated && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card/60 px-3 py-1.5">
+            <span className="inline-flex items-center gap-1.5">
               <RefreshCw className="h-3.5 w-3.5 text-brand" />
               最后更新：<time dateTime={updated}>{updated}</time>
             </span>
           )}
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card/60 px-3 py-1.5">
+          <span className="inline-flex items-center gap-1.5">
             <FileText className="h-3.5 w-3.5 text-brand" />
             约 {words} 字
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card/60 px-3 py-1.5">
+          <span className="inline-flex items-center gap-1.5">
             <Clock className="h-3.5 w-3.5 text-brand" />
             约 {minutes} 分钟读完
           </span>
           {tags.length > 0 && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card/60 px-3 py-1.5">
+            <span className="inline-flex items-center gap-1.5">
               <Tag className="h-3.5 w-3.5 text-brand" />
               {tags.length} 标签
             </span>
@@ -276,9 +276,9 @@ export default async function PostPage({ params }: Props) {
               <Link
                 key={topic.slug}
                 href={`/topics/${topic.slug}`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-brand-violet/30 bg-brand-violet/10 px-3 py-1 text-xs font-medium text-brand-violet transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-violet/50 hover:bg-brand-violet/15"
+                className="btn-min btn-min-chip border border-brand-violet/30 bg-brand-violet/10 text-brand-violet hover:border-brand-violet/50 hover:bg-brand-violet/15"
               >
-                <Layers className="h-3 w-3" />
+                <Layers className="h-3 w-3" aria-hidden="true" />
                 {topic.name}
               </Link>
             ))}
@@ -286,7 +286,7 @@ export default async function PostPage({ params }: Props) {
               <Link
                 key={tag}
                 href={`/tags/${encodeURIComponent(tag)}`}
-                className="inline-flex items-center rounded-full border border-brand/20 bg-brand/[0.07] px-3 py-1 text-xs font-medium text-brand transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/40 hover:bg-brand/15"
+                className="btn-min btn-min-chip border border-brand/20 bg-brand/[0.07] text-brand hover:border-brand/40 hover:bg-brand/15"
               >
                 #{tag}
               </Link>
@@ -297,7 +297,7 @@ export default async function PostPage({ params }: Props) {
               <Link
                 href={`/en/posts/${post.slug}`}
                 hrefLang="en"
-                className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card/60 px-3 py-1.5 text-xs font-medium text-foreground transition-all duration-200 hover:border-brand/40 hover:text-brand"
+                className="btn-min btn-min-secondary btn-min-sm"
               >
                 <Globe className="h-3.5 w-3.5" />
                 English
@@ -439,7 +439,7 @@ export default async function PostPage({ params }: Props) {
               </h2>
               <Link
                 href={`/topics/${topics[0].slug}`}
-                className="inline-flex items-center gap-1 text-sm text-brand transition-colors hover:text-brand-violet"
+                className="btn-min btn-min-ghost btn-min-sm -mr-3 text-brand hover:text-brand"
               >
                 {topics[0].name}
                 <ArrowRight className="h-3.5 w-3.5" />
@@ -471,7 +471,7 @@ export default async function PostPage({ params }: Props) {
       <div className="flex justify-center max-w-3xl mx-auto py-4">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/60 px-5 py-2.5 text-sm font-medium text-foreground transition-all duration-200 hover:border-brand/40 hover:shadow-glow-sm"
+          className="btn-min btn-min-secondary px-5"
         >
           <ArrowLeft className="h-4 w-4" />
           返回所有文章

@@ -52,8 +52,7 @@ export function ShareActions({
     }
   };
 
-  const btn =
-    'inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card/60 px-3 py-1.5 text-xs text-muted-foreground transition-all duration-200 hover:border-brand/40 hover:text-foreground hover:shadow-glow-sm';
+  const btn = 'btn-min btn-min-secondary btn-min-sm';
 
   return (
     <div className="flex items-center gap-2">

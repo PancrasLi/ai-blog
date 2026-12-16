@@ -208,7 +208,7 @@ export default async function EnPostPage({ params }: Props) {
       <nav aria-label="Breadcrumb" className="max-w-3xl mx-auto flex items-center gap-1.5 text-sm text-muted-foreground">
         <Link
           href="/en"
-          className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 transition-colors hover:bg-muted hover:text-foreground"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 transition-colors hover:bg-muted hover:text-foreground"
         >
           <Home className="h-3.5 w-3.5" />
           Home
@@ -222,27 +222,27 @@ export default async function EnPostPage({ params }: Props) {
           {title}
         </h1>
 
-        <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-muted-foreground">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card/60 px-3 py-1.5">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground sm:text-sm">
+          <span className="inline-flex items-center gap-1.5">
             <Calendar className="h-3.5 w-3.5 text-brand" />
             <time dateTime={date}>{formatEnDate(date)}</time>
           </span>
           {showUpdated && updated && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card/60 px-3 py-1.5">
+            <span className="inline-flex items-center gap-1.5">
               <RefreshCw className="h-3.5 w-3.5 text-brand" />
               Last updated: <time dateTime={updated}>{formatEnDate(updated)}</time>
             </span>
           )}
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card/60 px-3 py-1.5">
+          <span className="inline-flex items-center gap-1.5">
             <FileText className="h-3.5 w-3.5 text-brand" />
             {words} words
           </span>
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card/60 px-3 py-1.5">
+          <span className="inline-flex items-center gap-1.5">
             <Clock className="h-3.5 w-3.5 text-brand" />
             {minutes} min read
           </span>
           {tags.length > 0 && (
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card/60 px-3 py-1.5">
+            <span className="inline-flex items-center gap-1.5">
               <Tag className="h-3.5 w-3.5 text-brand" />
               {tags.length} tags
             </span>
@@ -264,16 +264,16 @@ export default async function EnPostPage({ params }: Props) {
             <Link
               key={topic.slug}
               href={`/en/topics/${topic.slug}`}
-              className="inline-flex items-center gap-1.5 rounded-full border border-brand-violet/30 bg-brand-violet/10 px-3 py-1 text-xs font-medium text-brand-violet transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-violet/50 hover:bg-brand-violet/15"
+              className="btn-min btn-min-chip border border-brand-violet/30 bg-brand-violet/10 text-brand-violet hover:border-brand-violet/50 hover:bg-brand-violet/15"
             >
-              <Layers className="h-3 w-3" />
+              <Layers className="h-3 w-3" aria-hidden="true" />
               {topicNameEn(topic)}
             </Link>
           ))}
           {tags.map((tag) => (
             <span
               key={tag}
-              className="inline-flex items-center rounded-full border border-brand/20 bg-brand/[0.07] px-3 py-1 text-xs font-medium text-brand"
+              className="inline-flex min-h-9 items-center rounded-lg border border-brand/20 bg-brand/[0.07] px-3 text-xs font-medium text-brand sm:min-h-8"
             >
               #{tag}
             </span>
@@ -282,7 +282,7 @@ export default async function EnPostPage({ params }: Props) {
             <Link
               href={zhPath}
               hrefLang="zh-CN"
-              className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card/60 px-3 py-1 text-xs font-medium text-foreground transition-all duration-200 hover:border-brand/40 hover:text-brand"
+              className="btn-min btn-min-secondary btn-min-sm"
             >
               <Languages className="h-3 w-3" />
               中文版
@@ -402,7 +402,7 @@ export default async function EnPostPage({ params }: Props) {
       <div className="flex justify-center max-w-3xl mx-auto py-4">
         <Link
           href="/en"
-          className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/60 px-5 py-2.5 text-sm font-medium text-foreground transition-all duration-200 hover:border-brand/40 hover:shadow-glow-sm"
+          className="btn-min btn-min-secondary px-5"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to all articles

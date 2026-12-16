@@ -60,11 +60,11 @@ export default async function GamePage({ params }: PageProps) {
         <div className="mx-auto flex w-full max-w-7xl items-center justify-between gap-3">
           <div className="min-w-0 flex-1">
             <nav aria-label="面包屑" className="mb-1 flex items-center gap-1.5 text-xs text-muted-foreground">
-              <Link href="/" className="transition-colors hover:text-foreground">
+              <Link href="/" className="-ml-2 inline-flex min-h-11 min-w-11 items-center justify-center px-1 transition-colors hover:text-foreground">
                 首页
               </Link>
               <span aria-hidden="true">/</span>
-              <Link href="/entertainment" className="transition-colors hover:text-foreground">
+              <Link href="/entertainment" className="inline-flex min-h-11 items-center px-1 transition-colors hover:text-foreground">
                 H5 游戏
               </Link>
               <span aria-hidden="true">/</span>
@@ -75,7 +75,7 @@ export default async function GamePage({ params }: PageProps) {
           </div>
           <Link
             href="/entertainment"
-            className="ml-2 inline-flex shrink-0 items-center gap-1.5 rounded-full border border-border/70 bg-card/60 px-3 py-1.5 text-sm text-muted-foreground transition-all duration-200 hover:border-brand/40 hover:text-foreground"
+            className="btn-min btn-min-secondary btn-min-sm ml-2 shrink-0"
           >
             ← 返回
           </Link>
@@ -161,7 +161,7 @@ export default async function GamePage({ params }: PageProps) {
           <div className="flex-shrink-0">
             <Link
               href="/entertainment"
-              className="block w-full rounded-xl border border-border/70 bg-card/60 px-4 py-2 text-center text-sm font-medium text-foreground transition-colors hover:border-brand/40 hover:text-brand"
+              className="btn-min btn-min-secondary w-full"
             >
               返回游戏列表
             </Link>

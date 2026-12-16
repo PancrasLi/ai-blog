@@ -42,7 +42,7 @@ function useCountUp(target: number, duration = 1100) {
 function Stat({ value, label }: { value: number; label: string }) {
   const display = useCountUp(value);
   return (
-    <div className="relative rounded-2xl border border-border/70 bg-card/50 px-4 py-4 backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-glow-sm">
+    <div className="relative rounded-xl border border-border/70 bg-card/50 px-4 py-4 backdrop-blur-sm transition-colors duration-200 hover:border-border">
       <p className="text-2xl sm:text-3xl font-bold tracking-tight text-gradient">{display}</p>
       <p className="mt-1 text-xs sm:text-sm text-muted-foreground">{label}</p>
     </div>
@@ -88,22 +88,19 @@ export function Hero({ postCount, tagCount, dayCount, tags }: HeroProps) {
         </div>
 
         {/* 行动按钮 */}
-        <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row animate-fade-up [animation-delay:240ms]">
-          <Link
-            href="#articles"
-            className="group inline-flex h-11 items-center gap-2 rounded-full bg-gradient-to-r from-brand via-brand-violet to-brand-cyan bg-[length:200%_auto] px-7 text-sm font-medium text-white shadow-glow transition-all duration-300 hover:bg-right hover:shadow-glow"
-          >
+        <div className="mt-10 flex flex-col items-stretch sm:items-center justify-center gap-2.5 sm:flex-row animate-fade-up [animation-delay:240ms]">
+          <Link href="#articles" className="btn-min btn-min-primary px-6">
             开始浏览
-            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </Link>
           <button
             type="button"
             onClick={openSearchDialog}
-            className="inline-flex h-11 items-center gap-2 rounded-full border border-border/80 bg-card/60 px-6 text-sm font-medium text-foreground backdrop-blur-sm transition-all duration-200 hover:border-brand/40 hover:shadow-glow-sm"
+            className="btn-min btn-min-secondary px-5"
           >
-            <Search className="h-4 w-4 text-muted-foreground" />
+            <Search className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
             搜索文章
-            <kbd className="ml-1 rounded border border-border bg-muted px-1.5 py-0.5 text-[10px] font-sans text-muted-foreground">
+            <kbd className="ml-1 hidden rounded border border-border bg-muted px-1.5 py-0.5 font-sans text-[10px] text-muted-foreground sm:inline-flex">
               ⌘K
             </kbd>
           </button>
@@ -111,10 +108,10 @@ export function Hero({ postCount, tagCount, dayCount, tags }: HeroProps) {
             href="https://github.com/PancrasLi/ai-blog"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex h-11 items-center gap-1.5 rounded-full border border-transparent px-5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+            className="btn-min btn-min-ghost"
           >
             查看源码
-            <ExternalLink className="h-3.5 w-3.5" />
+            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
           </a>
         </div>
 
@@ -133,10 +130,10 @@ export function Hero({ postCount, tagCount, dayCount, tags }: HeroProps) {
               <Link
                 key={tag}
                 href={`/tags/${encodeURIComponent(tag)}`}
-                className="group inline-flex items-center gap-1 rounded-full border border-border/70 bg-card/50 px-3 py-1 text-xs text-muted-foreground backdrop-blur-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/40 hover:text-foreground"
+                className="btn-min btn-min-secondary btn-min-chip"
               >
                 #{tag}
-                <span className="text-[10px] text-muted-foreground/70 group-hover:text-brand">{count}</span>
+                <span className="text-[11px] text-muted-foreground">{count}</span>
               </Link>
             ))}
           </div>
@@ -145,9 +142,9 @@ export function Hero({ postCount, tagCount, dayCount, tags }: HeroProps) {
         <a
           href="#articles"
           aria-label="滚动到文章列表"
-          className="mx-auto mt-14 inline-flex h-10 w-10 items-center justify-center rounded-full border border-border/70 bg-card/50 text-muted-foreground backdrop-blur-sm transition-colors hover:text-foreground animate-float-down"
+          className="btn-min btn-min-secondary btn-min-icon animate-float-down mx-auto mt-14"
         >
-          <ArrowDown className="h-4 w-4" />
+          <ArrowDown className="h-4 w-4" aria-hidden="true" />
         </a>
       </div>
     </section>

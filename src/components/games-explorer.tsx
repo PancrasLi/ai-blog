@@ -85,14 +85,14 @@ export function GamesExplorer({ games }: { games: Game[] }) {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="搜索游戏名称、描述或标签…"
               aria-label="搜索游戏"
-              className="h-11 w-full rounded-full border border-border/70 bg-background/60 pl-10 pr-9 text-sm text-foreground placeholder:text-muted-foreground transition-all focus:border-purple-500/50 focus:outline-none focus:ring-2 focus:ring-purple-500/20 [&::-webkit-search-cancel-button]:hidden"
+              className="h-11 w-full rounded-lg border border-border bg-card pl-10 pr-11 text-base text-foreground placeholder:text-muted-foreground transition-colors focus:border-brand/60 focus:outline-none focus:ring-2 focus:ring-brand/20 sm:text-sm [&::-webkit-search-cancel-button]:hidden"
             />
             {query && (
               <button
                 type="button"
                 onClick={() => setQuery('')}
                 aria-label="清除搜索"
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               >
                 <X className="h-3.5 w-3.5" aria-hidden="true" />
               </button>
@@ -111,11 +111,8 @@ export function GamesExplorer({ games }: { games: Game[] }) {
               type="button"
               onClick={() => setDifficulty(item.key)}
               aria-pressed={difficulty === item.key}
-              className={`rounded-full border px-3 py-1 text-xs font-medium transition-all duration-200 ${
-                difficulty === item.key
-                  ? 'border-purple-500/50 bg-purple-500/15 text-purple-600 dark:text-purple-300'
-                  : 'border-border/70 bg-background/60 text-muted-foreground hover:border-purple-500/40 hover:text-foreground'
-              }`}
+              className="btn-min btn-min-chip"
+
             >
               {item.label}
             </button>
@@ -131,11 +128,7 @@ export function GamesExplorer({ games }: { games: Game[] }) {
                 type="button"
                 onClick={() => setTag(item)}
                 aria-pressed={tag === item}
-                className={`rounded-full border px-3 py-1 text-xs font-medium transition-all duration-200 ${
-                  tag === item
-                    ? 'border-purple-500/50 bg-purple-500/15 text-purple-600 dark:text-purple-300'
-                    : 'border-border/70 bg-background/60 text-muted-foreground hover:border-purple-500/40 hover:text-foreground'
-                }`}
+                className="btn-min btn-min-chip"
               >
                 {item === 'all' ? '全部' : item}
               </button>
@@ -237,7 +230,7 @@ export function GamesExplorer({ games }: { games: Game[] }) {
           <button
             type="button"
             onClick={reset}
-            className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-background/60 px-4 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-purple-500/40 hover:text-purple-600 dark:hover:text-purple-400"
+            className="btn-min btn-min-secondary btn-min-sm mt-4"
           >
             清除筛选
           </button>

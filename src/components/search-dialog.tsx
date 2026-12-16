@@ -234,7 +234,7 @@ export function SearchDialog({
 
   return (
     <div
-      className="fixed inset-0 z-[80] flex items-start justify-center px-4 pt-[12vh] sm:pt-[16vh]"
+      className="fixed inset-0 z-[80] flex items-start justify-center px-3 pt-[max(10vh,env(safe-area-inset-top))] sm:px-4 sm:pt-[16vh]"
       role="dialog"
       aria-modal="true"
       aria-label={t.dialogLabel}
@@ -260,7 +260,7 @@ export function SearchDialog({
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={onInputKeyDown}
             placeholder={t.placeholder}
-            className="h-14 w-full bg-transparent text-sm text-foreground placeholder:text-muted-foreground focus:outline-none"
+            className="h-14 w-full bg-transparent text-base text-foreground placeholder:text-muted-foreground focus:outline-none sm:text-sm"
             aria-label={t.inputLabel}
             role="combobox"
             aria-expanded="true"
@@ -280,7 +280,7 @@ export function SearchDialog({
                 setQuery('');
                 inputRef.current?.focus();
               }}
-              className="rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
               aria-label={t.clear}
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
@@ -289,7 +289,7 @@ export function SearchDialog({
           <button
             type="button"
             onClick={close}
-            className="rounded-md p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             aria-label={t.close}
           >
             <X className="h-4 w-4" aria-hidden="true" />
@@ -371,7 +371,7 @@ export function SearchDialog({
                   setQuery('');
                   inputRef.current?.focus();
                 }}
-                className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-background/60 px-4 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-brand/40 hover:text-brand"
+                className="btn-min btn-min-secondary btn-min-sm mt-4"
               >
                 {t.clear}
               </button>

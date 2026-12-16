@@ -124,7 +124,7 @@ export default async function EnTopicPage({ params }: Props) {
         <nav aria-label="Breadcrumb" className="flex items-center gap-1.5 text-sm text-muted-foreground">
           <Link
             href="/en"
-            className="inline-flex items-center gap-1.5 rounded-full px-2 py-1 transition-colors hover:bg-muted hover:text-foreground"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg px-2 transition-colors hover:bg-muted hover:text-foreground"
           >
             <Home className="h-4 w-4" />
             Home
@@ -132,7 +132,7 @@ export default async function EnTopicPage({ params }: Props) {
           <span className="text-muted-foreground/50">/</span>
           <Link
             href="/en/topics"
-            className="rounded-full px-2 py-1 transition-colors hover:bg-muted hover:text-foreground"
+            className="inline-flex min-h-11 items-center rounded-lg px-2 transition-colors hover:bg-muted hover:text-foreground"
           >
             Topics
           </Link>
@@ -184,15 +184,15 @@ export default async function EnTopicPage({ params }: Props) {
               <Link
                 key={item.slug}
                 href={`/en/topics/${item.slug}`}
-                className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card/60 px-4 py-2 text-sm text-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/40 hover:text-brand"
+                className="btn-min btn-min-secondary btn-min-chip"
               >
                 {topicNameEn(item)}
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             ))}
             <Link
               href="/en/topics"
-              className="inline-flex items-center gap-1.5 rounded-full border border-brand/30 bg-brand/[0.07] px-4 py-2 text-sm text-brand transition-all duration-200 hover:-translate-y-0.5 hover:bg-brand/15"
+              className="btn-min btn-min-chip btn-min-active"
             >
               All topics
               <ArrowRight className="h-3.5 w-3.5" />

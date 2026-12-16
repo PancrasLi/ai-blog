@@ -85,7 +85,7 @@ export default function RootLayout({
           title="inig.ai RSS"
           href="/rss.xml"
         />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
       </head>
       <body className="min-h-screen bg-background font-sans antialiased flex flex-col">
         <JsonLd data={websiteJsonLd} />

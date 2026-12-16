@@ -119,14 +119,14 @@ export default function SkillsPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             aria-label="搜索技能"
-            className="h-12 w-full rounded-2xl border border-border/70 bg-card/60 pl-11 pr-10 text-sm text-foreground placeholder:text-muted-foreground backdrop-blur-sm transition-all focus:border-brand/50 focus:outline-none focus:ring-2 focus:ring-brand/20"
+            className="h-12 w-full rounded-lg border border-border bg-card pl-11 pr-12 text-base text-foreground placeholder:text-muted-foreground transition-colors focus:border-brand/60 focus:outline-none focus:ring-2 focus:ring-brand/20 sm:text-sm"
           />
           {searchQuery && (
             <button
               type="button"
               onClick={() => setSearchQuery('')}
               aria-label="清空搜索"
-              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1.5 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
               <X className="h-4 w-4" />
             </button>
@@ -138,11 +138,8 @@ export default function SkillsPage() {
           <button
             type="button"
             onClick={() => setSelectedCategory(null)}
-            className={`rounded-full px-4 py-2 text-sm font-medium transition-all duration-200 ${
-              selectedCategory === null
-                ? 'bg-gradient-to-r from-brand to-brand-violet text-white shadow-glow-sm'
-                : 'border border-border/70 bg-card/60 text-muted-foreground hover:border-brand/40 hover:text-foreground'
-            }`}
+            aria-pressed={selectedCategory === null}
+            className="btn-min btn-min-chip"
           >
             全部技能
           </button>
@@ -151,11 +148,8 @@ export default function SkillsPage() {
               type="button"
               key={category}
               onClick={() => setSelectedCategory(category)}
-              className={`rounded-full px-4 py-2 text-sm font-medium transition-all duration-200 ${
-                selectedCategory === category
-                  ? 'bg-gradient-to-r from-brand to-brand-violet text-white shadow-glow-sm'
-                  : 'border border-border/70 bg-card/60 text-muted-foreground hover:-translate-y-0.5 hover:border-brand/40 hover:text-foreground'
-              }`}
+              aria-pressed={selectedCategory === category}
+              className="btn-min btn-min-chip"
             >
               {category}
             </button>
@@ -176,7 +170,7 @@ export default function SkillsPage() {
                 setSearchQuery('');
                 setSelectedCategory(null);
               }}
-              className="transition-colors hover:text-brand"
+              className="btn-min btn-min-ghost btn-min-sm -mr-3"
             >
               重置筛选
             </button>
@@ -208,7 +202,7 @@ export default function SkillsPage() {
                 setSearchQuery('');
                 setSelectedCategory(null);
               }}
-              className="mt-4 rounded-full border border-border/70 px-4 py-2 text-sm font-medium text-foreground transition-colors hover:border-brand/40 hover:text-brand"
+              className="btn-min btn-min-secondary mt-4"
             >
               重置筛选
             </button>

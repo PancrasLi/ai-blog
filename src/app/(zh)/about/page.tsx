@@ -313,13 +313,13 @@ export default function AboutPage() {
           <div className="space-y-3">
             <div className="flex items-center gap-4">
               <span className="font-semibold text-muted-foreground">邮箱：</span>
-              <a href="mailto:service@inig.ai" className="text-foreground hover:text-muted-foreground transition-colors duration-200">
+              <a href="mailto:service@inig.ai" className="inline-flex min-h-11 items-center text-foreground hover:text-muted-foreground transition-colors duration-200">
                 service@inig.ai
               </a>
             </div>
             <div className="flex items-center gap-4">
               <span className="font-semibold text-muted-foreground">官网：</span>
-              <a href="https://www.inig.ai" target="_blank" rel="noopener noreferrer" className="text-foreground hover:text-muted-foreground transition-colors duration-200">
+              <a href="https://www.inig.ai" target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-foreground hover:text-muted-foreground transition-colors duration-200">
                 www.inig.ai
               </a>
             </div>

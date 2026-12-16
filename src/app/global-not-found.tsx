@@ -22,17 +22,10 @@ export default function GlobalNotFound() {
             The page you are looking for does not exist or has been moved.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-            <Link
-              href="/"
-              className="inline-flex items-center rounded-full border border-border/70 bg-card/60 px-5 py-2.5 text-sm font-medium text-foreground transition-colors hover:border-brand/40 hover:text-brand"
-            >
+            <Link href="/" className="btn-min btn-min-primary">
               返回中文首页
             </Link>
-            <Link
-              href="/en"
-              hrefLang="en"
-              className="inline-flex items-center rounded-full border border-brand/30 bg-brand/[0.07] px-5 py-2.5 text-sm font-medium text-brand transition-colors hover:bg-brand/15"
-            >
+            <Link href="/en" hrefLang="en" className="btn-min btn-min-secondary">
               English home
             </Link>
           </div>

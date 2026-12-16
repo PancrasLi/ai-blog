@@ -36,7 +36,7 @@ export function BlogIndex({
             </div>
             <Link
               href="/tags"
-              className="inline-flex w-fit items-center gap-1.5 rounded-full border border-border/70 bg-card/60 px-4 py-2 text-sm text-muted-foreground transition-all duration-200 hover:border-brand/40 hover:text-foreground hover:shadow-glow-sm"
+              className="btn-min btn-min-secondary w-fit px-4 text-muted-foreground"
             >
               <Hash className="h-4 w-4 text-brand" />
               浏览全部标签

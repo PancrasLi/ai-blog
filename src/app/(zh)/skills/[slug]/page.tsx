@@ -148,7 +148,7 @@ export default async function SkillDetailPage({
           <div className="flex items-center justify-between">
             <Link
               href="/skills"
-              className="inline-flex items-center gap-2 text-sm font-medium text-gray-700 hover:text-gray-900 dark:text-gray-300 dark:hover:text-white"
+              className="btn-min btn-min-secondary btn-min-sm"
             >
               <svg className="h-4 w-4" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6 1.41-1.41z" />

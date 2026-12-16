@@ -43,7 +43,7 @@ export default function EntertainmentPage() {
         <div className="mt-10 text-center">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            className="btn-min btn-min-ghost btn-min-sm"
           >
             ← 返回博客首页
           </Link>

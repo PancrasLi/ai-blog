@@ -111,20 +111,20 @@ export default function SkillLanguageTabs({
         <div className="mb-8 flex items-center gap-1 rounded-lg border border-gray-200 bg-gray-50 p-1 dark:border-gray-800 dark:bg-gray-900 w-fit">
           <button
             onClick={() => setLang('zh')}
-            className={`rounded-md px-4 py-1.5 text-sm font-medium transition-colors ${
+            className={`inline-flex h-10 items-center rounded-md px-4 text-sm font-medium transition-colors sm:h-8 ${
               lang === 'zh'
-                ? 'bg-white text-gray-900 shadow-sm dark:bg-gray-800 dark:text-white'
-                : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'
+                ? 'bg-background text-foreground'
+                : 'text-muted-foreground hover:text-foreground'
             }`}
           >
             中文
           </button>
           <button
             onClick={() => setLang('en')}
-            className={`rounded-md px-4 py-1.5 text-sm font-medium transition-colors ${
+            className={`inline-flex h-10 items-center rounded-md px-4 text-sm font-medium transition-colors sm:h-8 ${
               lang === 'en'
-                ? 'bg-white text-gray-900 shadow-sm dark:bg-gray-800 dark:text-white'
-                : 'text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200'
+                ? 'bg-background text-foreground'
+                : 'text-muted-foreground hover:text-foreground'
             }`}
           >
             English

@@ -35,14 +35,14 @@ export function TagCloud({ tags }: { tags: { tag: string; count: number }[] }) {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="筛选标签…"
             aria-label="筛选标签"
-            className="h-11 w-full rounded-full border border-border/70 bg-card/60 pl-10 pr-9 text-sm text-foreground placeholder:text-muted-foreground backdrop-blur-sm transition-all focus:border-brand/50 focus:outline-none focus:ring-2 focus:ring-brand/20 [&::-webkit-search-cancel-button]:hidden"
+            className="h-11 w-full rounded-lg border border-border bg-card pl-10 pr-11 text-base text-foreground placeholder:text-muted-foreground transition-colors focus:border-brand/60 focus:outline-none focus:ring-2 focus:ring-brand/20 sm:text-sm [&::-webkit-search-cancel-button]:hidden"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery('')}
               aria-label="清除筛选"
-              className="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+              className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
             </button>
@@ -50,7 +50,7 @@ export function TagCloud({ tags }: { tags: { tag: string; count: number }[] }) {
         </div>
 
         <div
-          className="inline-flex items-center gap-0.5 rounded-full border border-border/60 bg-muted/40 p-1"
+          className="inline-flex items-center gap-0.5 rounded-lg border border-border bg-muted/40 p-0.5"
           role="group"
           aria-label="标签排序"
         >
@@ -65,9 +65,9 @@ export function TagCloud({ tags }: { tags: { tag: string; count: number }[] }) {
               type="button"
               onClick={() => setSort(item.key)}
               aria-pressed={sort === item.key}
-              className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
+              className={`inline-flex h-11 items-center rounded-md px-3 text-sm font-medium transition-colors sm:h-8 sm:text-xs ${
                 sort === item.key
-                  ? 'bg-background text-foreground shadow-sm'
+                  ? 'bg-background text-foreground'
                   : 'text-muted-foreground hover:text-foreground'
               }`}
             >
@@ -92,10 +92,10 @@ export function TagCloud({ tags }: { tags: { tag: string; count: number }[] }) {
                 key={tag}
                 href={`/tags/${encodeURIComponent(tag)}`}
                 style={{ animationDelay: `${Math.min(index, 24) * 20}ms` }}
-                className={`group inline-flex animate-fade-up items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-glow-sm ${
+                className={`btn-min btn-min-chip gap-1 animate-fade-up border ${
                   weight > 0.55
-                    ? 'border-brand/30 bg-brand/10 font-medium text-brand'
-                    : 'border-border/70 bg-card/60 text-foreground hover:text-brand'
+                    ? 'border-brand/30 bg-brand/10 font-medium text-brand hover:border-brand/50'
+                    : 'border-border bg-card text-foreground hover:border-brand/40 hover:text-brand'
                 }`}
               >
                 <Hash
@@ -118,7 +118,7 @@ export function TagCloud({ tags }: { tags: { tag: string; count: number }[] }) {
           <button
             type="button"
             onClick={() => setQuery('')}
-            className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-background/60 px-4 py-1.5 text-xs font-medium text-foreground transition-colors hover:border-brand/40 hover:text-brand"
+            className="btn-min btn-min-secondary btn-min-sm mt-4"
           >
             清除筛选
           </button>
