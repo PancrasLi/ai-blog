@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>墨线滚球 - Ink Line Roller</title>
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+        width: 100%;
+        min-height: 100%;
+        font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', sans-serif;
+        background: radial-gradient(circle at 20% 10%, #1b2440 0%, #0a0e1a 55%, #05070d 100%);
+        color: #e6f1ff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+        overflow-x: hidden;
+    }
+    .wrap {
+        width: min(96vw, 860px);
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .hud {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        background: rgba(20, 32, 56, 0.75);
+        border: 1px solid rgba(90, 200, 255, 0.22);
+        border-radius: 12px;
+        padding: 8px 12px;
+        font-size: 14px;
+    }
+    .hud .item { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+    .hud .label { color: #7f95b8; font-size: 12px; }
+    .hud .val { color: #6ee7ff; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .hud .val.gold { color: #ffd166; }
+    .ink-box { flex: 1 1 140px; min-width: 120px; display: flex; align-items: center; gap: 6px; }
+    .ink-track {
+        flex: 1;
+        height: 10px;
+        border-radius: 6px;
+        background: rgba(110, 231, 255, 0.12);
+        overflow: hidden;
+        border: 1px solid rgba(110, 231, 255, 0.25);
+    }
+    .ink-fill {
+        height: 100%;
+        width: 100%;
+        background: linear-gradient(90deg, #22d3ee, #818cf8);
+        border-radius: 6px;
+        transition: width 0.08s linear;
+    }
+    .ink-fill.low { background: linear-gradient(90deg, #f97316, #ef4444); }
+    .stage {
+        position: relative;
+        width: 100%;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid rgba(110, 231, 255, 0.25);
+        box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), inset 0 0 60px rgba(56, 189, 248, 0.05);
+        background: #0a0f1c;
+        touch-action: none;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+    canvas {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 4 / 3;
+        touch-action: none;
+        cursor: crosshair;
+    }
+    .overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 12px;
+        padding: 18px;
+        background: rgba(5, 10, 22, 0.78);
+        backdrop-filter: blur(6px);
+        -webkit-backdrop-filter: blur(6px);
+        z-index: 5;
+        transition: opacity 0.2s ease;
+    }
+    .overlay.hidden { opacity: 0; pointer-events: none; }
+    .overlay h2 {
+        font-size: clamp(20px, 4.2vw, 32px);
+        color: #6ee7ff;
+        text-shadow: 0 0 18px rgba(110, 231, 255, 0.45);
+        letter-spacing: 1px;
+    }
+    .overlay p {
+        font-size: clamp(12px, 2.4vw, 15px);
+        color: #a9bdd9;
+        line-height: 1.7;
+        max-width: 560px;
+    }
+    .overlay .big {
+        font-size: clamp(26px, 6vw, 44px);
+        font-weight: 800;
+        color: #ffd166;
+        font-variant-numeric: tabular-nums;
+        text-shadow: 0 0 20px rgba(255, 209, 102, 0.35);
+    }
+    .btn {
+        appearance: none;
+        border: none;
+        border-radius: 10px;
+        padding: 10px 24px;
+        font-size: clamp(14px, 2.6vw, 16px);
+        font-weight: 700;
+        color: #04121f;
+        background: linear-gradient(135deg, #67e8f9, #818cf8);
+        box-shadow: 0 6px 20px rgba(103, 232, 249, 0.35);
+        cursor: pointer;
+        transition: transform 0.1s ease, filter 0.1s ease;
+        touch-action: manipulation;
+    }
+    .btn:hover { filter: brightness(1.08); }
+    .btn:active { transform: scale(0.96); }
+    .btn.ghost {
+        background: rgba(110, 231, 255, 0.12);
+        color: #a5f3fc;
+        border: 1px solid rgba(110, 231, 255, 0.35);
+        box-shadow: none;
+    }
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+    .controls {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .controls .btn { padding: 8px 16px; font-size: 13px; }
+    .tips {
+        text-align: center;
+        font-size: 12px;
+        color: #6f86a8;
+        line-height: 1.6;
+    }
+    @media (max-width: 520px) {
+        .hud { font-size: 12px; padding: 6px 8px; gap: 8px; }
+        .hud .label { font-size: 10px; }
+    }
+</style>
+</head>
+<body>
+<div class="wrap">
+    <div class="hud">
+        <div class="item"><span class="label">关卡</span><span class="val" id="hudLevel">1/5</span></div>
+        <div class="item"><span class="label">分数</span><span class="val" id="hudScore">0</span></div>
+        <div class="item"><span class="label">最高</span><span class="val gold" id="hudBest">0</span></div>
+        <div class="ink-box">
+            <span class="label">墨量</span>
+            <div class="ink-track"><div class="ink-fill" id="inkFill"></div></div>
+        </div>
+    </div>
+    <div class="stage" id="stage">
+        <canvas id="game" width="800" height="600"></canvas>
+        <div class="overlay" id="startOverlay">
+            <h2>🖋️ 墨线滚球</h2>
+            <p>用限量墨水手绘墨线，搭出斜坡与轨道，让小球在重力下滚过平台、收集星星，抵达发光的传送门。<br>鼠标 / 手指拖动即可画线；键盘方向键移动笔尖、按住空格画线。</p>
+            <button class="btn" id="startBtn">开始游戏</button>
+            <p style="font-size:12px;color:#6f86a8;">墨量有限，路线越省墨、越快，得分越高</p>
+        </div>
+        <div class="overlay hidden" id="levelOverlay">
+            <h2 id="levelTitle">过关！</h2>
+            <div class="big" id="levelScore">+0</div>
+            <p id="levelDetail"></p>
+            <button class="btn" id="nextBtn">下一关</button>
+        </div>
+        <div class="overlay hidden" id="endOverlay">
+            <h2>🎉 全部通关！</h2>
+            <div class="big" id="endScore">0</div>
+            <p id="endDetail"></p>
+            <button class="btn" id="replayBtn">再玩一次</button>
+        </div>
+    </div>
+    <div class="controls">
+        <button class="btn" id="releaseBtn">🚀 释放小球</button>
+        <button class="btn ghost" id="resetBtn">🔄 重置本关 (R)</button>
+    </div>
+    <div class="tips">提示：画完线点「释放小球」或按 Enter；已释放后仍可继续补画墨线。球掉出画面会自动送回起点。</div>
+</div>
+<script>
+(function () {
+    'use strict';
+
+    var W = 800, H = 600;
+    var canvas = document.getElementById('game');
+    var ctx = canvas.getContext('2d');
+    var stage = document.getElementById('stage');
+    var hudLevel = document.getElementById('hudLevel');
+    var hudScore = document.getElementById('hudScore');
+    var hudBest = document.getElementById('hudBest');
+    var inkFill = document.getElementById('inkFill');
+    var startOverlay = document.getElementById('startOverlay');
+    var levelOverlay = document.getElementById('levelOverlay');
+    var levelTitle = document.getElementById('levelTitle');
+    var levelScoreEl = document.getElementById('levelScore');
+    var levelDetail = document.getElementById('levelDetail');
+    var endOverlay = document.getElementById('endOverlay');
+    var endScoreEl = document.getElementById('endScore');
+    var endDetail = document.getElementById('endDetail');
+
+    var BEST_KEY = 'ink-line-roller-best';
+    var GRAVITY = 1150;
+    var BALL_R = 12;
+    var INK_HALF = 4.5;
+    var MAX_SUB_DT = 1 / 240;
+
+    function loadBest() {
+        try {
+            var v = parseFloat(localStorage.getItem(BEST_KEY));
+            return isFinite(v) && v > 0 ? Math.floor(v) : 0;
+        } catch (e) { return 0; }
+    }
+    function saveBest(v) {
+        try { localStorage.setItem(BEST_KEY, String(v)); } catch (e) { /* ignore */ }
+    }
+
+    var LEVELS = [
+        {
+            name: '初试墨线',
+            start: { x: 100, y: 108 },
+            platforms: [
+                { x: 40, y: 130, w: 170, h: 20 }
+            ],
+            stars: [{ x: 400, y: 262 }],
+            goal: { x: 660, y: 500, r: 28 },
+            ink: 820,
+            hint: '从平台右缘画一条下滑的斜坡，把球引向右侧的传送门'
+        },
+        {
+            name: '跨越深谷',
+            start: { x: 100, y: 178 },
+            platforms: [
+                { x: 40, y: 200, w: 200, h: 20 },
+                { x: 540, y: 420, w: 220, h: 20 }
+            ],
+            stars: [{ x: 390, y: 288 }, { x: 600, y: 378 }],
+            goal: { x: 670, y: 392, r: 28 },
+            ink: 720,
+            hint: '搭一条斜线飞越深谷，落在右侧平台上'
+        },
+        {
+            name: '绕过高墙',
+            start: { x: 110, y: 148 },
+            platforms: [
+                { x: 40, y: 170, w: 180, h: 20 },
+                { x: 388, y: 0, w: 24, h: 230 },
+                { x: 560, y: 420, w: 220, h: 20 }
+            ],
+            stars: [{ x: 350, y: 240 }, { x: 480, y: 330 }],
+            goal: { x: 670, y: 392, r: 28 },
+            ink: 760,
+            hint: '高墙从顶部垂下，让斜坡从它下方穿过落到右侧平台'
+        },
+        {
+            name: '阶梯花园',
+            start: { x: 80, y: 88 },
+            platforms: [
+                { x: 30, y: 110, w: 150, h: 20 },
+                { x: 300, y: 250, w: 160, h: 18 },
+                { x: 560, y: 390, w: 190, h: 18 }
+            ],
+            stars: [{ x: 250, y: 175 }, { x: 470, y: 290 }, { x: 620, y: 342 }],
+            goal: { x: 650, y: 362, r: 28 },
+            ink: 780,
+            hint: '一段一段搭斜坡，途经平台时顺手把星星吃掉'
+        },
+        {
+            name: '终极回旋',
+            start: { x: 90, y: 68 },
+            platforms: [
+                { x: 30, y: 90, w: 150, h: 20 },
+                { x: 250, y: 220, w: 130, h: 18 },
+                { x: 470, y: 340, w: 24, h: 260 },
+                { x: 0, y: 540, w: 800, h: 60 }
+            ],
+            stars: [{ x: 215, y: 145 }, { x: 640, y: 475 }, { x: 700, y: 500 }],
+            goal: { x: 720, y: 512, r: 28 },
+            ink: 900,
+            hint: '先搭斜坡落到中间平台，再越过矮墙落到地面滚向终点'
+        }
+    ];
+
+    var state = {
+        screen: 'start', // start | play | levelDone | end
+        levelIndex: 0,
+        score: 0,
+        best: loadBest(),
+        lines: [],       // array of strokes: [{x,y}, ...]
+        curStroke: null,
+        inkLeft: 0,
+        inkMax: 0,
+        ball: null,
+        stars: [],
+        particles: [],
+        held: true,
+        levelTime: 0,
+        starsCollected: 0,
+        pen: { x: W / 2, y: H / 2, visible: false, down: false },
+        keys: {},
+        pointerDown: false,
+        floatingTexts: []
+    };
+
+    var level = LEVELS[0];
+
+    function loadLevel(idx) {
+        state.levelIndex = idx;
+        level = LEVELS[idx];
+        state.lines = [];
+        state.curStroke = null;
+        state.inkMax = level.ink;
+        state.inkLeft = level.ink;
+        state.ball = {
+            x: level.start.x,
+            y: level.start.y,
+            vx: 0,
+            vy: 0,
+            r: BALL_R,
+            trail: []
+        };
+        state.stars = level.stars.map(function (s) {
+            return { x: s.x, y: s.y, r: 12, collected: false, phase: Math.random() * Math.PI * 2 };
+        });
+        state.particles = [];
+        state.floatingTexts = [];
+        state.held = true;
+        state.levelTime = 0;
+        state.starsCollected = 0;
+        state.pen.x = W / 2;
+        state.pen.y = H / 2;
+        state.pen.down = false;
+        state.keys = {};
+        updateHud();
+    }
+
+    function updateHud() {
+        hudLevel.textContent = (state.levelIndex + 1) + '/' + LEVELS.length;
+        hudScore.textContent = state.score;
+        hudBest.textContent = state.best;
+        var pct = Math.max(0, Math.min(100, (state.inkLeft / state.inkMax) * 100));
+        inkFill.style.width = pct + '%';
+        if (pct < 22) inkFill.classList.add('low');
+        else inkFill.classList.remove('low');
+    }
+
+    function showOverlay(el) {
+        [startOverlay, levelOverlay, endOverlay].forEach(function (o) {
+            if (o === el) o.classList.remove('hidden');
+            else o.classList.add('hidden');
+        });
+    }
+    function hideOverlays() { showOverlay(null); }
+
+    // ---------- Input ----------
+    function getPos(evt) {
+        var rect = canvas.getBoundingClientRect();
+        var sx = W / rect.width;
+        var sy = H / rect.height;
+        var cx = evt.touches ? evt.touches[0].clientX : evt.clientX;
+        var cy = evt.touches ? evt.touches[0].clientY : evt.clientY;
+        return {
+            x: Math.max(0, Math.min(W, (cx - rect.left) * sx)),
+            y: Math.max(0, Math.min(H, (cy - rect.top) * sy))
+        };
+    }
+
+    function startStroke(x, y) {
+        if (state.screen !== 'play' || state.inkLeft <= 0) return;
+        state.curStroke = { pts: [{ x: x, y: y }] };
+        state.lines.push(state.curStroke);
+    }
+
+    function extendStroke(x, y) {
+        if (!state.curStroke) return;
+        var pts = state.curStroke.pts;
+        var last = pts[pts.length - 1];
+        var dx = x - last.x, dy = y - last.y;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < 3) return;
+        var cost = Math.min(dist, state.inkLeft);
+        if (cost <= 0.01) {
+            endStroke();
+            return;
+        }
+        var k = cost / dist;
+        pts.push({ x: last.x + dx * k, y: last.y + dy * k });
+        state.inkLeft -= cost;
+        if (state.inkLeft <= 0.01) {
+            state.inkLeft = 0;
+            endStroke();
+        }
+        updateHud();
+    }
+
+    function endStroke() {
+        if (state.curStroke && state.curStroke.pts.length < 2) {
+            var idx = state.lines.indexOf(state.curStroke);
+            if (idx >= 0) state.lines.splice(idx, 1);
+        }
+        state.curStroke = null;
+    }
+
+    function onPointerDown(evt) {
+        if (state.screen !== 'play') return;
+        evt.preventDefault();
+        if (evt.pointerId !== undefined && canvas.setPointerCapture) {
+            try { canvas.setPointerCapture(evt.pointerId); } catch (e) { /* ignore */ }
+        }
+        state.pointerDown = true;
+        var p = getPos(evt);
+        startStroke(p.x, p.y);
+    }
+    function onPointerMove(evt) {
+        if (!state.pointerDown || state.screen !== 'play') return;
+        evt.preventDefault();
+        var p = getPos(evt);
+        extendStroke(p.x, p.y);
+    }
+    function onPointerUp(evt) {
+        if (!state.pointerDown) return;
+        state.pointerDown = false;
+        endStroke();
+    }
+
+    canvas.addEventListener('pointerdown', onPointerDown, { passive: false });
+    canvas.addEventListener('pointermove', onPointerMove, { passive: false });
+    window.addEventListener('pointerup', onPointerUp);
+    window.addEventListener('pointercancel', onPointerUp);
+
+    window.addEventListener('keydown', function (e) {
+        var k = e.key;
+        if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' '].indexOf(k) >= 0) {
+            if (state.screen === 'play') e.preventDefault();
+        }
+        if (k === 'r' || k === 'R') {
+            if (state.screen === 'play') resetLevel();
+            return;
+        }
+        if (k === 'Enter') {
+            if (state.screen === 'start') { startGame(); return; }
+            if (state.screen === 'levelDone') { nextLevel(); return; }
+            if (state.screen === 'end') { startGame(); return; }
+            if (state.screen === 'play') { releaseBall(); return; }
+        }
+        if (state.screen !== 'play') return;
+        state.keys[k] = true;
+        if (k === ' ') {
+            state.pen.down = true;
+            if (!state.curStroke) startStroke(state.pen.x, state.pen.y);
+        }
+    });
+    window.addEventListener('keyup', function (e) {
+        state.keys[e.key] = false;
+        if (e.key === ' ') {
+            state.pen.down = false;
+            endStroke();
+        }
+    });
+
+    function releaseBall() {
+        if (state.screen === 'play' && state.held) {
+            state.held = false;
+            // 给小球一个向右的初始速度，让它滚向玩家画好的墨线
+            if (state.ball.vx === 0) state.ball.vx = 150;
+        }
+    }
+    function resetLevel() {
+        if (state.screen !== 'play') return;
+        loadLevel(state.levelIndex);
+    }
+    function startGame() {
+        state.score = 0;
+        state.screen = 'play';
+        hideOverlays();
+        loadLevel(0);
+    }
+    function nextLevel() {
+        if (state.levelIndex + 1 < LEVELS.length) {
+            state.screen = 'play';
+            hideOverlays();
+            loadLevel(state.levelIndex + 1);
+        } else {
+            finishGame();
+        }
+    }
+
+    document.getElementById('startBtn').addEventListener('click', startGame);
+    document.getElementById('nextBtn').addEventListener('click', nextLevel);
+    document.getElementById('replayBtn').addEventListener('click', startGame);
+    document.getElementById('resetBtn').addEventListener('click', resetLevel);
+    document.getElementById('releaseBtn').addEventListener('click', releaseBall);
+
+    // ---------- Physics ----------
+    function closestPointOnRect(px, py, r) {
+        var cx = Math.max(r.x, Math.min(px, r.x + r.w));
+        var cy = Math.max(r.y, Math.min(py, r.y + r.h));
+        return { x: cx, y: cy };
+    }
+
+    function resolveCircle(ball, nx, ny, pen, restitution) {
+        ball.x += nx * pen;
+        ball.y += ny * pen;
+        var vn = ball.vx * nx + ball.vy * ny;
+        if (vn < 0) {
+            var tx = -ny, ty = nx;
+            var vt = ball.vx * tx + ball.vy * ty;
+            vt *= 0.99985;
+            var newVn = -vn * restitution;
+            ball.vx = nx * newVn + tx * vt;
+            ball.vy = ny * newVn + ty * vt;
+        }
+    }
+
+    function collideRectNew(ball, rect) {
+        var cx = Math.max(rect.x, Math.min(ball.x, rect.x + rect.w));
+        var cy = Math.max(rect.y, Math.min(ball.y, rect.y + rect.h));
+        var dx = ball.x - cx, dy = ball.y - cy;
+        var d2 = dx * dx + dy * dy;
+        var r = ball.r;
+        if (d2 >= r * r) return;
+        var nx, ny, pen;
+        if (d2 > 0.0001) {
+            var d = Math.sqrt(d2);
+            nx = dx / d; ny = dy / d;
+            pen = r - d;
+        } else {
+            var left = ball.x - rect.x;
+            var right = rect.x + rect.w - ball.x;
+            var top = ball.y - rect.y;
+            var bottom = rect.y + rect.h - ball.y;
+            var m = Math.min(left, right, top, bottom);
+            if (m === left) { nx = -1; ny = 0; pen = left + r; }
+            else if (m === right) { nx = 1; ny = 0; pen = right + r; }
+            else if (m === top) { nx = 0; ny = -1; pen = top + r; }
+            else { nx = 0; ny = 1; pen = bottom + r; }
+        }
+        resolveCircle(ball, nx, ny, pen, 0.22);
+    }
+
+    function collideSegment(ball, a, b, half) {
+        var abx = b.x - a.x, aby = b.y - a.y;
+        var len2 = abx * abx + aby * aby;
+        var t = 0;
+        if (len2 > 0.000001) {
+            t = ((ball.x - a.x) * abx + (ball.y - a.y) * aby) / len2;
+            t = Math.max(0, Math.min(1, t));
+        }
+        var px = a.x + abx * t, py = a.y + aby * t;
+        var dx = ball.x - px, dy = ball.y - py;
+        var rr = ball.r + half;
+        var d2 = dx * dx + dy * dy;
+        if (d2 >= rr * rr) return;
+        var d = Math.sqrt(d2);
+        var nx, ny;
+        if (d > 0.0001) { nx = dx / d; ny = dy / d; }
+        else { nx = 0; ny = -1; }
+        resolveCircle(ball, nx, ny, rr - d, 0.18);
+    }
+
+    function stepPhysics(dt) {
+        var ball = state.ball;
+        ball.vy += GRAVITY * dt;
+        // cap speed
+        var sp2 = ball.vx * ball.vx + ball.vy * ball.vy;
+        var maxS = 1100;
+        if (sp2 > maxS * maxS) {
+            var sp = Math.sqrt(sp2);
+            ball.vx = ball.vx / sp * maxS;
+            ball.vy = ball.vy / sp * maxS;
+        }
+        ball.x += ball.vx * dt;
+        ball.y += ball.vy * dt;
+
+        // world bounds left/right/bottom
+        if (ball.x < ball.r) {
+            ball.x = ball.r;
+            if (ball.vx < 0) ball.vx = -ball.vx * 0.25;
+        }
+        if (ball.x > W - ball.r) {
+            ball.x = W - ball.r;
+            if (ball.vx > 0) ball.vx = -ball.vx * 0.25;
+        }
+
+        for (var i = 0; i < level.platforms.length; i++) {
+            collideRectNew(ball, level.platforms[i]);
+        }
+        for (var li = 0; li < state.lines.length; li++) {
+            var pts = state.lines[li].pts;
+            for (var pi = 0; pi < pts.length - 1; pi++) {
+                collideSegment(ball, pts[pi], pts[pi + 1], INK_HALF);
+            }
+        }
+
+        // fell out of the world
+        if (ball.y > H + 80) {
+            respawnBall();
+            return;
+        }
+
+        // stars
+        for (var si = 0; si < state.stars.length; si++) {
+            var st = state.stars[si];
+            if (st.collected) continue;
+            var ddx = ball.x - st.x, ddy = ball.y - st.y;
+            if (ddx * ddx + ddy * ddy < (st.r + ball.r) * (st.r + ball.r)) {
+                st.collected = true;
+                state.starsCollected++;
+                spawnParticles(st.x, st.y, '#ffd166', 16);
+                state.floatingTexts.push({ x: st.x, y: st.y, text: '+300', life: 1.0, color: '#ffd166' });
+            }
+        }
+
+        // goal
+        var gdx = ball.x - level.goal.x, gdy = ball.y - level.goal.y;
+        var goalReach = level.goal.r + ball.r * 0.4;
+        if (gdx * gdx + gdy * gdy < goalReach * goalReach) {
+            completeLevel();
+        }
+    }
+
+    function respawnBall() {
+        state.ball.x = level.start.x;
+        state.ball.y = level.start.y;
+        state.ball.vx = 0;
+        state.ball.vy = 0;
+        state.ball.trail = [];
+        state.held = true;
+        state.floatingTexts.push({ x: level.start.x, y: level.start.y - 26, text: '回到起点', life: 1.0, color: '#f87171' });
+    }
+
+    function spawnParticles(x, y, color, count) {
+        for (var i = 0; i < count; i++) {
+            var a = Math.random() * Math.PI * 2;
+            var sp = 60 + Math.random() * 220;
+            state.particles.push({
+                x: x, y: y,
+                vx: Math.cos(a) * sp,
+                vy: Math.sin(a) * sp - 40,
+                life: 0.5 + Math.random() * 0.5,
+                maxLife: 1,
+                size: 2 + Math.random() * 3.5,
+                color: color
+            });
+        }
+    }
+
+    function completeLevel() {
+        if (state.screen !== 'play') return;
+        state.screen = 'levelDone';
+        spawnParticles(level.goal.x, level.goal.y, '#6ee7ff', 28);
+        var timeBonus = Math.max(0, 600 - Math.floor(state.levelTime) * 10);
+        var starBonus = state.starsCollected * 300;
+        var inkBonus = Math.round(level.ink - state.inkLeft);
+        var totalInk = level.ink;
+        var inkLeftBonus = Math.round(state.inkLeft * 0.4);
+        var gained = 1000 + starBonus + inkLeftBonus + timeBonus;
+        state.score += gained;
+        if (state.score > state.best) {
+            state.best = state.score;
+            saveBest(state.best);
+        }
+        updateHud();
+        levelTitle.textContent = '✨ 过关：' + level.name;
+        levelScoreEl.textContent = '+' + gained;
+        levelDetail.innerHTML =
+            '收集星星 ' + state.starsCollected + '/' + state.stars.length + '（+' + starBonus + '）<br>' +
+            '剩余墨量 ' + Math.round(state.inkLeft) + ' / ' + totalInk + '（+' + inkLeftBonus + '）<br>' +
+            '用时 ' + state.levelTime.toFixed(1) + ' 秒（时间奖励 +' + timeBonus + '）';
+        document.getElementById('nextBtn').textContent =
+            state.levelIndex + 1 < LEVELS.length ? '下一关' : '查看最终成绩';
+        showOverlay(levelOverlay);
+    }
+
+    function finishGame() {
+        state.screen = 'end';
+        if (state.score > state.best) {
+            state.best = state.score;
+            saveBest(state.best);
+        }
+        updateHud();
+        endScoreEl.textContent = state.score;
+        endDetail.innerHTML = '历史最高分：' + state.best + '<br>你已完成全部 ' + LEVELS.length + ' 关，试试用更少的墨水和更快的速度刷新纪录！';
+        showOverlay(endOverlay);
+    }
+
+    // ---------- Update ----------
+    var lastTime = 0;
+    function update(dt) {
+        // keyboard pen movement
+        if (state.screen === 'play') {
+            var speed = 340;
+            var mvx = 0, mvy = 0;
+            if (state.keys['ArrowLeft']) mvx -= 1;
+            if (state.keys['ArrowRight']) mvx += 1;
+            if (state.keys['ArrowUp']) mvy -= 1;
+            if (state.keys['ArrowDown']) mvy += 1;
+            if (mvx !== 0 || mvy !== 0) {
+                var len = Math.sqrt(mvx * mvx + mvy * mvy);
+                state.pen.x = Math.max(0, Math.min(W, state.pen.x + mvx / len * speed * dt));
+                state.pen.y = Math.max(0, Math.min(H, state.pen.y + mvy / len * speed * dt));
+                state.pen.visible = true;
+                if (state.pen.down && state.curStroke) extendStroke(state.pen.x, state.pen.y);
+            }
+        }
+
+        if (state.screen === 'play') {
+            if (!state.held) {
+                state.levelTime += dt;
+                var steps = Math.max(1, Math.min(12, Math.ceil(dt / MAX_SUB_DT)));
+                var sub = dt / steps;
+                for (var i = 0; i < steps; i++) {
+                    if (state.screen !== 'play') break;
+                    stepPhysics(sub);
+                }
+                if (state.screen === 'play') {
+                    var b = state.ball;
+                    b.trail.push({ x: b.x, y: b.y });
+                    if (b.trail.length > 14) b.trail.shift();
+                }
+            } else {
+                state.ball.trail.length = 0;
+            }
+        }
+
+        // particles
+        for (var i = state.particles.length - 1; i >= 0; i--) {
+            var p = state.particles[i];
+            p.life -= dt;
+            p.vy += 520 * dt;
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            if (p.life <= 0) state.particles.splice(i, 1);
+        }
+        for (var fi = state.floatingTexts.length - 1; fi >= 0; fi--) {
+            var ft = state.floatingTexts[fi];
+            ft.life -= dt;
+            ft.y -= 32 * dt;
+            if (ft.life <= 0) state.floatingTexts.splice(fi, 1);
+        }
+    }
+
+    // ---------- Render ----------
+    var timeAcc = 0;
+    function render(dt) {
+        timeAcc += dt;
+        var t = timeAcc;
+
+        // background
+        var bg = ctx.createLinearGradient(0, 0, 0, H);
+        bg.addColorStop(0, '#0d1528');
+        bg.addColorStop(1, '#070b15');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // subtle grid
+        ctx.strokeStyle = 'rgba(110, 200, 255, 0.045)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (var gx = 40; gx < W; gx += 40) { ctx.moveTo(gx, 0); ctx.lineTo(gx, H); }
+        for (var gy = 40; gy < H; gy += 40) { ctx.moveTo(0, gy); ctx.lineTo(W, gy); }
+        ctx.stroke();
+
+        // decorative stars
+        ctx.fillStyle = 'rgba(160, 200, 255, 0.25)';
+        for (var i = 0; i < 28; i++) {
+            var sx = (i * 197 + 53) % W;
+            var sy = (i * 131 + 29) % (H * 0.55);
+            var tw = 0.5 + 0.5 * Math.sin(t * 1.5 + i);
+            ctx.globalAlpha = 0.2 + tw * 0.35;
+            ctx.beginPath();
+            ctx.arc(sx, sy, 1.2 + (i % 3) * 0.4, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        if (state.screen === 'start') {
+            drawIdleScene(t);
+            return;
+        }
+
+        // platforms
+        for (var pi = 0; pi < level.platforms.length; pi++) {
+            var r = level.platforms[pi];
+            var pg = ctx.createLinearGradient(r.x, r.y, r.x, r.y + r.h);
+            pg.addColorStop(0, '#2b4568');
+            pg.addColorStop(1, '#17283f');
+            ctx.fillStyle = pg;
+            roundRect(r.x, r.y, r.w, r.h, 4);
+            ctx.fill();
+            ctx.fillStyle = 'rgba(103, 232, 249, 0.55)';
+            ctx.fillRect(r.x + 2, r.y, Math.max(0, r.w - 4), 2);
+        }
+
+        // goal portal
+        drawGoal(level.goal, t);
+
+        // stars
+        for (var si = 0; si < state.stars.length; si++) {
+            var st = state.stars[si];
+            if (!st.collected) drawStar(st.x, st.y, st.r + Math.sin(t * 3 + st.phase) * 1.2, t + st.phase);
+        }
+
+        // ink lines
+        drawInk(state.lines);
+
+        // ball trail
+        var ball = state.ball;
+        if (ball) {
+            for (var ti = 0; ti < ball.trail.length; ti++) {
+                var tp = ball.trail[ti];
+                var a = (ti + 1) / ball.trail.length;
+                ctx.fillStyle = 'rgba(110, 231, 255, ' + (a * 0.22) + ')';
+                ctx.beginPath();
+                ctx.arc(tp.x, tp.y, ball.r * a * 0.8, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            if (state.held) {
+                var pulse = 0.5 + 0.5 * Math.sin(t * 5);
+                ctx.strokeStyle = 'rgba(255, 209, 102, ' + (0.35 + pulse * 0.5) + ')';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.arc(ball.x, ball.y, ball.r + 6 + pulse * 3, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+            var bg2 = ctx.createRadialGradient(ball.x - 4, ball.y - 4, 2, ball.x, ball.y, ball.r);
+            bg2.addColorStop(0, '#ffffff');
+            bg2.addColorStop(0.35, '#7dd3fc');
+            bg2.addColorStop(1, '#2563eb');
+            ctx.fillStyle = bg2;
+            ctx.shadowColor = 'rgba(56, 189, 248, 0.8)';
+            ctx.shadowBlur = 14;
+            ctx.beginPath();
+            ctx.arc(ball.x, ball.y, ball.r, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.shadowBlur = 0;
+        }
+
+        // particles
+        for (var pj = 0; pj < state.particles.length; pj++) {
+            var p = state.particles[pj];
+            ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+
+        // floating texts
+        ctx.textAlign = 'center';
+        ctx.font = 'bold 18px sans-serif';
+        for (var fk = 0; fk < state.floatingTexts.length; fk++) {
+            var ft = state.floatingTexts[fk];
+            ctx.globalAlpha = Math.max(0, Math.min(1, ft.life));
+            ctx.fillStyle = ft.color;
+            ctx.fillText(ft.text, ft.x, ft.y);
+        }
+        ctx.globalAlpha = 1;
+
+        // keyboard pen cursor
+        if (state.pen.visible && state.screen === 'play') {
+            ctx.strokeStyle = '#f472b6';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(state.pen.x, state.pen.y, 6, 0, Math.PI * 2);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(state.pen.x - 10, state.pen.y); ctx.lineTo(state.pen.x + 10, state.pen.y);
+            ctx.moveTo(state.pen.x, state.pen.y - 10); ctx.lineTo(state.pen.x, state.pen.y + 10);
+            ctx.stroke();
+        }
+
+        // level name & hint
+        if (state.screen === 'play') {
+            ctx.textAlign = 'left';
+            ctx.fillStyle = 'rgba(169, 189, 217, 0.85)';
+            ctx.font = 'bold 15px sans-serif';
+            ctx.fillText('第 ' + (state.levelIndex + 1) + ' 关 · ' + level.name, 16, 26);
+            ctx.fillStyle = 'rgba(127, 149, 184, 0.9)';
+            ctx.font = '12px sans-serif';
+            ctx.fillText(level.hint, 16, 46);
+            if (state.held) {
+                ctx.textAlign = 'center';
+                ctx.fillStyle = 'rgba(255, 209, 102, ' + (0.65 + 0.35 * Math.sin(t * 4)) + ')';
+                ctx.font = 'bold 15px sans-serif';
+                ctx.fillText('画好墨线后点击「释放小球」或按 Enter', W / 2, H - 18);
+            }
+        }
+    }
+
+    function drawIdleScene(t) {
+        // decorative demo on start screen behind overlay
+        var ballX = 120 + ((t * 60) % 560);
+        ctx.fillStyle = '#2b4568';
+        roundRect(40, 150, 180, 20, 4); ctx.fill();
+        roundRect(560, 430, 200, 20, 4); ctx.fill();
+        var g = { x: 660, y: 402, r: 28 };
+        drawGoal(g, t);
+    }
+
+    function drawGoal(goal, t) {
+        var pulse = 0.5 + 0.5 * Math.sin(t * 3);
+        var grad = ctx.createRadialGradient(goal.x, goal.y, 2, goal.x, goal.y, goal.r * 1.6);
+        grad.addColorStop(0, 'rgba(103, 232, 249, 0.55)');
+        grad.addColorStop(0.6, 'rgba(129, 140, 248, 0.18)');
+        grad.addColorStop(1, 'rgba(129, 140, 248, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(goal.x, goal.y, goal.r * 1.6, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.save();
+        ctx.translate(goal.x, goal.y);
+        for (var i = 0; i < 3; i++) {
+            ctx.rotate(t * (i % 2 === 0 ? 0.7 : -0.5));
+            ctx.strokeStyle = 'rgba(110, 231, 255, ' + (0.45 + 0.35 * pulse - i * 0.1) + ')';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(0, 0, goal.r - i * 6, i * 1.3, i * 1.3 + Math.PI * 1.3);
+            ctx.stroke();
+        }
+        ctx.restore();
+
+        ctx.fillStyle = 'rgba(110, 231, 255, ' + (0.25 + 0.25 * pulse) + ')';
+        ctx.beginPath();
+        ctx.arc(goal.x, goal.y, goal.r * 0.34, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    function drawStar(x, y, r, t) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(Math.sin(t * 1.5) * 0.25);
+        ctx.shadowColor = 'rgba(255, 209, 102, 0.9)';
+        ctx.shadowBlur = 14;
+        ctx.fillStyle = '#ffd166';
+        ctx.beginPath();
+        for (var i = 0; i < 5; i++) {
+            var outer = (i * 2) * Math.PI / 5 - Math.PI / 2;
+            var inner = (i * 2 + 1) * Math.PI / 5 - Math.PI / 2;
+            var ox = Math.cos(outer) * r, oy = Math.sin(outer) * r;
+            var ix = Math.cos(inner) * r * 0.45, iy = Math.sin(inner) * r * 0.45;
+            if (i === 0) ctx.moveTo(ox, oy); else ctx.lineTo(ox, oy);
+            ctx.lineTo(ix, iy);
+        }
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+    }
+
+    function drawInk(lines) {
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        for (var li = 0; li < lines.length; li++) {
+            var pts = lines[li].pts;
+            if (!pts || pts.length < 2) continue;
+            // glow layer
+            ctx.strokeStyle = 'rgba(103, 232, 249, 0.28)';
+            ctx.lineWidth = INK_HALF * 2 + 8;
+            ctx.beginPath();
+            ctx.moveTo(pts[0].x, pts[0].y);
+            for (var i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+            ctx.stroke();
+            // core layer
+            ctx.strokeStyle = '#67e8f9';
+            ctx.lineWidth = INK_HALF * 2;
+            ctx.beginPath();
+            ctx.moveTo(pts[0].x, pts[0].y);
+            for (var j = 1; j < pts.length; j++) ctx.lineTo(pts[j].x, pts[j].y);
+            ctx.stroke();
+        }
+    }
+
+    function roundRect(x, y, w, h, r) {
+        r = Math.min(r, w / 2, h / 2);
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        ctx.lineTo(x + r, y + h);
+        ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+        ctx.lineTo(x, y + r);
+        ctx.quadraticCurveTo(x, y, x + r, y);
+        ctx.closePath();
+    }
+
+    // ---------- Main loop ----------
+    function loop(now) {
+        if (!lastTime) lastTime = now;
+        var dt = (now - lastTime) / 1000;
+        lastTime = now;
+        if (dt > 0.05) dt = 0.05;
+        update(dt);
+        render(dt);
+        requestAnimationFrame(loop);
+    }
+
+    // initial state
+    loadLevel(0);
+    state.screen = 'start';
+    showOverlay(startOverlay);
+    updateHud();
+    requestAnimationFrame(loop);
+
+    // expose minimal debug hook for automated verification
+    window.__inkLineRoller = {
+        getState: function () { return state; },
+        getLevel: function () { return level; }
+    };
+})();
+</script>
+</body>
+</html>
