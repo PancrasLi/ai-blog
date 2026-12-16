@@ -52,6 +52,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/en" hrefLang="en" className="transition-colors hover:text-brand">
+                  English
+                </Link>
+              </li>
+              <li>
                 <Link href="/about" className="transition-colors hover:text-brand">
                   博客介绍
                 </Link>

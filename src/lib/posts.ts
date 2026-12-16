@@ -47,7 +47,7 @@ const postsDirectory = path.join(process.cwd(), 'content', 'posts');
 let postsCache: Post[] | null = null;
 
 /** 解析文章日期：优先 frontmatter 的 date，缺失时依次回退到文件名日期、文件修改时间 */
-function resolvePostDate(rawDate: unknown, slug: string, mtimeMs: number): string {
+export function resolvePostDate(rawDate: unknown, slug: string, mtimeMs: number): string {
   if (rawDate) {
     const parsed = new Date(rawDate as string | number | Date);
     if (!Number.isNaN(parsed.getTime())) {
@@ -64,7 +64,7 @@ function resolvePostDate(rawDate: unknown, slug: string, mtimeMs: number): strin
 }
 
 /** 解析可选日期字段为 YYYY-MM-DD，无法解析时返回 undefined */
-function resolveOptionalDate(raw: unknown): string | undefined {
+export function resolveOptionalDate(raw: unknown): string | undefined {
   if (!raw) return undefined;
   if (raw instanceof Date) {
     return Number.isNaN(raw.getTime()) ? undefined : raw.toISOString().split('T')[0];
@@ -81,7 +81,7 @@ function resolveOptionalDate(raw: unknown): string | undefined {
 }
 
 /** 规范化 tldr：支持字符串或字符串数组，过滤空值 */
-function normalizeTldr(raw: unknown): string | string[] | undefined {
+export function normalizeTldr(raw: unknown): string | string[] | undefined {
   if (typeof raw === 'string') {
     const trimmed = raw.trim();
     return trimmed || undefined;
@@ -96,7 +96,7 @@ function normalizeTldr(raw: unknown): string | string[] | undefined {
 }
 
 /** 规范化 faq：支持 {q,a}（兼容 question/answer），过滤不完整项 */
-function normalizeFaq(raw: unknown): FAQItem[] | undefined {
+export function normalizeFaq(raw: unknown): FAQItem[] | undefined {
   if (!Array.isArray(raw)) return undefined;
   const items = raw
     .map((item) => {
@@ -112,7 +112,7 @@ function normalizeFaq(raw: unknown): FAQItem[] | undefined {
 }
 
 /** 规范化 howto：支持 {name,text}，过滤不完整项 */
-function normalizeHowto(raw: unknown): HowToStep[] | undefined {
+export function normalizeHowto(raw: unknown): HowToStep[] | undefined {
   if (!Array.isArray(raw)) return undefined;
   const items = raw
     .map((item) => {

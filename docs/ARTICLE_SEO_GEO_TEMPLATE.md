@@ -158,3 +158,70 @@ type: "tutorial"
 - [ ] 教程类文章的 `howto` 步骤来自原文。
 - [ ] 正文有 1–3 个有效的站内链接（`/posts/<slug>` 或 `/topics/<slug>`）。
 - [ ] 没有标题党、绝对化承诺或无出处的精确数字；「常见问题」位于正文最末（结语放在它之前）。
+
+---
+
+## 七、英文版 / 翻译规范
+
+站点会自动收录 `content/en/posts/` 下的英文文章（无需改代码），用于英文阅读与国际化 SEO / GEO。
+
+### 文件位置与命名
+
+- 目录：`content/en/posts/`
+- 文件名：`<slug>.mdx`，**与中文原文完全一致**（如 `content/en/posts/2026-12-16-designing-mcp-tools-for-llms.mdx`）。
+- 只翻译选定的高价值文章；目录中不放草稿或其他文件。
+
+### Frontmatter
+
+在中文版字段的基础上，全部使用英文内容，并新增两个字段：
+
+| 字段 | 说明 |
+| --- | --- |
+| `title` | 自然英文标题，与英文正文 H1 一致；不使用「100%」这类绝对化表述。 |
+| `date` | 原发布日期（`"YYYY-MM-DD"` 字符串）。 |
+| `updated` | 本次翻译/更新日期（`"YYYY-MM-DD"`）。 |
+| `lang` | 固定为 `en`。 |
+| `original` | 中文原文相对路径，如 `"/posts/<slug>"`。 |
+| `tags` | 英文标签数组，对应中文 tags。 |
+| `summary` | 英文，80–140 words，1–3 句，直接说明文章回答什么问题。 |
+| `tldr` | 2–4 条英文要点，与原文 tldr 一一对应。 |
+| `faq` | 英文 `{ q, a }[]`，条数与原文一致、逐条对应；答案必须与英文正文一致。 |
+| `howto` | 原文有 howto 时保留，`name` / `text` 译为英文。 |
+| `type` | 保留原值（如 `"tutorial"`）。 |
+
+### 翻译忠实性
+
+- 完整翻译全文：保留全部章节结构、代码块（代码逻辑与命令不译，注释、伪代码说明、ASCII 图与示例输出文案可译）、表格（表头与内容译为英文）、列表、链接与引用。
+- 不删减要点、不新增原文没有的事实，**不改任何数字、指标、产品名与价格**；原文中「原文给出的指标是……」这类标注保留。
+- 技术名词保留英文原词（MCP、Tool Calling、context window、sub-agent、checkpoint、RAG 等）；行文自然地道，避免机翻腔。
+- H2 尽量为问句或明确结论句，多对象对比用 Markdown 表格（可沿用中文版结构）。
+
+### FAQ 与 frontmatter 一致
+
+- 正文末尾必须有 `## FAQ`（英文），且 `## FAQ` 是全文最后一节。
+- 每个 `### <question>` 与紧随其后的回答段落，必须与 frontmatter `faq` 中的 `q` / `a` **逐字一致**，保证页面可见内容与 FAQPage 结构化数据一致。
+- 回答中不要使用 Markdown 强调或反引号包裹（frontmatter 与正文保持纯文本一致）。
+
+### 链接规则
+
+- 正文中 `/posts/<slug>`：若 `content/en/posts/<slug>.mdx` 已存在，则改为 `/en/posts/<slug>`；否则保留中文链接 `/posts/<slug>`。
+- `/topics/<slug>` 改为 `/en/topics/<slug>`（如 `/en/topics/mcp-tools`、`/en/topics/context-engineering`、`/en/topics/ai-agents`、`/en/topics/tutorials`）。
+- 译注中的「中文原文」链接始终指向 `/posts/<slug>`。
+
+### 译注要求
+
+在文末「Related」相关链接段落附近、`## FAQ` 之前加入一行译注（斜体段落），FAQ 保持为最后一节：
+
+```markdown
+*Translation note: This English version is translated from the original Chinese article [中文原文](/posts/<slug>) first published on YYYY-MM-DD and last updated on YYYY-MM-DD. In case of discrepancy, the original Chinese version prevails.*
+```
+
+第一个 `YYYY-MM-DD` 为中文原文的 `date`，第二个为中文原文的 `updated`（缺失时用 `date`）。
+
+### 新增翻译时的步骤
+
+1. 确认中文原文已经符合本文档第一至六节的规范（`updated` / `tldr` / `faq` / `howto`、问句式 H2、文末 `## 常见问题` 等）。
+2. 在 `content/en/posts/` 下新建 `<slug>.mdx`，按上文要求填写英文 frontmatter 并完整翻译正文。
+3. 按链接规则处理内链，在 FAQ 之前加入译注，确保 `## FAQ` 位于正文最末且与 frontmatter `faq` 逐字一致。
+4. 发布前自检：gray-matter 解析 frontmatter 通过、MDX 可编译、FAQ 逐条一致、内链目标存在（`/en/posts/...` 对应 `content/en/posts/<slug>.mdx`，`/posts/...` 对应 `content/posts/<slug>.mdx`，`/en/topics/<slug>` 在 `src/lib/topics.ts` 的专题列表中）。
+5. 无需改 `src/**`、`scripts/**`：站点自动收录 `content/en/posts/` 下的文章并生成对应路由、sitemap 与 hreflang。

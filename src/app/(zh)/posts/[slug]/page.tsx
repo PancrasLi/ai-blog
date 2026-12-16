@@ -10,6 +10,7 @@ import {
   getSlugs,
 } from '@/lib/posts';
 import { getRelatedPostsByTopic, getTopicsForPost } from '@/lib/topics';
+import { hasEnTranslation } from '@/lib/en-posts';
 import { extractHeadings } from '@/lib/toc';
 import { createMdxComponents } from '@/components/mdx-components';
 import { TableOfContents } from '@/components/table-of-contents';
@@ -24,6 +25,7 @@ import {
   Calendar,
   Clock,
   FileText,
+  Globe,
   Home,
   Layers,
   RefreshCw,
@@ -64,6 +66,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = `/posts/${slug}`;
   const { title, summary, date, updated, tags } = post.metadata;
   const ogImage = { ...DEFAULT_OG_IMAGE, alt: title };
+  const translated = hasEnTranslation(slug);
 
   return {
     title: `${title} - ${SITE_NAME}`,
@@ -72,6 +75,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     authors: [{ name: SITE_NAME, url: SITE_AUTHOR_URL }],
     alternates: {
       canonical: url,
+      ...(translated
+        ? {
+            languages: {
+              'zh-CN': url,
+              en: `/en/posts/${slug}`,
+              'x-default': url,
+            },
+          }
+        : {}),
     },
     openGraph: {
       title,
@@ -109,6 +121,7 @@ export default async function PostPage({ params }: Props) {
   const { prev, next } = getAdjacentPosts(slug);
   const topics = getTopicsForPost(post);
   const relatedPosts = getRelatedPostsByTopic(post, 4);
+  const hasEnglish = hasEnTranslation(post.slug);
 
   const { title, summary, date, updated, tags, tldr, faq, howto } = post.metadata;
   const showUpdated = Boolean(updated && updated > date);
@@ -279,7 +292,19 @@ export default async function PostPage({ params }: Props) {
               </Link>
             ))}
           </div>
-          <ShareActions title={title} />
+          <div className="flex items-center gap-2">
+            {hasEnglish && (
+              <Link
+                href={`/en/posts/${post.slug}`}
+                hrefLang="en"
+                className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card/60 px-3 py-1.5 text-xs font-medium text-foreground transition-all duration-200 hover:border-brand/40 hover:text-brand"
+              >
+                <Globe className="h-3.5 w-3.5" />
+                English
+              </Link>
+            )}
+            <ShareActions title={title} />
+          </div>
         </div>
 
         <div className="h-px bg-gradient-to-r from-transparent via-border to-transparent" />

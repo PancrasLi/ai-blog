@@ -9,12 +9,13 @@ import { Menu, Search, X, ArrowUpRight } from 'lucide-react';
 import { InigLogo } from '@/components/inig-logo';
 import { useEffect, useState } from 'react';
 
-const NAV_LINKS = [
+const NAV_LINKS: { label: string; href: string; external?: boolean; lang?: string }[] = [
   { label: '博客', href: '/' },
   { label: '教育', href: '/education' },
   { label: '娱乐', href: '/entertainment' },
   { label: 'Skills', href: '/skills' },
   { label: '标签', href: '/tags' },
+  { label: 'EN', href: '/en', lang: 'en' },
   { label: '关于', href: 'https://github.com/PancrasLi/ai-blog#readme', external: true },
 ];
 
@@ -77,7 +78,13 @@ export function Navbar() {
                 <ArrowUpRight className="h-3 w-3 opacity-60" />
               </a>
             ) : (
-              <Link key={link.label} href={link.href} className={cls} aria-current={active ? 'page' : undefined}>
+              <Link
+                key={link.label}
+                href={link.href}
+                className={cls}
+                aria-current={active ? 'page' : undefined}
+                hrefLang={link.lang}
+              >
                 {link.label}
               </Link>
             );
@@ -143,6 +150,7 @@ export function Navbar() {
                 href={link.href}
                 className={cls}
                 onClick={() => setMobileMenuOpen(false)}
+                hrefLang={link.lang}
               >
                 {link.label}
               </Link>

@@ -9,3 +9,7 @@ export const DEFAULT_OG_IMAGE = {
   height: 630,
 };
 export const DEFAULT_OG_IMAGE_ABSOLUTE_URL = `${SITE_URL}/og-image.png`;
+
+export const EN_SITE_TITLE = 'inig.ai — AI Agents, MCP & Context Engineering Blog';
+export const EN_SITE_DESCRIPTION =
+  'English translations of selected inig.ai articles on AI agents, MCP tool design, context engineering and applied AI engineering.';

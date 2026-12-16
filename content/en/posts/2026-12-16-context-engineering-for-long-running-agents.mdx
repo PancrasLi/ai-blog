@@ -1,0 +1,191 @@
+---
+title: "Context Engineering in Practice: Six Techniques to Keep AI Agents on Track on Long Tasks"
+date: "2026-12-16"
+updated: "2026-12-16"
+lang: en
+original: "/posts/2026-12-16-context-engineering-for-long-running-agents"
+tags: ["AI Agents", "Context Engineering", "Engineering", "LLM", "Workflows"]
+summary: "Context windows keep growing, yet Agents still forget things, drift off course, and time out on long tasks. Most failures are not caused by a model that is not smart enough, but by feeding it the wrong context. This article explains practical context engineering from six angles — information priority, tool output trimming, external memory, sub-agent isolation, compaction and handoff, and on-demand loading — with a troubleshooting table and an action checklist you can apply to your own Agent today."
+tldr:
+  - "Most long-task failures are not caused by a model that is not smart enough, but by feeding it the wrong context."
+  - "Layer the system prompt with explicit priorities: keep hard constraints short, actionable, and near the top, and resolve conflicts by layer order."
+  - "Trim, filter, and structure tool output before it reaches the model; keep only conclusions and pointers in context."
+  - "Use status files, sub-agent isolation, stage-level compaction, and on-demand loading so each turn's context stays short, accurate, and traceable."
+faq:
+  - q: "Why do Agents still drift off course on long tasks even when the context window gets bigger?"
+    a: "A bigger window only solves whether everything fits, not whether the model can see it clearly: information in the middle decays, attention gets diluted, cost and latency grow linearly, and the model's own history pollutes later reasoning."
+  - q: "What should I do when tool output is too long?"
+    a: "Truncate at the tool layer and note that the model can continue reading with an offset; filter noise with jq, grep, or pagination before it reaches the model; fix the output format; and write large files to disk while keeping only paths and summaries in context."
+  - q: "When should context be compacted, and what should be kept?"
+    a: "Trigger it when context usage crosses a threshold or a stage is completed. Keep goals, decisions already made, completed items, unresolved blockers, key file paths, and the latest user requirements; drop repeated tool output and reasoning that has been overturned."
+  - q: "Should sub-agents share the main agent's context?"
+    a: "No. A sub-agent receives only a self-contained task brief and the necessary file paths, returns only structured results when done, and the main agent keeps only the result summary."
+  - q: "How do I know whether a context compaction was good enough?"
+    a: "Hand the compacted context to a brand-new session and see whether it can keep making progress without asking questions. If it can, the compaction passes."
+---
+
+# Context Engineering in Practice: Six Techniques to Keep AI Agents on Track on Long Tasks
+
+## The Bottom Line
+
+When teams debug an Agent, their first instinct is to switch to a stronger model or write a longer prompt. But anyone who has actually run long tasks knows: **most failures are not because the model is not smart enough, but because the context fed to it is wrong** — key rules are buried in dozens of rounds of tool output, stale intermediate conclusions are never cleared, and the model keeps reasoning further down a wrong assumption.
+
+The essence of context engineering is spending a limited attention budget on the information that matters most right now. The six techniques below are ordered from lowest to highest implementation cost.
+
+---
+
+## 1. Why Do Problems Get Worse Even as the Window Gets Bigger?
+
+Context windows have grown from tens of thousands to millions of tokens, which solves "does it fit" but not "can the model see it clearly":
+
+- **Middle-information decay**: models typically use the beginning and end of the context better than the middle; this is a recurring finding in long-context evaluations. If the most important constraints are written only in the middle, they are easily ignored.
+- **Attention dilution**: the more irrelevant tool output there is, the more likely the model is to latch onto superficially similar but irrelevant fragments for its reasoning.
+- **Linear cost and latency growth**: resending the full history every round makes token bills and response times balloon quickly with the number of rounds.
+- **Self-pollution**: an early wrong judgment by the Agent stays in the history, and every later round treats it as fact and keeps reasoning from it.
+
+So the goal is not to "fill the window", but to **make the context sent to the model each round short, accurate, and traceable**.
+
+---
+
+## 2. Technique 1: Why Should You Layer the Context and Set Priorities?
+
+Split the system prompt into fixed layers and define the order of precedence when they conflict:
+
+1. **Identity and responsibilities** (who I am, what I am responsible for)
+2. **Hard constraints** (what I must not do, what I must follow)
+3. **Current task goal** (what this round should deliver)
+4. **Working methods and reference material** (how to do it, where to look)
+5. **History** (what happened before)
+
+Key constraints should be short, actionable, and placed near the front; background knowledge can be long but should sit later or be loaded on demand. On conflict, the lower layer number wins — for example, "never fabricate facts" always beats "give an answer as fast as possible".
+
+A common mistake is writing all the rules as one long prose block. Switching to a numbered list with one sentence per item makes a noticeable difference in how well the model follows them.
+
+---
+
+## 3. Technique 2: Too Much Tool Output — How Do You Trim and Structure It?
+
+Tool returns are the biggest source of context bloat. A single `curl` or log query can produce thousands of lines, of which only three may actually be useful.
+
+Practical approaches:
+
+- **Truncate at the tool layer**: cap the return length, keep the head and tail when it overflows, and note "truncated; use offset to continue reading".
+- **Take only the fields you need**: filter out noise with `jq`, `grep`, or pagination parameters before it enters the model.
+- **Fix the output format**: have subcommands return a short structure like `{status, summary, next_hint}` instead of a raw stack trace.
+- **Write large files to disk instead of reading them in**: save long reports to a file and keep only the path and a summary in context; read by line range when needed.
+
+The one-line principle: **context holds conclusions and pointers, not raw data**. For how to design tool return structures themselves, see [Designing MCP Tools in Practice: Seven Principles That Make Models Use Them Well and Correctly](/en/posts/2026-12-16-designing-mcp-tools-for-llms), and explore more on the topic page [Context Engineering](/en/topics/context-engineering).
+
+---
+
+## 4. Technique 3: How Do External Memory and Status Files Stop an Agent from Forgetting?
+
+Agents forget; files do not. A long task needs at least one explicit status record, such as a progress file at the project root:
+
+```markdown
+# Task status
+- Goal: finish migrating feature X
+- Done: steps 1, 2 (commit a1b2c3)
+- Current: step 3, blocked on old API field compatibility
+- Next: run regression tests first, then change the schema
+- Ruled-out hypotheses: not caused by a network timeout
+```
+
+There are three benefits:
+
+1. A new session or a sub-agent only needs to read this file instead of replaying the entire history;
+2. "Ruled-out hypotheses" keep the Agent from walking down the same dead ends again;
+3. Humans can review and correct the status directly.
+
+Similarly, use a vector store or full-text index for retrieval-style knowledge and a key-value store for exact facts; do not pile all memory into the prompt.
+
+---
+
+## 5. Technique 4: Why Should Sub-Agents Have Isolated Context?
+
+Sharing one context between the main agent and sub-agents is a common cause of runaway long tasks. A more stable structure is:
+
+- A sub-agent receives only **a self-contained task brief** and the necessary file paths, and does not inherit the main agent's full history;
+- When done, a sub-agent returns only **structured results** (conclusions, evidence, which files changed, what is unfinished);
+- The main agent keeps only the result summary, leaving the lengthy exploration in the sub-agent's own session.
+
+This is essentially a division of labor between "exploration" and "decision-making": exploration produces a lot of noise, so let it happen in an isolated room; the main thread receives only clean conclusions. Multiple independent subtasks can also run in parallel to shorten total time.
+
+---
+
+## 6. Technique 5: Context Almost Full — How Do You Compact and Hand Off?
+
+Even the best trimming cannot stop the number of rounds from growing, so proactive compaction is needed:
+
+- **Make the trigger explicit**: trigger when context usage crosses a threshold or when a stage completes, rather than waiting for an overflow error.
+- **Compaction is not summarizing the whole transcript**: keep goals, decisions made, completed items, unresolved blockers, key file paths, and the latest user requirements; drop repeated tool output and reasoning that has been overturned.
+- **A handoff document beats a rolling summary**: generate a "handoff note to the next version of myself" on each compaction, stating what to continue doing and what not to redo.
+- **Keep the original evidence**: facts mentioned in the summary after compaction must be traceable through files or logs, so a distorted summary is not treated as truth.
+
+A practical acceptance test: hand the compacted context to a brand-new session and see whether it can keep making progress without asking questions. If it can, the compaction passes.
+
+---
+
+## 7. Technique 6: With Many Tools and Documents, Why Load On Demand (Progressive Disclosure)?
+
+Stuffing the full descriptions of dozens of tools into the system prompt is another kind of waste. A better approach is layered disclosure:
+
+1. Put only tool names and a one-line purpose in the prompt;
+2. When the model decides it needs a tool, it reads that tool's detailed docs or usage notes;
+3. Large reference material such as Skills, templates, and examples is listed as a table of contents and loaded only when used.
+
+This keeps the initial context small without sacrificing capability coverage.
+
+---
+
+## 8. A Troubleshooting Table
+
+| Symptom | More likely cause | Technique to use |
+| --- | --- | --- |
+| Forgetting rules set earlier | Rules buried in the middle of a long history | Information layering, keeping hard constraints during compaction |
+| Repeatedly chasing the same wrong direction | Ruled-out hypotheses are not recorded | Status files, handoff documents |
+| Getting slower and more expensive | Tool output and history replayed in full | Output trimming, sub-agent isolation |
+| Long report cut off halfway | Single-round context is too heavy | Write large files to disk, work in chunks |
+| Subtasks interfering with each other | Shared context | Isolated sub-agent context + structured returns |
+| Answers cite outdated conclusions | History polluted by the Agent itself | Stage compaction, keep only confirmed facts |
+
+---
+
+## 9. An Action Checklist: In What Order Can You Refactor an Agent Today?
+
+If you need to refactor your Agent today, do it in this order:
+
+1. Review the last 20 failed runs and note which round each failed in and how much noise was in the context at the time;
+2. Add a length cap and a truncation notice to every tool return;
+3. Add a task status file to the project and require it to be updated after each stage;
+4. Move exploratory subtasks out so only the main thread receives conclusions;
+5. Set a compaction trigger threshold and write a handoff template;
+6. Switch large reference material to on-demand reading.
+
+Context engineering has no silver bullet, but it has a very simple core: **every time you add another paragraph, ask yourself, "does it really need to see this right now?"** Move out everything whose answer is no, and the Agent's stability and cost usually improve right away.
+
+*Translation note: This English version is translated from the original Chinese article [中文原文](/posts/2026-12-16-context-engineering-for-long-running-agents) first published on 2026-12-16 and last updated on 2026-12-16. In case of discrepancy, the original Chinese version prevails.*
+
+---
+
+## FAQ
+
+### Why do Agents still drift off course on long tasks even when the context window gets bigger?
+
+A bigger window only solves whether everything fits, not whether the model can see it clearly: information in the middle decays, attention gets diluted, cost and latency grow linearly, and the model's own history pollutes later reasoning.
+
+### What should I do when tool output is too long?
+
+Truncate at the tool layer and note that the model can continue reading with an offset; filter noise with jq, grep, or pagination before it reaches the model; fix the output format; and write large files to disk while keeping only paths and summaries in context.
+
+### When should context be compacted, and what should be kept?
+
+Trigger it when context usage crosses a threshold or a stage is completed. Keep goals, decisions already made, completed items, unresolved blockers, key file paths, and the latest user requirements; drop repeated tool output and reasoning that has been overturned.
+
+### Should sub-agents share the main agent's context?
+
+No. A sub-agent receives only a self-contained task brief and the necessary file paths, returns only structured results when done, and the main agent keeps only the result summary.
+
+### How do I know whether a context compaction was good enough?
+
+Hand the compacted context to a brand-new session and see whether it can keep making progress without asking questions. If it can, the compaction passes.

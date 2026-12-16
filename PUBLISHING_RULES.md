@@ -106,6 +106,8 @@ summary: "今日学习内容概览"
 
 完整字段说明与可复制模板见 `docs/ARTICLE_SEO_GEO_TEMPLATE.md`。
 
+- **英文版**：英文翻译版文章放在 `content/en/posts/<slug>.mdx`，需包含 `lang: en`、`original` 字段及英文 `tldr` / `faq` / `howto`，正文末尾为 `## FAQ` 且与 frontmatter 逐字一致，并附译注；详见 `docs/ARTICLE_SEO_GEO_TEMPLATE.md` 的「英文版 / 翻译规范」一节。站点自动收录，无需改代码。
+
 ## 违规处理
 
 如果发现违反规则的内容：

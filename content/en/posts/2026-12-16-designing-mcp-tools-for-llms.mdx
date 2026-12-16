@@ -1,0 +1,217 @@
+---
+title: "Designing MCP Tools in Practice: Seven Principles That Make Models Use Them Well and Correctly"
+date: "2026-12-16"
+updated: "2026-12-16"
+lang: en
+original: "/posts/2026-12-16-designing-mcp-tools-for-llms"
+tags: ["MCP", "AI Agents", "Tool Design", "Engineering", "LLM"]
+summary: "When you write tools for an Agent, the hard part is not making the endpoint work, but helping the model pick the right tool at the right time, fill in the right parameters, and understand the result. This article lays out seven practical MCP tool design principles — naming, descriptions, parameters, return values, error messages, read/write separation, and tool count control — ordered by their impact on user experience, so your Agent takes fewer detours, invents fewer parameters, and makes fewer mis-operations."
+tldr:
+  - "Tools are not API docs written for humans; they are the model's only “hands” during reasoning, and your tool descriptions and return structures directly determine the quality of the model's next decision."
+  - "Name tools with verb + object, state when to use them and where their boundaries are in the description, and keep required parameters to a minimum."
+  - "Return summaries and totals instead of raw dumps, and make error messages tell the model what went wrong, what was expected, and whether it can retry."
+  - "Separate read and write tools, preview write operations before confirmation and make them idempotent, and cap the total number of tools by exposing them in task-scoped groups."
+faq:
+  - q: "What naming convention should I use for MCP tools?"
+    a: "Use verb + object. Read tools use get / list / search / read, and write tools use create / update / delete / send. Keep one consistent style across the service and avoid semantic collisions with existing tools."
+  - q: "What should an MCP tool description include besides what the tool does?"
+    a: "It should also state the trigger (what user intent should invoke the tool) and the boundaries (when not to use it and which tool to use instead). With many tools, boundaries reduce mis-invocations more than capabilities do."
+  - q: "What should I do when an MCP tool has too many parameters and the model keeps filling them wrong?"
+    a: "Set defaults wherever possible, replace free-form strings with enums, merge either-or parameter pairs, and give each parameter a clear name and a format example. If there are still too many parameters, split the tool into two steps: list candidates first, then operate by ID."
+  - q: "What error message should an MCP tool return when a call fails?"
+    a: "An error message should cover three things: what went wrong, what was expected, and whether the model can retry. Also return business-level empty results separately from call errors so the model does not assume the tool is broken and keep retrying."
+  - q: "What do I need to watch out for with write-type MCP tools?"
+    a: "Separate read and write tools, return a detailed change list from write tools, split high-risk operations into a prepare_* preview and an apply_* confirmation, and design them to be idempotent so repeated calls do not create duplicate data."
+howto:
+  - name: "Check tool naming"
+    text: "From the name alone, can you tell what the tool does and whether it modifies data?"
+  - name: "Check tool descriptions"
+    text: "Confirm the description states the trigger conditions and how the tool differs from similar tools."
+  - name: "Check parameter design"
+    text: "Confirm required parameters are kept to a minimum and formats are shown with examples."
+  - name: "Check return values"
+    text: "Confirm normal return values are compact, field names are consistent, and lists include a total count."
+  - name: "Check error messages"
+    text: "Confirm that when a parameter is wrong, the model can derive the fix directly from the error message."
+  - name: "Check write operations"
+    text: "Confirm write operations are separated and return a detailed change list."
+  - name: "Check tool count"
+    text: "Confirm the total number of tools is restrained and grouped by scenario."
+type: "tutorial"
+---
+
+# Designing MCP Tools in Practice: Seven Principles That Make Models Use Them Well and Correctly
+
+## The Bottom Line
+
+Many teams build their first MCP integration by wrapping internal REST APIs one-to-one as tools: as many parameters as the API has fields, and the response JSON passed straight back. As a result, the Agent either cannot figure out which tool to call, invents a value among a dozen required parameters, or receives a huge nested payload and answers the wrong question.
+
+**A tool is not an API doc written for humans; it is the model's only "hand" during reasoning.** Your tool descriptions and return structures directly determine the quality of the model's next decision.
+
+The seven principles below are ordered from greatest to least impact on the user experience:
+
+| Principle | The one-line takeaway |
+| --- | --- |
+| Naming | Use verb + object so the name shows whether the tool modifies data |
+| Description | State what it does, when to use it, and its boundaries — not just the capability |
+| Parameters | Minimize required fields; use defaults and enums to cut down mistakes |
+| Return values | Give the model a summary, not a database dump; truncate lists and report the total |
+| Error messages | Tell the model what went wrong, what was expected, and whether to retry |
+| Read/write & permissions | Separate reads from writes; confirm write operations before applying them and make them idempotent |
+| Tool count | Cap the total and expose tools in task-scoped groups on demand |
+
+---
+
+## 1. Why Should MCP Tools Be Named Verb + Object?
+
+Models choose tools based on the semantic similarity between the name/description and the task. Names like `getUserInfoById`, `queryDataV2`, and `handleOrder` carry almost no signal for a model.
+
+Better examples:
+
+- `search_orders`: search orders by criteria
+- `create_reminder`: create a reminder
+- `read_document`: read the content of a document
+
+Naming guidelines:
+
+- **One tool does one thing**, and the name makes it clear whether it modifies data. Read tools use `get` / `list` / `search` / `read`; write tools use `create` / `update` / `delete` / `send`.
+- Keep a consistent style (all snake_case or all camelCase) instead of mixing naming habits within one service.
+- If the toolset already has a `search_docs`, do not name a new tool `find_document`; semantic collisions make it hard for the model to choose between the two.
+
+---
+
+## 2. Why Must a Tool Description State When to Use It?
+
+Many tool descriptions stop at a capability statement: "Query the database." What the model actually needs is the **trigger condition**:
+
+```text
+List blog posts by keyword and date range.
+Use this tool when the user asks "what have I written recently" or "help me find posts on a topic."
+Not suitable for full-text content search; use search_posts_fulltext for that.
+```
+
+A good description usually has three parts:
+
+1. **Function**: one sentence on what it does.
+2. **When to use it**: what user intent should trigger a call.
+3. **Boundaries**: when not to use it, and which tool to use instead.
+
+When there are many tools, the "boundaries" in a description reduce mis-invocations more than the "function" does. If two tools are easy to confuse, mention each other in both descriptions.
+
+---
+
+## 3. How Should Tool Parameters Be Designed So the Model Makes Fewer Mistakes?
+
+Every required parameter is a pitfall the model may fill in wrongly — or invent.
+
+- **Set defaults wherever possible.** For example, `limit` defaults to 20, `order` defaults to reverse chronological, and `timezone` defaults to the user's time zone.
+- **Use enums instead of free-form strings.** Defining `status` as `["open", "closed", "all"]` is far more reliable than "pass a reasonable status value".
+- **Merge either-or parameter pairs.** Instead of two required fields `start_date` + `end_date`, offer `time_range` (such as `today` / `last_7_days` / `last_30_days` / `custom`) plus optional start and end dates.
+- **Make parameter names self-explanatory.** `post_id` beats `id`, and `keyword` beats `q`. Models do not guess what abbreviations mean.
+- **Include format examples in parameter descriptions**: write dates as `YYYY-MM-DD` and give a real example.
+
+If there are still too many parameters, consider splitting into two steps — "list candidates first, then operate by ID" — which succeeds far more often than asking the model to fill in ten fields at once.
+
+---
+
+## 4. Why Should Return Values Be a Summary Instead of a Database Dump?
+
+A JSON response with hundreds of lines and a dozen levels of nesting both wastes context and buries the key information.
+
+- **Return only the fields needed to finish the task.** If the model only needs the title, date, and link, do not bring back the full body and internal metadata.
+- **Truncate lists by default and report the total.** Return the first N items along with `total` and `has_more` so the model can decide whether to narrow the query.
+- **Keep field names consistent.** Do not call the same entity `author` in one tool and `creator` in another, or the model will make mistakes when chaining information across tools.
+- **Give large objects an ID and a summary, and support a second read.** List tools return lightweight summaries; detail tools fetch the full content by ID, paging if necessary.
+
+In one sentence: **the return structure itself is a prompt for the model**. This is the same point as "trimming and structuring tool output" in [Context Engineering in Practice: Six Techniques to Keep AI Agents on Track on Long Tasks](/en/posts/2026-12-16-context-engineering-for-long-running-agents): context should hold conclusions and pointers, not raw data. For more on MCP and tool interface design, see the topic page [MCP & Tool Design](/en/topics/mcp-tools).
+
+---
+
+## 5. How Should Error Messages Be Written So the Model Knows What to Do Next?
+
+The most damaging kind of response for an Agent is a vague failure:
+
+```text
+{"error": "request failed"}
+```
+
+With that, the model can only retry the same call or start guessing. A good error message should have three elements:
+
+1. **What went wrong**: which parameter is invalid, or what is missing.
+2. **What was expected**: the valid format, range, or allowed values.
+3. **Whether it can retry**: for a transient failure, say that retrying is fine; for a parameter problem, tell the model how to fix it.
+
+For example:
+
+```text
+Invalid date format: start_date="2026/12/16".
+Use the YYYY-MM-DD format, for example "2026-12-16".
+```
+
+Also, **separate a "business-level empty result" from a call error**: a search that finds nothing should return an empty list with a short explanation instead of throwing an error; otherwise the model assumes the tool is broken and keeps retrying.
+
+---
+
+## 6. Why Separate Reads from Writes, Preview Before Confirming, and Design Writes to Be Idempotent?
+
+The most expensive mistakes an Agent makes always happen on write operations. A few ground rules:
+
+- **Keep read and write tools separate.** Do not use a single `update_record` distinguished by a `dry_run` parameter — the model easily forgets to pass it.
+- **Have write tools return a detailed change list**: what changed, from what to what, and how many records were affected.
+- **Split high-risk operations into two steps**: first `prepare_*` to generate a change preview, then `apply_*` after the user or calling layer confirms.
+- **Design for idempotency**: repeating the same request should not create duplicate data — for example, attach an idempotency key when sending notifications.
+
+Also state in the tool description whether it modifies data, so the model knows during outer orchestration whether it should ask for confirmation first.
+
+---
+
+## 7. Are More Tools Always Better? Why Cap the Count and Expose Tools on Demand?
+
+More tools are not always better. Exposing dozens of tools at once increases both selection difficulty and error rates, and the tool descriptions themselves eat into the context.
+
+- **Group by scenario**: keep query, creation, and management tools separate, and have the outer layer load only the relevant group for the current task stage.
+- **Merge overly fine-grained tools**: if `set_title`, `set_tags`, and `set_summary` are always called together, merge them into one `update_post`.
+- **Clean up regularly**: after launch, review call logs; for tools nobody uses or that are frequently mis-called, rewrite the description or take them offline.
+- **Write a "minimal working example" for each tool** and put it in the tool description or service docs — models fill in parameters better from an example than from reading a schema cold.
+
+---
+
+## How Do I Self-Check MCP Tool Design Before Launch?
+
+Before handing an MCP service to an Agent, go through this checklist item by item:
+
+1. From the name alone, can you tell what the tool does and whether it modifies data?
+2. Does the description state the trigger conditions and how it differs from similar tools?
+3. Are required parameters kept to a minimum, with format examples?
+4. Are normal return values compact, field names consistent, and lists given a total count?
+5. When a parameter is wrong, can the model derive the fix directly from the error message?
+6. Are write operations separated and accompanied by a detailed change list?
+7. Is the total number of tools restrained, and are they grouped by scenario?
+
+The quality of tool design ultimately shows up as Agents taking fewer detours, inventing fewer parameters, and making fewer mis-operations. Time spent on this up front pays off far better than patching it later in the prompt.
+
+*Translation note: This English version is translated from the original Chinese article [中文原文](/posts/2026-12-16-designing-mcp-tools-for-llms) first published on 2026-12-16 and last updated on 2026-12-16. In case of discrepancy, the original Chinese version prevails.*
+
+---
+
+## FAQ
+
+### What naming convention should I use for MCP tools?
+
+Use verb + object. Read tools use get / list / search / read, and write tools use create / update / delete / send. Keep one consistent style across the service and avoid semantic collisions with existing tools.
+
+### What should an MCP tool description include besides what the tool does?
+
+It should also state the trigger (what user intent should invoke the tool) and the boundaries (when not to use it and which tool to use instead). With many tools, boundaries reduce mis-invocations more than capabilities do.
+
+### What should I do when an MCP tool has too many parameters and the model keeps filling them wrong?
+
+Set defaults wherever possible, replace free-form strings with enums, merge either-or parameter pairs, and give each parameter a clear name and a format example. If there are still too many parameters, split the tool into two steps: list candidates first, then operate by ID.
+
+### What error message should an MCP tool return when a call fails?
+
+An error message should cover three things: what went wrong, what was expected, and whether the model can retry. Also return business-level empty results separately from call errors so the model does not assume the tool is broken and keep retrying.
+
+### What do I need to watch out for with write-type MCP tools?
+
+Separate read and write tools, return a detailed change list from write tools, split high-risk operations into a prepare_* preview and an apply_* confirmation, and design them to be idempotent so repeated calls do not create duplicate data.
