@@ -51,7 +51,7 @@ function Stat({ value, label }: { value: number; label: string }) {
 
 export function Hero({ postCount, tagCount, dayCount, tags }: HeroProps) {
   return (
-    <section className="relative flex min-h-[600px] items-center justify-center overflow-hidden py-12 lg:min-h-[720px]">
+    <section className="full-bleed relative flex min-h-[600px] items-center justify-center overflow-hidden py-12 lg:min-h-[720px]">
       {/* 极光背景 */}
       <div aria-hidden="true" className="absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute left-1/2 top-[-18%] h-[520px] w-[720px] -translate-x-1/2 rounded-full bg-brand/25 blur-[120px] animate-aurora-drift dark:bg-brand/20" />

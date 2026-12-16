@@ -7,6 +7,8 @@ const HIGHLIGHTS = ['轻量服务器', '对象存储', '智能体开发平台'];
 interface TencentCloudAdProps {
   /** banner：较宽的横幅样式；inline：正文中部较紧凑的样式 */
   variant?: 'banner' | 'inline';
+  /** 占满视口宽度：去掉圆角与左右边框，内部内容保持居中限宽 */
+  fullWidth?: boolean;
   className?: string;
 }
 
@@ -15,9 +17,13 @@ interface TencentCloudAdProps {
  */
 export function TencentCloudAd({
   variant = 'banner',
+  fullWidth = false,
   className = '',
 }: TencentCloudAdProps) {
   const isInline = variant === 'inline';
+  const pad = isInline
+    ? 'gap-4 p-5 sm:flex-row sm:items-center sm:gap-6 sm:p-6'
+    : 'gap-5 p-6 sm:flex-row sm:items-center sm:gap-8 sm:p-7';
 
   return (
     <a
@@ -26,11 +32,11 @@ export function TencentCloudAd({
       rel="sponsored noopener noreferrer"
       aria-label="推广：腾讯云国际站全站云产品大促"
       className={[
-        'group relative flex flex-col overflow-hidden rounded-xl border border-sky-200/70',
+        'group relative block overflow-hidden border border-sky-200/70',
+        fullWidth ? 'rounded-none border-x-0 sm:rounded-none' : 'rounded-xl',
         'bg-gradient-to-br from-sky-50 via-white to-blue-50',
         'dark:border-sky-500/20 dark:from-sky-950/40 dark:via-card dark:to-blue-950/30',
         'transition-all duration-200 hover:border-sky-400/70 hover:shadow-md hover:shadow-sky-500/10',
-        isInline ? 'gap-4 p-5 sm:flex-row sm:items-center sm:gap-6 sm:p-6' : 'gap-5 p-6 sm:flex-row sm:items-center sm:gap-8 sm:p-7',
         className,
       ].join(' ')}
     >
@@ -40,6 +46,7 @@ export function TencentCloudAd({
         className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-sky-400/20 blur-3xl dark:bg-sky-500/10"
       />
 
+      <div className={['relative flex w-full flex-col', pad, fullWidth ? 'mx-auto max-w-6xl' : ''].join(' ')}>
       <div className="relative flex min-w-0 flex-1 items-start gap-4">
         <div
           aria-hidden="true"
@@ -91,6 +98,7 @@ export function TencentCloudAd({
           查看活动
           <ArrowUpRight className="h-4 w-4" />
         </span>
+      </div>
       </div>
     </a>
   );

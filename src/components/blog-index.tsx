@@ -65,7 +65,9 @@ export function BlogIndex({
 
         {/* 推广位 - 腾讯云国际站大促 */}
         <Reveal className="my-12">
-          <TencentCloudAd variant="banner" />
+          <div className="full-bleed">
+            <TencentCloudAd variant="banner" fullWidth />
+          </div>
         </Reveal>
 
         <Pagination currentPage={currentPage} totalPages={totalPages} />
