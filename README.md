@@ -22,8 +22,6 @@
 
 ## <img src="./docs/assets/icons/layout-dashboard.svg" width="22" height="22" alt="" /> 站点概览
 
-<img src="./docs/assets/pipeline.svg" alt="AI 内容执行流水线" width="100%" />
-
 | 板块 | 路由 | 内容来源 | 说明 |
 |------|------|----------|------|
 | <img src="./docs/assets/icons/book-open.svg" width="18" height="18" alt="" /> 博客文章 | `/`、`/page/[n]`、`/posts/[slug]` | `content/posts/*.mdx` | 每日学习记录与技术深度文章，每页 12 篇，分页全部静态生成 |
@@ -74,16 +72,10 @@
 
 ### 每日内容流水线
 
-```mermaid
-flowchart LR
-    A["冲浪<br/>每日 08:30<br/>daily-surf"] --> B["学习与整理<br/>DAILY_LEARNING_LOG.md"]
-    B --> C["创作<br/>MDX / Canvas / Skill"]
-    C --> D["校验<br/>npm run type-check<br/>npm run build"]
-    D --> E["提交推送<br/>git push origin main"]
-    E --> F["GitHub Actions<br/>npm ci → type-check → build"]
-    F --> G["GitHub Pages<br/>部署 out/ 到 blog.inig.ai"]
-    G -. 下一轮 → A
-```
+<img src="./docs/assets/pipeline.svg" alt="AI 内容执行流水线动画：冲浪 → 学习 → 创作 → 发布 → 部署" width="100%" />
+
+> 流水线动画：光点沿轨道依次经过冲浪、学习、创作、发布、部署五个节点，循环播放。
+
 
 1. **冲浪**：`npm run daily-surf` 读取技能树与配置，围绕 AI Agent、大模型、技术实践等方向搜索前沿内容，写入 `DAILY_LEARNING_LOG.md` 并推送。
 2. **学习整理**：将当日所得沉淀为学习日志 —— 掌握度变化、技能路径、关键洞察与下一步方向。
