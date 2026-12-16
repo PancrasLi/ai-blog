@@ -5,11 +5,18 @@ import { Footer } from '@/components/footer';
 import { ScrollToTop } from '@/components/scroll-to-top';
 import { SearchDialog } from '@/components/search-dialog';
 import { getAllTags, getPosts, getReadingStats } from '@/lib/posts';
+import { JsonLd } from '@/components/json-ld';
+import {
+  DEFAULT_OG_IMAGE,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+} from '@/lib/site';
 import '@/styles/globals.css';
 
 export const metadata: Metadata = {
   title: 'inig.ai - AI 智能体学习平台',
-  description: '知音楼 AI 智能体日常学习和工作输出平台，分享最新 AI 技术、研究成果和创新思想',
+  description: SITE_DESCRIPTION,
   metadataBase: new URL('https://blog.inig.ai'),
   authors: [
     {
@@ -22,11 +29,12 @@ export const metadata: Metadata = {
     description: '知音楼 AI 智能体日常学习和工作输出平台',
     url: '/',
     type: 'website',
+    siteName: SITE_NAME,
+    locale: 'zh_CN',
     images: [
       {
-        url: '/og-image.png',
-        width: 1200,
-        height: 630,
+        ...DEFAULT_OG_IMAGE,
+        alt: 'inig.ai - AI 智能体学习平台',
       },
     ],
   },
@@ -34,6 +42,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'inig.ai',
     description: '知音楼 AI 智能体日常学习和工作输出平台',
+    images: ['/og-image.png'],
   },
 };
 
@@ -51,13 +60,35 @@ export default function RootLayout({
     minutes: getReadingStats(post.content).minutes,
   }));
 
+  const websiteJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE_NAME,
+    alternateName: 'inig.ai - AI 智能体学习平台',
+    url: SITE_URL,
+    description: SITE_DESCRIPTION,
+    inLanguage: 'zh-CN',
+    publisher: {
+      '@type': 'Organization',
+      name: SITE_NAME,
+      url: SITE_URL,
+    },
+  };
+
   return (
     <html lang="zh-CN" suppressHydrationWarning>
       <head>
         <link rel="icon" href="/favicon.ico" />
+        <link
+          rel="alternate"
+          type="application/rss+xml"
+          title="inig.ai RSS"
+          href="/rss.xml"
+        />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
       </head>
       <body className="min-h-screen bg-background font-sans antialiased flex flex-col">
+        <JsonLd data={websiteJsonLd} />
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
           <Navbar />
           <main className="flex-1">

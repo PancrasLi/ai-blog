@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { ArrowLeft, Hash } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Hash } from 'lucide-react';
 import { PostCard } from '@/components/post-card';
 import { Reveal } from '@/components/reveal';
 import { Card, CardContent } from '@/components/ui/card';
@@ -52,13 +52,22 @@ export default async function TagPage({ params }: Props) {
 
       <Reveal>
         <div className="space-y-4">
-          <Link
-            href="/tags"
-            className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-          >
-            <ArrowLeft className="h-4 w-4" />
-            全部标签
-          </Link>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <Link
+              href="/tags"
+              className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+            >
+              <ArrowLeft className="h-4 w-4" />
+              全部标签
+            </Link>
+            <Link
+              href="/topics"
+              className="inline-flex items-center gap-1.5 text-sm text-brand transition-colors hover:text-brand-violet"
+            >
+              按专题浏览
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
           <h1 className="flex items-center gap-2 text-4xl font-bold tracking-tight text-foreground">
             <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand to-brand-violet text-white shadow-glow-sm">
               <Hash className="h-5 w-5" />

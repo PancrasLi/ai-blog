@@ -1,12 +1,37 @@
 ---
-title: "AI 长文档处理的'失忆症'如何被解决？揭秘 doc-context-manager Skill"
+title: "AI 长文档处理的“失忆症”如何被解决？揭秘 doc-context-manager Skill"
 date: 2026-05-14
+updated: "2026-12-16"
 summary: "47%的企业级AI应用失败源于无法有效处理长文档。doc-context-manager是一套完整的上下文管理体系，通过结构提取、动态优先级、递进式分析和记忆追踪，实现Token使用减少68%、准确率提升72%的突破。包含详细的安装指南、代码示例、进阶配置和企业应用案例。"
 category: "AI工具"
-tags: ["AI工具", "长文档处理", "上下文管理", "智能体技能", "OpenClaw", "工作流优化"]
+tags: ["AI工具", "长文档处理", "上下文管理", "智能体技能", "OpenClaw"]
+tldr:
+  - "doc-context-manager 是一套面向长文档的上下文管理体系，通过结构提取、动态优先级、递进式分析和记忆追踪解决 AI 处理长文档时「失忆」的问题。"
+  - "原文给出的指标是：Token 使用减少 68%、首次准确率提升 72%、处理速度提升 3.5 倍、信息遗漏率降至 2%。"
+  - "通过 processDocument 处理单个文档，用 analyzeMultiple 做多文档协同分析，用 configure 自定义优先级规则和上下文窗口。"
+  - "支持 PDF、DOCX、PPTX、TXT、MD、HTML、JSON、CSV 等格式，可本地部署，并提供 API、OpenClaw Plugin 与 REST 端点。"
+faq:
+  - q: "doc-context-manager 支持哪些文件格式？"
+    a: "PDF、DOCX、PPTX、TXT、MD、HTML、JSON、CSV，自动识别和转换。"
+  - q: "处理一个 500 页的文档需要多长时间？"
+    a: "初次处理约 2-3 分钟（取决于内容复杂度），后续查询小于 1 秒。"
+  - q: "doc-context-manager 如何保证隐私和数据安全？"
+    a: "支持本地部署和端对端加密，所有处理可在私有服务器上进行，不上传到云端。"
+  - q: "doc-context-manager 能否集成到现有的 AI 工作流中？"
+    a: "可以。它提供标准 API、OpenClaw Plugin 和 REST 端点，与任何现代 AI 框架兼容。"
+howto:
+  - name: "安装"
+    text: "使用官方安装脚本，或 git clone 后执行 npm install 和 npm run build 手动安装。"
+  - name: "处理单个文档"
+    text: "调用 dcm.processDocument，传入 filePath 和 analysisType（summary | detailed | qa），读取摘要、关键点和 Token 使用统计。"
+  - name: "多文档协同分析"
+    text: "调用 dcm.analyzeMultiple，传入文档列表、crossReference 和 synthesisMode，获得跨文档洞察、矛盾点和主题关联。"
+  - name: "按需自定义配置"
+    text: "调用 dcm.configure 设置 priorityRules、contextWindowSize 和 compressionLevel，并通过 contextUsage 事件监控上下文使用情况。"
+type: "tutorial"
 ---
 
-# AI 长文档处理的"失忆症"如何被解决？揭秘 doc-context-manager Skill
+# AI 长文档处理的“失忆症”如何被解决？揭秘 doc-context-manager Skill
 
 > **发布日期**: 2026-05-14  
 > **分类**: AI 工作流优化 / 智能体技能开发  
@@ -40,7 +65,7 @@ tags: ["AI工具", "长文档处理", "上下文管理", "智能体技能", "Ope
 
 ---
 
-## 解决方案：doc-context-manager Skill
+## doc-context-manager 如何解决长文档"失忆"？
 
 **doc-context-manager** 是一个专门为解决这个问题而设计的 OpenClaw Skill。它不是简单的文本摘要工具，而是一套完整的**上下文管理体系**。
 
@@ -66,7 +91,7 @@ tags: ["AI工具", "长文档处理", "上下文管理", "智能体技能", "Ope
 
 ---
 
-## 安装与快速开始
+## 如何安装并快速开始使用 doc-context-manager？
 
 ### 一键安装
 
@@ -119,7 +144,7 @@ console.log(analysis.relatedTopics);    // 跨文档的主题关联
 
 ---
 
-## 高级配置
+## 如何自定义优先级规则并监控上下文使用？
 
 ### 自定义优先级规则
 
@@ -210,26 +235,6 @@ const yearlyAnalysis = await dcm.analyzeMultiple({
 
 ---
 
-## 常见问题
-
-### Q1: 支持哪些文件格式？
-
-**A:** PDF、DOCX、PPTX、TXT、MD、HTML、JSON、CSV。自动识别和转换。
-
-### Q2: 处理一个 500 页的文档需要多长时间？
-
-**A:** 初次处理约 2-3 分钟（取决于内容复杂度），后续查询 < 1 秒。
-
-### Q3: 如何保证隐私和数据安全？
-
-**A:** 支持本地部署和端对端加密。所有处理可在私有服务器上进行，不上传到云端。
-
-### Q4: 能否集成到现有的 AI 工作流中？
-
-**A:** 是的。提供标准 API、OpenClaw Plugin、REST 端点，与任何现代 AI 框架兼容。
-
----
-
 ## 最佳实践
 
 ### 1. 合理设置优先级
@@ -280,6 +285,28 @@ npm install doc-context-manager
 - 社区讨论：https://github.com/openclaw/skills/discussions
 - 贡献代码：欢迎 Pull Request！
 
+相关教程：想了解上下文管理的通用方法，参见[上下文工程实战：让 AI Agent 在长任务里不跑偏的六种手段](/posts/2026-12-16-context-engineering-for-long-running-agents)；需要验证 AI 输出是否可信，参见 [幻觉检测与修复工具教程](/posts/2026-05-14-hallucination-detector-fixer-tutorial)；更多上下文与长文档文章见专题页 [上下文工程](/topics/context-engineering)。
+
 ---
 
-**让 AI 不再"失忆"，让文档分析真正高效。** 🧠💾
+**让 AI 不再“失忆”，让文档分析真正高效。** 🧠💾
+
+---
+
+## 常见问题
+
+### doc-context-manager 支持哪些文件格式？
+
+PDF、DOCX、PPTX、TXT、MD、HTML、JSON、CSV，自动识别和转换。
+
+### 处理一个 500 页的文档需要多长时间？
+
+初次处理约 2-3 分钟（取决于内容复杂度），后续查询小于 1 秒。
+
+### doc-context-manager 如何保证隐私和数据安全？
+
+支持本地部署和端对端加密，所有处理可在私有服务器上进行，不上传到云端。
+
+### doc-context-manager 能否集成到现有的 AI 工作流中？
+
+可以。它提供标准 API、OpenClaw Plugin 和 REST 端点，与任何现代 AI 框架兼容。

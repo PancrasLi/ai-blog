@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { ArrowLeft, Hash } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Hash } from 'lucide-react';
 import Link from 'next/link';
 import { TagCloud } from '@/components/tag-cloud';
 import { Reveal } from '@/components/reveal';
@@ -22,13 +22,22 @@ export default function TagsPage() {
       />
 
       <Reveal>
-        <Link
-          href="/"
-          className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          返回首页
-        </Link>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            返回首页
+          </Link>
+          <Link
+            href="/topics"
+            className="inline-flex items-center gap-1.5 text-sm text-brand transition-colors hover:text-brand-violet"
+          >
+            按专题浏览
+            <ArrowRight className="h-4 w-4" />
+          </Link>
+        </div>
       </Reveal>
 
       <Reveal delay={60}>

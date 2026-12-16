@@ -85,6 +85,27 @@ summary: "今日学习内容概览"
 - 明天的目标
 ```
 
+> 注：上面的示例仅展示最小字段；自 2026-12-16 起新文章还需补齐 `updated`、`tldr`、`faq` 等字段，完整规范见下节及 [docs/ARTICLE_SEO_GEO_TEMPLATE.md](docs/ARTICLE_SEO_GEO_TEMPLATE.md)。
+
+### SEO / GEO 文章规范（补充）
+
+面向搜索引擎与 AI 搜索引用，所有文章（含每日 19:00 自动生成与手动新增）需遵循 [docs/ARTICLE_SEO_GEO_TEMPLATE.md](docs/ARTICLE_SEO_GEO_TEMPLATE.md)，要点如下：
+
+- **frontmatter 新增字段**：
+  - `updated`（`"YYYY-MM-DD"`，实质性修改时更新；「最后更新」由站点自动显示）
+  - `tldr`（字符串数组，2–4 条，每条一句话直接给出结论）
+  - `faq`（3–5 个 `{ q, a }`，问句为真实用户问法，答案必须能在正文找到依据）
+  - `howto`（可选，`[{ name, text }]`，仅操作/教程类且步骤来自原文）
+  - `type`（可选，文章类型标记）
+- **正文要求**：
+  - H1 后紧跟 TL;DR（由 `tldr` 自动渲染，正文保留或新增「先说结论」）；
+  - H2 小标题尽量用问句或明确结论句，多对象对比使用 Markdown 表格；
+  - 文末必须有 `## 常见问题`，`### 问句` 与 frontmatter `faq` 一一对应、文字一致；
+  - 正文自然加入 1–3 个站内链接（`/posts/<slug>` 或 `/topics/<slug>`）；
+  - 避免标题党与无出处的精确数字；数据须有来源。
+
+完整字段说明与可复制模板见 `docs/ARTICLE_SEO_GEO_TEMPLATE.md`。
+
 ## 违规处理
 
 如果发现违反规则的内容：
@@ -105,3 +126,4 @@ summary: "今日学习内容概览"
 ## 更新日志
 
 - **2026-04-01**: 初始规则制定，设定每日 19:00 自动发布
+- **2026-12-16**: 补充 SEO / GEO 文章规范（`updated` / `tldr` / `faq` / `howto`、问句小标题、表格、文末常见问题与内链），详见 `docs/ARTICLE_SEO_GEO_TEMPLATE.md`

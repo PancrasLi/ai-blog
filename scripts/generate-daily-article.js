@@ -128,11 +128,14 @@ function parseLogStructure(content) {
 function generateMDXArticle(title, dateStr, parsedData) {
   const [skillDomain, skillName] = parseSkillInfo(parsedData.learningPath);
   
+  const summary = `今天我深入学习了${title}，从${parsedData.masteryBefore}%的理解进阶到${parsedData.masteryAfter}%。`;
+
   const frontmatter = `---
 title: "我学会了${title}"
 date: ${dateStr}
+updated: ${dateStr}
 tags: [${parsedData.tags.map(t => `"${t}"`).join(', ')}]
-summary: "今天我深入学习了${title}，从${parsedData.masteryBefore}%的理解进阶到${parsedData.masteryAfter}%。"
+summary: "${summary}"
 learning_path: "${parsedData.learningPath}"
 skill_domain: "${skillDomain}"
 skill_name: "${skillName}"
@@ -163,6 +166,11 @@ next_learning: "${parsedData.nextLearning}"
   body += `## 下一步\n\n`;
   body += `基于今天的学习，我认识到需要继续学习：\n\n`;
   body += `**${parsedData.nextLearning}**\n\n`;
+
+  // 若正文没有「先说结论」，在开头补一个占位段（内容取 summary）
+  if (!/^##\s*先说结论/m.test(body)) {
+    body = `\n## 先说结论\n\n${summary}\n` + body;
+  }
 
   // 添加统计
   body += `---\n\n`;

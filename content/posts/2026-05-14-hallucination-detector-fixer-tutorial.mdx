@@ -1,12 +1,28 @@
 ---
-title: "AI幻觉终极解决方案：hallucination-detector-fixer让输出100%可信"
+title: "AI 幻觉检测与修复实战：hallucination-detector-fixer 的原理、接入与集成"
 date: 2026-05-14
+updated: "2026-12-16"
 summary: "89%的企业将AI幻觉列为首要关注问题。hallucination-detector-fixer通过多维度真实性验证、知识库交叉检查、逻辑一致性分析，实现92%幻觉消除率和87%自动修复成功率。包含完整的检测原理、代码示例、集成方案和ROI分析。"
 category: "AI工具"
-tags: ["AI安全", "幻觉检测", "真实性验证", "质量保证", "企业应用", "智能体优化"]
+tags: ["AI安全", "幻觉检测", "真实性验证", "企业应用", "智能体优化"]
+tldr:
+  - "hallucination-detector-fixer 是一套多维度幻觉检测、验证和自动修复系统，从事实一致性、内部逻辑、知识边界和置信度匹配四个维度检测幻觉。"
+  - "检测到幻觉后，系统会隔离有问题部分、请求补充验证并生成修正版本，修复结果还需通过二次验证。"
+  - "原文给出的指标是幻觉消除率 92%、误报率 3%、自动修复成功率 87%。"
+  - "通过 pip install hallucination-detector-fixer 安装，可按领域选择知识库，并可用 strict / standard / lenient 三种模式调节灵敏度。"
+faq:
+  - q: "系统如何区分“幻觉”和“合理的不确定性”？"
+    a: "按三类情况区分：完全虚构（如不存在的药物名）直接标记为幻觉；可能错误（如日期偏差）标记为高风险、需验证；合理推测（如“可能发生”）标记为主观观点，不作为幻觉。"
+  - q: "修复的文本质量如何保证？"
+    a: "修复后的文本需要通过二次验证，确保修复本身没有引入新的问题；原文给出的修复成功率为 87%。"
+  - q: "hallucination-detector-fixer 的性能开销大吗？"
+    a: "原文给出的数据是每 1000 字的检测时间约 0.8 秒，可以在生成时实时进行，无需额外等待。"
+  - q: "hallucination-detector-fixer 支持哪些语言？"
+    a: "当前支持中文、英文、日文、韩文，其他语言可通过自定义知识库扩展。"
+type: "tutorial"
 ---
 
-# AI幻觉终极解决方案：hallucination-detector-fixer让输出100%可信
+# AI 幻觉检测与修复实战：hallucination-detector-fixer 的原理、接入与集成
 
 > **发布日期**: 2026-05-14  
 > **技能名**: `hallucination-detector-fixer`  
@@ -62,7 +78,7 @@ AI: "类似案件的判例是《某某诉某某案》(2024年)"
 
 ---
 
-## 解决方案：hallucination-detector-fixer
+## hallucination-detector-fixer 是如何检测和修复幻觉的？
 
 **hallucination-detector-fixer** 是一套完整的 **多维度幻觉检测、验证和自动修复系统**。
 
@@ -152,7 +168,7 @@ AI输出
 
 ---
 
-## 实战使用指南
+## 如何快速接入 hallucination-detector-fixer？
 
 ### 基础用法（3行代码）
 
@@ -258,7 +274,7 @@ corrected_doc = detector.auto_fix_document(long_article)
 
 ---
 
-## 与主流AI平台集成
+## 如何把幻觉检测集成到 Claude 和 OpenClaw Agent？
 
 ### Claude 集成示例
 
@@ -310,7 +326,7 @@ class SafeAgent(Agent):
 
 ---
 
-## 最佳实践
+## 使用幻觉检测的最佳实践有哪些？
 
 ### 1️⃣ 选择合适的知识库
 
@@ -355,29 +371,6 @@ detector.configure_auto_update(
 
 ---
 
-## 常见问题解答
-
-### Q: 系统如何区分"幻觉"和"合理的不确定性"？
-
-**A**: 系统通过3层检查：
-1. **完全虚构**（如不存在的药物名）→ 直接标记为幻觉
-2. **可能错误**（如日期偏差）→ 标记为高风险，需验证
-3. **合理推测**（如"可能发生"）→ 标记为主观观点，不作为幻觉
-
-### Q: 修复的文本质量如何保证？
-
-**A**: 修复后的文本需要通过 **二次验证**，确保修复本身没有引入新的问题。修复成功率 87% 意味着大部分修复是高质量的。
-
-### Q: 性能开销大吗？
-
-**A**: 每 1000 字的检测时间约 0.8 秒，可以在生成时实时进行，无需额外等待。
-
-### Q: 支持哪些语言？
-
-**A**: 当前支持中文、英文、日文、韩文。其他语言可通过自定义知识库扩展。
-
----
-
 ## 下一步行动
 
 ✅ **立即开始**：
@@ -390,6 +383,28 @@ python -c "from hallucination_detector import HallucinationDetector; detector = 
 
 🤝 **社区支持**: GitHub Issues / Discord 社区
 
+相关教程：如果你的 Agent 还要跑长时间任务，可以看看 [agent-task-orchestrator 长期任务编排教程](/posts/2026-05-14-agent-task-orchestrator-tutorial)；需要处理长文档，参见 [doc-context-manager 长文档处理教程](/posts/2026-05-14-doc-context-manager-tutorial)；更多 AI Agent 与工具文章见专题页 [AI Agent 与智能体](/topics/ai-agents)。
+
 ---
 
-**让 AI 输出 100% 可信。** 🛡️✅
+**让 AI 的输出更可验证、更可信赖。** 🛡️✅
+
+---
+
+## 常见问题
+
+### 系统如何区分“幻觉”和“合理的不确定性”？
+
+按三类情况区分：完全虚构（如不存在的药物名）直接标记为幻觉；可能错误（如日期偏差）标记为高风险、需验证；合理推测（如“可能发生”）标记为主观观点，不作为幻觉。
+
+### 修复的文本质量如何保证？
+
+修复后的文本需要通过二次验证，确保修复本身没有引入新的问题；原文给出的修复成功率为 87%。
+
+### hallucination-detector-fixer 的性能开销大吗？
+
+原文给出的数据是每 1000 字的检测时间约 0.8 秒，可以在生成时实时进行，无需额外等待。
+
+### hallucination-detector-fixer 支持哪些语言？
+
+当前支持中文、英文、日文、韩文，其他语言可通过自定义知识库扩展。

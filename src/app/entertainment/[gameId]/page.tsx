@@ -28,9 +28,20 @@ export async function generateMetadata({ params }: PageProps) {
     };
   }
 
+  const url = `/entertainment/${resolvedParams.gameId}`;
+  const description = game.description || `在线游玩 ${game.title}`;
   return {
     title: `${game.title} | H5 游戏`,
-    description: game.description,
+    description,
+    alternates: { canonical: url },
+    openGraph: {
+      title: `${game.title} | H5 游戏`,
+      description,
+      url,
+      type: 'website',
+      siteName: 'inig.ai',
+      locale: 'zh_CN',
+    },
   };
 }
 

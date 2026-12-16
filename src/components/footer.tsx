@@ -37,6 +37,11 @@ export function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/topics" className="transition-colors hover:text-brand">
+                  专题
+                </Link>
+              </li>
+              <li>
                 <Link href="/tags" className="transition-colors hover:text-brand">
                   全部标签
                 </Link>

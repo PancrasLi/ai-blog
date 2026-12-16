@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { MDXRemote } from 'next-mdx-remote/rsc';
@@ -8,6 +9,7 @@ import {
   getReadingStats,
   getSlugs,
 } from '@/lib/posts';
+import { getRelatedPostsByTopic, getTopicsForPost } from '@/lib/topics';
 import { extractHeadings } from '@/lib/toc';
 import { createMdxComponents } from '@/components/mdx-components';
 import { TableOfContents } from '@/components/table-of-contents';
@@ -15,6 +17,7 @@ import { ReadingProgress } from '@/components/reading-progress';
 import { ShareActions } from '@/components/share-actions';
 import { Reveal } from '@/components/reveal';
 import { TencentCloudAd } from '@/components/tencent-cloud-ad';
+import { JsonLd } from '@/components/json-ld';
 import {
   ArrowLeft,
   ArrowRight,
@@ -22,9 +25,18 @@ import {
   Clock,
   FileText,
   Home,
+  Layers,
+  RefreshCw,
   Tag,
 } from 'lucide-react';
 import { formatDate } from '@/lib/utils';
+import {
+  DEFAULT_OG_IMAGE,
+  DEFAULT_OG_IMAGE_ABSOLUTE_URL,
+  SITE_AUTHOR_URL,
+  SITE_NAME,
+  SITE_URL,
+} from '@/lib/site';
 
 interface Props {
   params: Promise<{
@@ -39,7 +51,7 @@ export async function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({ params }: Props) {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = getPostBySlug(slug);
 
@@ -50,20 +62,35 @@ export async function generateMetadata({ params }: Props) {
   }
 
   const url = `/posts/${slug}`;
+  const { title, summary, date, updated, tags } = post.metadata;
+  const ogImage = { ...DEFAULT_OG_IMAGE, alt: title };
+
   return {
-    title: `${post.metadata.title} - inig.ai`,
-    description: post.metadata.summary,
+    title: `${title} - ${SITE_NAME}`,
+    description: summary,
+    keywords: tags,
+    authors: [{ name: SITE_NAME, url: SITE_AUTHOR_URL }],
     alternates: {
       canonical: url,
     },
     openGraph: {
-      title: post.metadata.title,
-      description: post.metadata.summary,
+      title,
+      description: summary,
       url,
       type: 'article',
-      publishedTime: post.metadata.date,
-      authors: ['inig.ai'],
-      tags: post.metadata.tags,
+      publishedTime: date,
+      ...(updated ? { modifiedTime: updated } : {}),
+      authors: [SITE_NAME],
+      tags,
+      siteName: SITE_NAME,
+      locale: 'zh_CN',
+      images: [ogImage],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description: summary,
+      images: ['/og-image.png'],
     },
   };
 }
@@ -80,9 +107,83 @@ export default async function PostPage({ params }: Props) {
   const mdxComponents = createMdxComponents();
   const { words, minutes } = getReadingStats(post.content);
   const { prev, next } = getAdjacentPosts(slug);
+  const topics = getTopicsForPost(post);
+  const relatedPosts = getRelatedPostsByTopic(post, 4);
+
+  const { title, summary, date, updated, tags, tldr, faq, howto } = post.metadata;
+  const showUpdated = Boolean(updated && updated > date);
+  const tldrItems = Array.isArray(tldr) ? tldr : tldr ? [tldr] : [];
+  const tldrText = tldrItems.join(' ');
+  const postUrl = `${SITE_URL}/posts/${post.slug}`;
+  const primaryTopic = topics[0];
+
+  const blogPosting = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: title,
+    description: summary,
+    datePublished: date,
+    dateModified: updated || date,
+    author: { '@type': 'Person', name: SITE_NAME, url: SITE_AUTHOR_URL },
+    publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': postUrl },
+    url: postUrl,
+    inLanguage: 'zh-CN',
+    image: [DEFAULT_OG_IMAGE_ABSOLUTE_URL],
+    keywords: tags.join(','),
+    ...(tags[0] ? { articleSection: tags[0] } : {}),
+    wordCount: words,
+    ...(tldrText ? { abstract: tldrText } : {}),
+  };
+
+  const breadcrumbItems: { name: string; item: string }[] = [
+    { name: '首页', item: `${SITE_URL}/` },
+    ...(primaryTopic
+      ? [{ name: primaryTopic.name, item: `${SITE_URL}/topics/${primaryTopic.slug}` }]
+      : []),
+    { name: title, item: postUrl },
+  ];
+  const breadcrumbList = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbItems.map((crumb, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: crumb.name,
+      item: crumb.item,
+    })),
+  };
+
+  const jsonLd: Record<string, unknown>[] = [blogPosting, breadcrumbList];
+
+  if (faq && faq.length > 0) {
+    jsonLd.push({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faq.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a },
+      })),
+    });
+  }
+
+  if (howto && howto.length > 0) {
+    jsonLd.push({
+      '@context': 'https://schema.org',
+      '@type': 'HowTo',
+      name: title,
+      step: howto.map((step) => ({
+        '@type': 'HowToStep',
+        name: step.name,
+        text: step.text,
+      })),
+    });
+  }
 
   return (
     <div className="relative space-y-8 py-8 pb-16">
+      <JsonLd data={jsonLd} />
       <ReadingProgress />
 
       {/* 背景光晕 */}
@@ -98,20 +199,37 @@ export default async function PostPage({ params }: Props) {
           首页
         </Link>
         <span className="text-muted-foreground/50">/</span>
+        {primaryTopic ? (
+          <>
+            <Link
+              href={`/topics/${primaryTopic.slug}`}
+              className="truncate rounded-full px-2 py-1 transition-colors hover:bg-muted hover:text-foreground"
+            >
+              {primaryTopic.name}
+            </Link>
+            <span className="text-muted-foreground/50">/</span>
+          </>
+        ) : null}
         <span className="truncate px-1 text-foreground/80">文章</span>
       </nav>
 
       {/* 文章头部 */}
       <header className="max-w-3xl mx-auto space-y-5 animate-fade-up">
         <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold leading-tight tracking-tight text-foreground">
-          {post.metadata.title}
+          {title}
         </h1>
 
         <div className="flex flex-wrap items-center gap-2 text-xs sm:text-sm text-muted-foreground">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card/60 px-3 py-1.5">
             <Calendar className="h-3.5 w-3.5 text-brand" />
-            <time dateTime={post.metadata.date}>{formatDate(post.metadata.date)}</time>
+            <time dateTime={date}>{formatDate(date)}</time>
           </span>
+          {showUpdated && updated && (
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card/60 px-3 py-1.5">
+              <RefreshCw className="h-3.5 w-3.5 text-brand" />
+              最后更新：<time dateTime={updated}>{updated}</time>
+            </span>
+          )}
           <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card/60 px-3 py-1.5">
             <FileText className="h-3.5 w-3.5 text-brand" />
             约 {words} 字
@@ -120,28 +238,38 @@ export default async function PostPage({ params }: Props) {
             <Clock className="h-3.5 w-3.5 text-brand" />
             约 {minutes} 分钟读完
           </span>
-          {post.metadata.tags.length > 0 && (
+          {tags.length > 0 && (
             <span className="inline-flex items-center gap-1.5 rounded-full border border-border/70 bg-card/60 px-3 py-1.5">
               <Tag className="h-3.5 w-3.5 text-brand" />
-              {post.metadata.tags.length} 标签
+              {tags.length} 标签
             </span>
           )}
         </div>
 
-        {post.metadata.summary && (
+        {summary && (
           <p className="relative rounded-2xl border border-border/70 bg-card/50 p-5 text-base sm:text-lg leading-relaxed text-muted-foreground backdrop-blur-sm">
             <span
               aria-hidden="true"
               className="absolute inset-y-0 left-0 w-1 rounded-l-2xl bg-gradient-to-b from-brand via-brand-violet to-brand-cyan"
             />
-            {post.metadata.summary}
+            {summary}
           </p>
         )}
 
-        {/* 标签 + 分享 */}
+        {/* 专题徽章 + 标签 + 分享 */}
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex flex-wrap gap-2">
-            {post.metadata.tags.map((tag) => (
+          <div className="flex flex-wrap items-center gap-2">
+            {topics.map((topic) => (
+              <Link
+                key={topic.slug}
+                href={`/topics/${topic.slug}`}
+                className="inline-flex items-center gap-1.5 rounded-full border border-brand-violet/30 bg-brand-violet/10 px-3 py-1 text-xs font-medium text-brand-violet transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-violet/50 hover:bg-brand-violet/15"
+              >
+                <Layers className="h-3 w-3" />
+                {topic.name}
+              </Link>
+            ))}
+            {tags.map((tag) => (
               <Link
                 key={tag}
                 href={`/tags/${encodeURIComponent(tag)}`}
@@ -151,7 +279,7 @@ export default async function PostPage({ params }: Props) {
               </Link>
             ))}
           </div>
-          <ShareActions title={post.metadata.title} />
+          <ShareActions title={title} />
         </div>
 
         <div className="h-px bg-gradient-to-r from-transparent via-border to-transparent" />
@@ -161,6 +289,42 @@ export default async function PostPage({ params }: Props) {
       <div className="max-w-5xl mx-auto lg:grid lg:grid-cols-[minmax(0,1fr)_220px] lg:gap-10">
         <article className="max-w-3xl mx-auto lg:mx-0 w-full min-w-0 space-y-6">
           <TableOfContents headings={headings} variant="mobile" />
+
+          {/* TL;DR 直接回答块 */}
+          {tldrItems.length > 0 && (
+            <section
+              aria-labelledby="tldr-heading"
+              className="relative overflow-hidden rounded-2xl border border-brand/30 bg-brand/[0.06] p-5 sm:p-6"
+            >
+              <span
+                aria-hidden="true"
+                className="absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-brand via-brand-violet to-brand-cyan"
+              />
+              <h2
+                id="tldr-heading"
+                className="mb-3 flex items-center gap-2 text-base font-semibold tracking-tight text-foreground"
+              >
+                <span className="inline-flex items-center rounded-full bg-brand/15 px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wider text-brand">
+                  TL;DR
+                </span>
+                TL;DR（直接回答）
+              </h2>
+              {tldrItems.length === 1 ? (
+                <p className="text-sm sm:text-base leading-relaxed text-foreground/90">
+                  {tldrItems[0]}
+                </p>
+              ) : (
+                <ul className="space-y-2 text-sm sm:text-base leading-relaxed text-foreground/90">
+                  {tldrItems.map((item, index) => (
+                    <li key={index} className="flex gap-2.5">
+                      <span aria-hidden="true" className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          )}
 
           <div className="mdx-content max-w-none break-words overflow-hidden">
             <MDXRemote
@@ -230,6 +394,51 @@ export default async function PostPage({ params }: Props) {
               <div />
             )}
           </nav>
+        </Reveal>
+      )}
+
+      {/* 同专题文章 */}
+      {topics.length > 0 && relatedPosts.length > 0 && (
+        <Reveal>
+          <section
+            aria-labelledby="related-topic-heading"
+            className="max-w-3xl mx-auto rounded-2xl border border-border/70 bg-card/50 p-6 backdrop-blur-sm"
+          >
+            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+              <h2
+                id="related-topic-heading"
+                className="flex items-center gap-2 text-base font-semibold text-foreground"
+              >
+                <Layers className="h-4 w-4 text-brand-violet" />
+                同专题文章
+              </h2>
+              <Link
+                href={`/topics/${topics[0].slug}`}
+                className="inline-flex items-center gap-1 text-sm text-brand transition-colors hover:text-brand-violet"
+              >
+                {topics[0].name}
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            </div>
+            <ul className="divide-y divide-border/60">
+              {relatedPosts.map((related) => (
+                <li key={related.slug}>
+                  <a
+                    href={`/posts/${related.slug}`}
+                    className="group flex flex-col gap-1 py-3 transition-colors"
+                  >
+                    <span className="text-sm font-medium text-foreground transition-colors group-hover:text-brand">
+                      {related.metadata.title}
+                    </span>
+                    <span className="text-xs text-muted-foreground">
+                      <time dateTime={related.metadata.date}>{formatDate(related.metadata.date)}</time>
+                      {related.metadata.summary ? ` · ${related.metadata.summary}` : ''}
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
         </Reveal>
       )}
 

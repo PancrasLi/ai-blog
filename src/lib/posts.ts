@@ -2,12 +2,32 @@ import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
 
+export interface FAQItem {
+  q: string;
+  a: string;
+}
+
+export interface HowToStep {
+  name: string;
+  text: string;
+}
+
 export interface PostMetadata {
   title: string;
   date: string;
   tags: string[];
   summary: string;
   slug?: string;
+  /** 最后更新日期（YYYY-MM-DD），可选 */
+  updated?: string;
+  /** TL;DR 直接回答块：短句列表或单段文本，可选 */
+  tldr?: string | string[];
+  /** 常见问题，可选 */
+  faq?: FAQItem[];
+  /** HowTo 步骤，可选 */
+  howto?: HowToStep[];
+  /** 文章类型，默认 article */
+  type?: string;
 }
 
 export interface Post {
@@ -43,6 +63,70 @@ function resolvePostDate(rawDate: unknown, slug: string, mtimeMs: number): strin
   return '1970-01-01';
 }
 
+/** 解析可选日期字段为 YYYY-MM-DD，无法解析时返回 undefined */
+function resolveOptionalDate(raw: unknown): string | undefined {
+  if (!raw) return undefined;
+  if (raw instanceof Date) {
+    return Number.isNaN(raw.getTime()) ? undefined : raw.toISOString().split('T')[0];
+  }
+  if (typeof raw === 'string' || typeof raw === 'number') {
+    const parsed = new Date(raw);
+    if (!Number.isNaN(parsed.getTime())) {
+      return parsed.toISOString().split('T')[0];
+    }
+    const match = String(raw).trim().match(/^(\d{4}-\d{2}-\d{2})/);
+    return match ? match[1] : undefined;
+  }
+  return undefined;
+}
+
+/** 规范化 tldr：支持字符串或字符串数组，过滤空值 */
+function normalizeTldr(raw: unknown): string | string[] | undefined {
+  if (typeof raw === 'string') {
+    const trimmed = raw.trim();
+    return trimmed || undefined;
+  }
+  if (Array.isArray(raw)) {
+    const items = raw
+      .map((item) => (typeof item === 'string' ? item.trim() : String(item ?? '').trim()))
+      .filter(Boolean);
+    return items.length > 0 ? items : undefined;
+  }
+  return undefined;
+}
+
+/** 规范化 faq：支持 {q,a}（兼容 question/answer），过滤不完整项 */
+function normalizeFaq(raw: unknown): FAQItem[] | undefined {
+  if (!Array.isArray(raw)) return undefined;
+  const items = raw
+    .map((item) => {
+      if (!item || typeof item !== 'object') return null;
+      const rec = item as Record<string, unknown>;
+      const q = typeof rec.q === 'string' ? rec.q : typeof rec.question === 'string' ? rec.question : '';
+      const a = typeof rec.a === 'string' ? rec.a : typeof rec.answer === 'string' ? rec.answer : '';
+      if (!q.trim() || !a.trim()) return null;
+      return { q: q.trim(), a: a.trim() };
+    })
+    .filter((item): item is FAQItem => item !== null);
+  return items.length > 0 ? items : undefined;
+}
+
+/** 规范化 howto：支持 {name,text}，过滤不完整项 */
+function normalizeHowto(raw: unknown): HowToStep[] | undefined {
+  if (!Array.isArray(raw)) return undefined;
+  const items = raw
+    .map((item) => {
+      if (!item || typeof item !== 'object') return null;
+      const rec = item as Record<string, unknown>;
+      const name = typeof rec.name === 'string' ? rec.name.trim() : '';
+      const text = typeof rec.text === 'string' ? rec.text.trim() : '';
+      if (!name || !text) return null;
+      return { name, text };
+    })
+    .filter((item): item is HowToStep => item !== null);
+  return items.length > 0 ? items : undefined;
+}
+
 function loadPosts(): Post[] {
   if (postsCache) return postsCache;
 
@@ -57,13 +141,19 @@ function loadPosts(): Post[] {
 
     const posts = files
       .filter((file) => file.endsWith('.mdx'))
-      .map((file) => {
+      .map((file): Post | null => {
         try {
           const slug = file.replace(/\.mdx?$/, '');
           const filePath = path.join(postsDirectory, file);
           const fileContent = fs.readFileSync(filePath, 'utf-8');
           const updatedAt = fs.statSync(filePath).mtimeMs;
           const { data, content } = matter(fileContent);
+
+          const updated = resolveOptionalDate(data.updated);
+          const tldr = normalizeTldr(data.tldr);
+          const faq = normalizeFaq(data.faq);
+          const howto = normalizeHowto(data.howto);
+          const type = typeof data.type === 'string' && data.type.trim() ? data.type.trim() : 'article';
 
           return {
             slug,
@@ -74,6 +164,11 @@ function loadPosts(): Post[] {
               date: resolvePostDate(data.date, slug, updatedAt),
               tags: Array.isArray(data.tags) ? data.tags : [],
               summary: data.summary || '',
+              ...(updated ? { updated } : {}),
+              ...(tldr ? { tldr } : {}),
+              ...(faq ? { faq } : {}),
+              ...(howto ? { howto } : {}),
+              type,
             },
           };
         } catch (err) {

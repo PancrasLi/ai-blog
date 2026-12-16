@@ -1,9 +1,34 @@
 ---
 title: "Agent长期任务频繁失败？agent-task-orchestrator让97%任务成功率变成现实"
 date: 2026-05-14
+updated: "2026-12-16"
 summary: "71%的长期Agent任务因故障中断而失败。agent-task-orchestrator通过分布式编排、自动故障恢复、断点续传、资源自适应调度，实现97%任务成功率（vs行业71%）和5秒内自动恢复。包含详细的原理、代码示例、集成方案和成本ROI分析。"
 category: "AI工具"
-tags: ["Agent管理", "任务编排", "故障恢复", "分布式系统", "可靠性", "长期运行"]
+tags: ["Agent管理", "任务编排", "故障恢复", "分布式系统", "长期运行"]
+tldr:
+  - "agent-task-orchestrator 是一套为长期运行 AI Agent 设计的分布式任务编排系统，提供自动故障恢复、断点续传、资源自适应调度和智能重试。"
+  - "每个任务自动保存检查点，故障后从最近的检查点继续，不必从头重做已完成步骤。"
+  - "原文给出的指标是任务成功率 97%（对比传统方式 71%）、平均恢复时间 5 秒内。"
+  - "通过 TaskOrchestrator 初始化编排器、定义 Task 步骤并调用 run(task, auto_recovery=True) 即可启用自动恢复。"
+faq:
+  - q: "断点续传会导致重复处理吗？"
+    a: "不会。系统在保存检查点时记录了已处理的记录 ID，恢复时会自动跳过这些记录。"
+  - q: "检查点存储需要额外成本吗？"
+    a: "检查点大小约为任务内存的 5-15%，存储成本微乎其微，通常使用本地磁盘或 Redis。"
+  - q: "如何处理需要同步状态的多步骤任务？"
+    a: "系统支持步骤间的状态共享，通过共享的检查点实现。"
+  - q: "agent-task-orchestrator 能否用于流式任务（无结束时间）？"
+    a: "可以。通过设置 timeout=None，任务可以持续运行直到明确停止。"
+howto:
+  - name: "安装并初始化编排器"
+    text: "初始化 TaskOrchestrator，按需设置 max_workers、enable_checkpointing=True 和 recovery_mode='auto'。"
+  - name: "定义长期任务"
+    text: "用 Task 定义任务名、各步骤及超时和总超时。"
+  - name: "启用自动恢复执行"
+    text: "调用 orchestrator.run(task, auto_recovery=True) 执行任务，故障时自动恢复。"
+  - name: "监控进度与检查点"
+    text: "用 stream_events 流式监控步骤开始、完成、检查点保存与错误恢复事件，必要时手动 save_checkpoint 或 restore_from_checkpoint。"
+type: "tutorial"
 ---
 
 # Agent长期任务频繁失败？agent-task-orchestrator让97%任务成功率变成现实
@@ -67,7 +92,7 @@ tags: ["Agent管理", "任务编排", "故障恢复", "分布式系统", "可靠
 
 ---
 
-## 解决方案：agent-task-orchestrator
+## agent-task-orchestrator 如何让长期任务不中断？
 
 **agent-task-orchestrator** 是一套 **分布式任务编排系统**，专为长期运行的 AI Agent 设计。
 
@@ -202,7 +227,7 @@ CPU 使用率 | 推荐并发度 | 执行策略
 
 ---
 
-## 实战使用指南
+## 如何上手使用 agent-task-orchestrator？
 
 ### 基础用法（启用自动恢复）
 
@@ -353,7 +378,7 @@ result = orchestrator.run(task, resume=True)
 
 ---
 
-## 与主流平台集成
+## 如何与 OpenClaw Agent 和 Kubernetes 集成？
 
 ### OpenClaw Agent 集成
 
@@ -402,7 +427,7 @@ spec:
 
 ---
 
-## 最佳实践
+## 使用编排器有哪些最佳实践？
 
 ### 1️⃣ 合理设置检查点间隔
 
@@ -459,26 +484,6 @@ alerts = {
 
 ---
 
-## 常见问题
-
-### Q: 断点续传会导致重复处理吗？
-
-**A**: 不会。系统在保存检查点时记录了 **已处理的记录ID**，恢复时会自动跳过这些记录。
-
-### Q: 检查点存储需要额外成本吗？
-
-**A**: 检查点大小约为任务内存的 5-15%，存储成本微乎其微。通常使用本地磁盘或 Redis。
-
-### Q: 如何处理需要同步状态的多步骤任务？
-
-**A**: 系统支持步骤间的 **状态共享**，通过共享的检查点实现。
-
-### Q: 能否用于流式任务（无结束时间）？
-
-**A**: 可以。通过设置 `timeout=None`，任务可以持续运行直到明确停止。
-
----
-
 ## 下一步行动
 
 ✅ **立即开始**：
@@ -491,6 +496,28 @@ python -c "from agent_orchestrator import TaskOrchestrator; print('✅ 安装成
 
 🤝 **社区支持**: GitHub Issues / Discord 社区
 
+相关教程：需要校验 Agent 输出是否可信，参见 [幻觉检测与修复工具教程](/posts/2026-05-14-hallucination-detector-fixer-tutorial)；处理长文档，参见 [doc-context-manager 长文档处理教程](/posts/2026-05-14-doc-context-manager-tutorial)；更多智能体架构与任务编排文章见专题页 [AI Agent 与智能体](/topics/ai-agents)。
+
 ---
 
 **让长期任务 97% 成功。** 🚀✅
+
+---
+
+## 常见问题
+
+### 断点续传会导致重复处理吗？
+
+不会。系统在保存检查点时记录了已处理的记录 ID，恢复时会自动跳过这些记录。
+
+### 检查点存储需要额外成本吗？
+
+检查点大小约为任务内存的 5-15%，存储成本微乎其微，通常使用本地磁盘或 Redis。
+
+### 如何处理需要同步状态的多步骤任务？
+
+系统支持步骤间的状态共享，通过共享的检查点实现。
+
+### agent-task-orchestrator 能否用于流式任务（无结束时间）？
+
+可以。通过设置 `timeout=None`，任务可以持续运行直到明确停止。

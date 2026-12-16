@@ -1,5 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { getAllTags, getPosts, getTotalPages } from '@/lib/posts';
+import { getPostsByTopic, getTopics } from '@/lib/topics';
+import { getGames } from '@/lib/games';
 
 export const dynamic = 'force-static';
 
@@ -27,6 +29,27 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })
   );
 
+  const topicEntries: MetadataRoute.Sitemap = getTopics().map((topic) => {
+    const topicPosts = getPostsByTopic(topic.slug);
+    const latest = topicPosts
+      .map((post) => post.metadata.updated || post.metadata.date)
+      .sort()
+      .pop();
+    return {
+      url: `${BASE_URL}/topics/${topic.slug}`,
+      ...(latest ? { lastModified: new Date(latest) } : {}),
+      changeFrequency: 'weekly' as const,
+      priority: 0.6,
+    };
+  });
+
+  const gameEntries: MetadataRoute.Sitemap = getGames().map((game) => ({
+    url: `${BASE_URL}/entertainment/${game.id}`,
+    ...(game.date ? { lastModified: new Date(game.date) } : {}),
+    changeFrequency: 'monthly' as const,
+    priority: 0.4,
+  }));
+
   const tagEntries: MetadataRoute.Sitemap = getAllTags().map(({ tag }) => ({
     url: `${BASE_URL}/tags/${encodeURIComponent(tag)}`,
     ...(latestDate ? { lastModified: new Date(latestDate) } : {}),
@@ -50,6 +73,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.5,
     },
     ...tagEntries,
+    {
+      url: `${BASE_URL}/topics`,
+      ...(latestDate ? { lastModified: new Date(latestDate) } : {}),
+      changeFrequency: 'weekly',
+      priority: 0.6,
+    },
+    ...topicEntries,
+    ...gameEntries,
     {
       url: `${BASE_URL}/about`,
       changeFrequency: 'monthly',
