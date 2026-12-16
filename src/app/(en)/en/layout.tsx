@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { ThemeProvider } from '@/components/theme-provider';
 import { EnHeader } from '@/components/en-header';
 import { EnFooter } from '@/components/en-footer';
@@ -15,6 +15,12 @@ import {
   SITE_URL,
 } from '@/lib/site';
 import '@/styles/globals.css';
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+};
 
 export const metadata: Metadata = {
   title: {
@@ -99,7 +105,6 @@ export default function EnRootLayout({
           href="/rss.xml"
           hrefLang="zh-CN"
         />
-        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
       </head>
       <body className="min-h-screen bg-background font-sans antialiased flex flex-col">
         <JsonLd data={websiteJsonLd} />
