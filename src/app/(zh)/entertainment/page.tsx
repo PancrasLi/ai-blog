@@ -6,6 +6,9 @@ import { GamesExplorer } from '@/components/games-explorer';
 export const metadata = {
   title: 'H5 游戏 | AI Blog',
   description: '优秀的 H5 网页游戏合集',
+  alternates: {
+    canonical: '/entertainment',
+  },
 };
 
 export default function EntertainmentPage() {

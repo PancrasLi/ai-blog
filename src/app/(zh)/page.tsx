@@ -6,6 +6,11 @@ import { getAllTags, getPosts } from '@/lib/posts';
 export const metadata: Metadata = {
   alternates: {
     canonical: '/',
+    languages: {
+      'zh-CN': '/',
+      en: '/en',
+      'x-default': '/',
+    },
   },
 };
 
