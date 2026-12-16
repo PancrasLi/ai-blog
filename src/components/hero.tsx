@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowRight, ExternalLink, Search, Sparkles } from 'lucide-react';
 import { openSearchDialog } from '@/components/search-dialog';
+import { InigLogo } from '@/components/inig-logo';
 
 interface HeroProps {
   postCount: number;
@@ -72,8 +73,9 @@ export function Hero({ postCount, tagCount, dayCount, tags }: HeroProps) {
           </div>
         </div>
 
-        <h1 className="mt-8 text-6xl sm:text-7xl md:text-8xl font-bold tracking-tight animate-fade-up [animation-delay:80ms]">
-          <span className="text-gradient-animated">inig.ai</span>
+        <h1 className="mt-8 flex justify-center animate-fade-up [animation-delay:80ms]">
+          <span className="sr-only">inig.ai</span>
+          <InigLogo decorative className="h-14 sm:h-16 md:h-20 drop-shadow-sm" />
         </h1>
 
         <div className="mx-auto mt-6 max-w-2xl space-y-3 animate-fade-up [animation-delay:160ms]">

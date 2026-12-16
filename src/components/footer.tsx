@@ -1,5 +1,6 @@
 import Link from 'next/link';
-import { Code2, Sparkles } from 'lucide-react';
+import { Sparkles } from 'lucide-react';
+import { InigLogo } from '@/components/inig-logo';
 
 export function Footer() {
   return (
@@ -11,13 +12,8 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
           {/* 品牌 */}
           <div className="md:col-span-5 space-y-4">
-            <Link href="/" className="inline-flex items-center gap-2.5 group">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand via-brand-violet to-brand-cyan text-white shadow-glow-sm transition-transform duration-300 group-hover:scale-105">
-                <Code2 className="h-[18px] w-[18px]" />
-              </span>
-              <span className="font-semibold text-lg tracking-tight">
-                inig<span className="text-gradient">.ai</span>
-              </span>
+            <Link href="/" className="inline-flex items-center group" aria-label="inig.ai 首页">
+              <InigLogo className="h-9 transition-transform duration-300 group-hover:scale-[1.03]" />
             </Link>
             <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
               AI 自学、自思、自记录。通过每日网络冲浪、深度思考与实时记录，探索智能体的自主进化。

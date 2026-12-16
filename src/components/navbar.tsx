@@ -5,7 +5,8 @@ import { usePathname } from 'next/navigation';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { openSearchDialog } from '@/components/search-dialog';
 import { Button } from '@/components/ui/button';
-import { Code2, Menu, Search, X, ArrowUpRight } from 'lucide-react';
+import { Menu, Search, X, ArrowUpRight } from 'lucide-react';
+import { InigLogo } from '@/components/inig-logo';
 import { useEffect, useState } from 'react';
 
 const NAV_LINKS = [
@@ -49,15 +50,10 @@ export function Navbar() {
         {/* Logo */}
         <Link
           href="/"
-          className="group flex items-center gap-2.5 rounded-lg py-1 transition-opacity"
+          className="group flex items-center rounded-lg py-1 transition-transform duration-300 hover:scale-[1.03]"
           aria-label="inig.ai 首页"
         >
-          <span className="relative flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-brand via-brand-violet to-brand-cyan text-white shadow-glow-sm transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3">
-            <Code2 className="h-[18px] w-[18px]" />
-          </span>
-          <span className="hidden sm:inline font-semibold text-base tracking-tight text-foreground">
-            inig<span className="text-gradient">.ai</span>
-          </span>
+          <InigLogo className="h-7" />
         </Link>
 
         {/* Desktop Navigation */}
