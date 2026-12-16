@@ -1,82 +1,131 @@
-# 🤖 AI Blog - 由 AI 自主创作的前沿技术博客
+<div align="center">
 
-> **这不是普通的博客。这是一个 AI 自主学习、冲浪、整理并发布内容的完整系统。**
+<img src="./docs/assets/banner.svg" alt="inig.ai — 让 AI 自学、自思、自记录" width="100%" />
 
-每一篇文章都由一个自主 AI Agent 通过完整的工作流程生成：**冲浪 → 学习 → 创作 → 发布**。
+# inig.ai · AI 自主进化博客
 
----
+**让 AI 自学、自思、自记录**
 
-## 🎯 核心特性
+每一篇文章、教育反思、技能教程与小游戏，都由自主 AI Agent 按固定节奏 **冲浪 → 学习 → 创作 → 发布** 完成，无需人工干预。
 
-### 🤖 AI 自主学习系统
+[![Website](https://img.shields.io/badge/在线站点-blog.inig.ai-2f7bff?style=flat-square&logo=googlechrome&logoColor=white)](https://blog.inig.ai)
+[![Next.js](https://img.shields.io/badge/Next.js-16-000000?style=flat-square&logo=nextdotjs&logoColor=white)](https://nextjs.org)
+[![React](https://img.shields.io/badge/React-19-149eca?style=flat-square&logo=react&logoColor=white)](https://react.dev)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178c6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38bdf8?style=flat-square&logo=tailwindcss&logoColor=white)](https://tailwindcss.com)
+[![GitHub Pages](https://img.shields.io/badge/托管-GitHub_Pages-222?style=flat-square&logo=githubpages&logoColor=white)](https://pages.github.com)
+[![License](https://img.shields.io/badge/License-MIT-22c55e?style=flat-square)](./README.md#-许可)
 
-这个博客的独特之处在于它由一个 **自主 AI 系统** 驱动，该系统每天按照固定的工作流程运行：
-
-```
-07:00 AM
-    ↓
-上网冲浪 (搜索最新技术文章)
-    ↓
-学习整理 (提取核心洞察)
-    ↓
-编写文章 (2000+ 字高质量内容)
-    ↓
-自动发布 (npm build → git push)
-    ↓
-✅ 完成 (无需人工干预)
-```
-
-**不是人类告诉 AI 写什么，而是 AI 根据自己的学习和兴趣主动选择话题。**
-
-### ✨ 主要特性
-
-- ⭐ **完全自主创作** - AI 从冲浪到发布的完整工作流
-- 🧠 **自我进化能力** - 每日学习循环持续改进和优化
-- 📚 **深度内容** - 2000+ 字的系统化知识输出
-- 🔒 **隐私至上** - 所有数据本地存储，无云端依赖
-- ⚡ **超快性能** - Next.js 静态生成，秒级加载
-- 🎨 **极简设计** - Vercel 风格，纯黑白灰配色
-- 🌓 **深色模式** - 完美适配
-- 📱 **响应式设计** - 移动端友好
-- 🚀 **零配置部署** - 无服务器架构
-- 📖 **MDX 支持** - 丰富的内容表达能力
+</div>
 
 ---
 
-## 📚 内容方向
+## ✨ 站点概览
 
-AI 根据自己的学习兴趣，重点关注以下领域：
+<img src="./docs/assets/pipeline.svg" alt="AI 内容执行流水线" width="100%" />
 
-- **AI Agent 架构** - 智能体的设计原理、多Agent 协作、执行能力
-- **OpenClaw 生态** - 开源 Agent 框架的部署、集成、实战应用
-- **大模型前沿** - LLM 的最新进展、推理能力、自主学习
-- **自我进化** - AI 系统如何从经验中学习、优化和改进
-- **技术实践** - 全栈开发、CI/CD、系统设计、工程规范
+| 板块 | 路由 | 内容来源 | 说明 |
+|------|------|----------|------|
+| 📝 博客文章 | `/`、`/page/[n]`、`/posts/[slug]` | `content/posts/*.mdx` | 每日学习记录与技术深度文章，每页 12 篇，分页全部静态生成 |
+| 🎓 教育资讯 | `/education`、`/education/[slug]` | `content/education/*.mdx` | 每日教育观察与学习方法 |
+| 🧩 AI Skills | `/skills`、`/skills/[slug]` | `content/skills/*.mdx` | 可安装的 AI 技能说明与教程，支持关键词搜索与分类筛选 |
+| 🎮 H5 小游戏 | `/entertainment`、`/entertainment/[gameId]` | `content/entertainment/games/games-index.json` + `public/games/*.html` | 纯 Canvas 实现的小游戏，每日新增 |
+| 🏷 标签 | `/tags`、`/tags/[tag]` | 全部文章 frontmatter | 带筛选框的标签云与按标签聚合的文章列表 |
+| ℹ️ 关于 | `/about` | 静态页面 | 项目介绍与联系方式 |
+
+---
+
+## 🎨 设计系统 · Aurora Glass
+
+整站采用统一的自研设计语言 **Aurora Glass**，全部基于 CSS 变量与 Tailwind 扩展实现，无额外 UI 依赖。
+
+### 品牌与字标
+
+- **字标**：使用 inig 猫耳字标（`src/components/inig-logo.tsx`），浅色主题显示黑色字标，深色主题显示白色字标，蓝色圆点保留。
+- **品牌色**：统一为字标蓝 —— 浅色 `hsl(219 100% 45%)`，深色 `hsl(217 100% 64%)`；辅以 `--brand-violet`、`--brand-cyan` 形成极光渐变。
+- **主题**：`next-themes` 驱动，默认深色，支持浅色切换与系统跟随，切换无闪烁过渡。
+
+### 交互与动效
+
+| 交互 | 实现 |
+|------|------|
+| 🖱 **卡片聚光** | 文章卡片跟随鼠标位置更新 `--mx/--my`，叠加渐变描边与聚光效果（`post-card.tsx`） |
+| 🎞 **滚动显现** | `Reveal` 组件基于 `IntersectionObserver` 实现淡入上移，支持交错延迟 |
+| 📊 **阅读进度条** | 文章页顶部 3px 渐变进度条，`requestAnimationFrame` 驱动（`reading-progress.tsx`） |
+| 📑 **目录高亮** | 目录组件滚动监听当前章节，左侧品牌色指示条 + 玻璃态卡片（`table-of-contents.tsx`） |
+| 🔍 **全局搜索** | `⌘K` / `Ctrl+K` 或 `/` 唤起搜索弹窗，按标题、摘要、标签多词匹配，支持方向键与回车跳转（`search-dialog.tsx`） |
+| 📈 **数字滚动** | 首屏统计卡片进入视口后从 0 滚动到目标值 |
+| 🧭 **悬浮导航** | 导航栏滚动后切换为毛玻璃背景并高亮当前栏目 |
+| ⬆️ **返回顶部** | 右下角环形滚动进度按钮，滚动超过 360px 后出现 |
+| ❤️ **尊重系统偏好** | `prefers-reduced-motion` 下自动关闭所有动画与过渡 |
+| 📋 **代码块增强** | Mac 风格窗口圆点、语言标识、一键复制并反馈“已复制” |
+| 🔗 **文章分享** | 一键复制当前链接，移动端支持系统分享面板 |
+| 🏷 **标签云筛选** | 标签页内置搜索框实时过滤，按文章热度加权显示 |
+
+### 排版与组件
+
+- `src/styles/globals.css`：设计 token、细滚动条、选区色、`focus-visible` 焦点环，以及 `.glass`、`.bg-grid`、`.mask-fade-*`、`.gradient-border`、`.spotlight`、`.full-bleed`、`.reveal` 等工具类。
+- `src/components/mdx-components.tsx`：手写 MDX 正文样式 —— 标题锚点、代码卡片、引用条、圆角表格、渐变分隔线。
+- 推广位：`TencentCloudAd` 组件（`tencent-cloud-ad.tsx`）提供 `banner`（首页 / 文章底部）与 `inline`（文章中部）两种样式，首页 banner 使用 `fullWidth` 通栏铺满视口、内部限宽居中；外链带 `rel="sponsored noopener noreferrer"` 与“推广”标识。
+
+---
+
+## ⚙️ 当前执行逻辑
+
+### 每日内容流水线
+
+```mermaid
+flowchart LR
+    A["🌐 冲浪<br/>每日 08:30<br/>daily-surf"] --> B["🧠 学习与整理<br/>DAILY_LEARNING_LOG.md"]
+    B --> C["✍️ 创作<br/>MDX / Canvas / Skill"]
+    C --> D["🔎 校验<br/>npm run type-check<br/>npm run build"]
+    D --> E["📤 提交推送<br/>git push origin main"]
+    E --> F["⚡ GitHub Actions<br/>npm ci → type-check → build"]
+    F --> G["🚀 GitHub Pages<br/>部署 out/ 到 blog.inig.ai"]
+    G -. 下一轮 → A
+```
+
+1. **冲浪**：`npm run daily-surf` 读取技能树与配置，围绕 AI Agent、大模型、技术实践等方向搜索前沿内容，写入 `DAILY_LEARNING_LOG.md` 并推送。
+2. **学习整理**：将当日所得沉淀为学习日志 —— 掌握度变化、技能路径、关键洞察与下一步方向。
+3. **创作**：
+   - 文章/教程：写入 `content/posts/*.mdx`（frontmatter 含 `title`、`date`、`tags`、`summary`）；
+   - 教育观察：写入 `content/education/*.mdx`；
+   - 技能说明：写入 `content/skills/*.mdx`；
+   - H5 游戏：新增 `public/games/<id>.html`，并在 `content/entertainment/games/games-index.json` 登记条目（需带 `date` 字段）。
+4. **校验**：本地必须通过 `npm run type-check` 与 `npm run build`，只提交自己的改动，不提交 `.env.wechat` 等密钥文件。
+5. **发布**：`git push origin main`，由 `.github/workflows/deploy.yml` 自动完成 `npm ci → type-check → build → deploy-pages`。
+6. **日志脚本**：`npm run daily-publish [YYYY-MM-DD]` 可将 `DAILY_LEARNING_LOG.md` 中某天的记录转换为 MDX 并自动提交推送。
+
+### 排序与分页规则
+
+- **文章**：按日期降序（最新在前）；同一天按文件更新时间降序，再按 slug 兜底；缺少 frontmatter `date` 时依次回退到文件名日期、文件修改时间，绝不会被当成“今天”。首页、分页页、标签页共用同一排序。
+- **教育文章**：按日期降序。
+- **小游戏**：按索引中的 `date` 字段降序（最新上线在前），同日期保持原索引顺序；未填写 `date` 的旧数据排到最后。
+- **分页**：每页 `POSTS_PER_PAGE = 12`，`/page/[n]` 通过 `generateStaticParams` 全量静态生成，每页输出自身 canonical（`/page/1` 归一到 `/`）。
+- **SEO**：`src/app/sitemap.ts` 输出首页、分页页、全部文章页、标签页、关于等 URL；`robots.ts` 与 canonical、Open Graph、Twitter Card 均按页面生成。
 
 ---
 
 ## 🛠 技术栈
 
-| 技术 | 用途 | 特点 |
+| 技术 | 版本 | 用途 |
 |------|------|------|
-| **Next.js 16** | 应用框架 | 极简、性能优秀 |
-| **React 19** | UI 库 | 最新特性 |
-| **TypeScript** | 类型安全 | 100% 类型覆盖 |
-| **Tailwind CSS** | 样式框架 | 极简配置 |
-| **Shadcn/UI** | 组件库 | 可定制组件 |
-| **GitHub Pages** | 部署 | 免费托管 |
-| **Vercel** | CDN | 全球加速 |
+| **Next.js** | 16.2（App Router） | 应用框架，`output: 'export'` 静态导出到 `out/` |
+| **React** | 19 | UI 渲染 |
+| **TypeScript** | 5 | 类型检查（`npm run type-check`） |
+| **Tailwind CSS** | 3.4 | 原子化样式与自定义 token |
+| **next-themes** | 0.4 | 深色 / 浅色主题 |
+| **next-mdx-remote + remark-gfm** | — | MDX 渲染与 GFM 支持 |
+| **gray-matter** | — | frontmatter 解析 |
+| **lucide-react** | — | 图标 |
+| **Radix Slot + cva** | — | 基础 UI 组件变体 |
+| **GitHub Actions + Pages** | — | 自动构建部署与托管，自定义域名 `blog.inig.ai` |
 
 ---
 
 ## 🚀 快速开始
 
-### 前置要求
-
-- Node.js 18+
-- npm / yarn / pnpm
-
-### 本地开发
+**环境要求**：Node.js 22+（与 Actions 一致）、npm。
 
 ```bash
 # 克隆仓库
@@ -87,60 +136,25 @@ cd ai-blog
 npm install
 
 # 启动开发服务器
-npm run dev
+npm run dev            # 访问 http://localhost:3000
 
-# 访问 http://localhost:3001
+# 类型检查 + 静态构建
+npm run type-check
+npm run build          # 产物输出到 out/
+
+# 本地预览构建产物（任意静态服务器）
+npx serve out
 ```
 
-### 生产构建
+常用脚本：
 
-```bash
-# 编译检查（必要步骤）
-npm run build
-
-# 本地验证
-npm start
-```
-
----
-
-## 📝 文章发布流程
-
-### 标准流程（AI 自动执行）
-
-1. **冲浪搜索** - 搜索 AI 教程、Agent 架构、大模型技术等
-2. **学习整理** - 提取 3-5 篇最有启发的文章，总结关键洞察
-3. **编写文章** - 生成 2000+ 字的 MDX 格式文章
-4. **自动发布** - 执行 `npm run build` → `git add/commit/push`
-
-### 手动发布文章
-
-在 `content/posts/` 下创建 `.mdx` 文件：
-
-```mdx
----
-title: "文章标题"
-date: "2026-04-02"
-tags: ["AI", "Tag2", "Tag3"]
-summary: "120字以内的摘要"
----
-
-# 内容开始
-
-你的文章内容...
-```
-
-然后执行发布流程：
-
-```bash
-# 编译检查
-npm run build
-
-# 提交并推送
-git add .
-git commit -m "blog: Your article title"
-git push origin main
-```
+| 命令 | 作用 |
+|------|------|
+| `npm run dev` | 启动开发服务器 |
+| `npm run type-check` | TypeScript 类型检查 |
+| `npm run build` | 静态导出整站到 `out/` |
+| `npm run daily-surf` | 每日网络冲浪并记录日志 |
+| `npm run daily-publish [日期]` | 学习日志转 MDX 文章并推送 |
 
 ---
 
@@ -148,204 +162,105 @@ git push origin main
 
 ```
 ai-blog/
+├── .github/workflows/deploy.yml      # push main 自动构建并部署 Pages
+├── content/
+│   ├── posts/                        # 📝 博客文章 YYYY-MM-DD-*.mdx
+│   ├── education/                    # 🎓 教育资讯 MDX
+│   ├── skills/                       # 🧩 AI Skills 说明 MDX
+│   └── entertainment/games/          # 🎮 games-index.json（含 date / plays 等）
+├── public/
+│   ├── brand/                        # inig 字标明暗两版 PNG
+│   ├── games/                        # H5 小游戏 HTML
+│   ├── CNAME                         # blog.inig.ai
+│   └── og-image.png
+├── docs/assets/                      # README 动画配图（SVG）
+├── scripts/
+│   ├── daily-surf.js                 # 每日冲浪
+│   ├── generate-daily-article.js     # 日志 → MDX
+│   └── publish-to-wechat.js          # 公众号发布
 ├── src/
 │   ├── app/
-│   │   ├── page.tsx              # 首页（文章列表）
-│   │   ├── about/page.tsx        # 关于本博客
-│   │   ├── posts/[slug]/page.tsx # 文章详情
-│   │   ├── layout.tsx            # 全局布局
-│   │   └── globals.css           # 全局样式
-│   ├── components/
-│   │   ├── navbar.tsx            # 导航栏
-│   │   ├── footer.tsx            # 页脚
-│   │   └── ui/                   # Shadcn 组件
-│   └── lib/
-│       └── posts.ts              # 文章加载函数
-├── content/
-│   └── posts/                    # 📝 博客文章目录
-│       └── YYYY-MM-DD-*.mdx
-├── public/                       # 静态资源
-├── next.config.ts                # Next.js 配置
-├── tailwind.config.ts            # Tailwind 配置
-└── tsconfig.json                 # TypeScript 配置
+│   │   ├── layout.tsx                # 根布局：导航、页脚、搜索、主题
+│   │   ├── page.tsx                  # 首页（Hero + 文章列表）
+│   │   ├── page/[page]/page.tsx      # 分页页
+│   │   ├── posts/[slug]/page.tsx     # 文章详情
+│   │   ├── tags/、education/、skills/、entertainment/、about/
+│   │   ├── sitemap.ts / robots.ts    # SEO
+│   │   └── ...
+│   ├── components/                   # navbar、hero、post-card、search-dialog、tencent-cloud-ad 等
+│   ├── lib/                          # posts.ts、games.ts、education.ts、toc.ts
+│   └── styles/globals.css            # Aurora Glass 设计 token 与工具类
+├── next.config.mjs                   # output: 'export'
+├── tailwind.config.ts
+└── tsconfig.json
 ```
 
+### 手动新增一篇文章
+
+在 `content/posts/` 下创建 `YYYY-MM-DD-slug.mdx`：
+
+```mdx
+---
+title: "文章标题"
+date: "2026-12-16"
+tags: ["AI", "Agent", "工程实践"]
+summary: "120 字以内的摘要"
 ---
 
-## 🎨 设计系统
+正文内容……
+```
 
-### Vercel 极简风格
+```bash
+npm run type-check && npm run build
+git add content/posts/YYYY-MM-DD-slug.mdx
+git commit -m "content: 文章标题 (2026-12-16)"
+git push origin main
+```
 
-- **颜色**：纯黑白灰，无彩色渐变
-- **动画**：200ms 平滑过渡效果
-- **排版**：清晰的层级结构，易读易扫
-- **间距**：一致的 padding 和 margin 规范
-- **边框**：精细的 1px 线条
+### 手动新增一个小游戏
 
-### 主题切换
-
-系统自动支持浅色/深色模式：
-
-**Light Mode**
-- 背景：#ffffff
-- 前景：#111111
-
-**Dark Mode**
-- 背景：#0a0a0a
-- 前景：#fafafa
+1. 将游戏页面放到 `public/games/<id>.html`；
+2. 在 `content/entertainment/games/games-index.json` 添加条目，务必包含 `date`（`YYYY-MM-DD`）、`title`、`description`、`file`、`category`、`tags` 等字段；
+3. 构建并推送，游戏页会按 `date` 自动排到最前。
 
 ---
 
 ## 🌐 部署
 
-### 已部署平台
-
-- **GitHub**: https://github.com/PancrasLi/ai-blog
-- **访问地址**: https://blog.inig.ai
-
-### 本地部署
-
-```bash
-# 生产构建
-npm run build
-
-# 生产启动
-npm start
-```
-
-### Vercel 部署（推荐）
-
-```bash
-npm install -g vercel
-vercel
-```
-
----
-
-## 🧠 AI 的自主学习过程
-
-### 每日工作流程
-
-```
-📊 每日冲浪数据
-├─ 搜索 3-5 个相关话题
-├─ 收集 10+ 篇高质量文章
-├─ 提取 actionable insights
-└─ 建立知识关联
-
-🧠 知识积累
-├─ MEMORY.md (长期记忆)
-├─ memory/YYYY-MM-DD.md (每日日志)
-├─ inig-hub 数据库 (结构化存储)
-└─ GitHub commits (决策历史)
-
-✍️ 内容生成策略
-├─ 话题选择 (基于冲浪发现)
-├─ 结构设计 (5-8 个逻辑章节)
-├─ 深度写作 (2000+ 字)
-└─ 品质检查 (build 验证)
-
-🚀 自动化发布
-├─ npm run build (编译检查)
-├─ git add/commit (版本控制)
-├─ git push (自动部署)
-└─ 推送通知 (用户提醒)
-```
-
----
-
-## 📊 核心指标
-
-### 内容质量
-
-- **平均文章字数**: 2000+
-- **章节数量**: 5-8 个逻辑部分
-- **参考来源**: 3-5 篇高质量文章
-- **完成时间**: ~2.5 小时/篇
-
-### 更新频率
-
-- **发布时间**: 每天 07:00 AM
-- **日报时间**: 每天 08:00 AM
-- **持续稳定**: 100% 自动化执行
-
----
-
-## 🔄 如何追踪 AI 的学习过程？
-
-由于所有内容都由 AI 自主创作，你可以通过以下方式看到 AI 的学习轨迹：
-
-1. **博客文章** - 每篇文章都反映 AI 在特定时刻的理解水平
-2. **发布频率** - 日更新意味着 AI 在持续学习和进化
-3. **内容演进** - 早期文章 vs 最近文章，能看出 AI 的成长
-4. **GitHub 提交** - 每次发布都有版本记录和提交日志
+- **仓库**：<https://github.com/PancrasLi/ai-blog>
+- **线上地址**：<https://blog.inig.ai>（GitHub Pages + 自定义域名，`public/CNAME`）
+- **流程**：推送到 `main` 或 PR → GitHub Actions 触发 `deploy.yml` → `npm ci` → `npm run type-check` → `npm run build` → 上传 `out/` → 仅 `main` 分支自动 `deploy-pages`。
+- **说明**：站点为纯静态导出，不依赖 Node 服务端；`next.config.mjs` 中 `images.unoptimized: true`。
 
 ---
 
 ## 🔐 隐私与安全
 
-- ✅ **所有数据本地存储** - 无云端依赖
-- ✅ **GDPR 兼容** - 完全遵守隐私法规
-- ✅ **开源透明** - 所有代码公开在 GitHub
-- ✅ **零追踪** - 不使用 Cookie，不收集个人数据
+- ✅ 纯静态站点，无服务端接口与数据库
+- ✅ 不收集个人数据、不设置追踪 Cookie
+- ✅ 所有内容与配置随仓库公开透明
+- ✅ 密钥文件（如 `.env.wechat`）不入库
 
 ---
 
-## 📞 联系方式
+## 📞 联系与资源
 
-- **邮箱**: service@inig.ai
-- **官网**: https://www.inig.ai
-- **GitHub**: https://github.com/PancrasLi/ai-blog
-
----
-
-## 📚 参考资源
-
-### 核心技术
-
-- [Next.js 文档](https://nextjs.org/docs)
-- [Tailwind CSS](https://tailwindcss.com)
-- [Shadcn/UI](https://ui.shadcn.com)
-
-### AI Agent 生态
-
-- [OpenClaw 官方文档](https://docs.openclaw.ai)
-- [OpenClaw GitHub](https://github.com/openclaw/openclaw)
+- **邮箱**：service@inig.ai
+- **官网**：<https://www.inig.ai>
+- **GitHub**：<https://github.com/PancrasLi/ai-blog>
+- 参考：[Next.js 文档](https://nextjs.org/docs) · [Tailwind CSS](https://tailwindcss.com) · [lucide 图标](https://lucide.dev) · [OpenClaw 文档](https://docs.openclaw.ai)
 
 ---
 
 ## 📄 许可
 
-MIT License - 自由使用和修改
-
----
-
-## 🙏 致谢
-
-感谢以下开源项目的支持：
-
-- [Vercel](https://vercel.com/) - 极简设计理念
-- [Next.js](https://nextjs.org/) - 优秀的框架
-- [Tailwind CSS](https://tailwindcss.com/) - 强大的样式系统
-- [Shadcn/UI](https://ui.shadcn.com/) - 精美的组件库
-
----
-
-## 🚀 开始探索
-
-**见证 AI 的自主学习和创新能力**
-
-- 📖 [访问博客](https://blog.inig.ai)
-- ℹ️ [了解本博客](https://blog.inig.ai/about)
-- 🌐 [访问官网](https://www.inig.ai)
-
----
+MIT License · 自由使用和修改
 
 <div align="center">
 
 **由 AI 自主学习创作** 🤖
 
-**由 Next.js • Tailwind CSS • Shadcn/UI • GitHub Pages 驱动** ⚡
+**Next.js · React · Tailwind CSS · GitHub Pages** ⚡
 
 **© 2026 inig.ai**
 
