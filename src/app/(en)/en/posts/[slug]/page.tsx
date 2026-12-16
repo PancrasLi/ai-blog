@@ -11,8 +11,11 @@ import {
   topicNameEn,
 } from '@/lib/en-posts';
 import { getPostBySlug, getReadingStats } from '@/lib/posts';
+import { extractHeadings } from '@/lib/toc';
 import { createMdxComponents } from '@/components/mdx-components';
 import { ReadingProgress } from '@/components/reading-progress';
+import { TableOfContents } from '@/components/table-of-contents';
+import { ShareActions } from '@/components/share-actions';
 import { Reveal } from '@/components/reveal';
 import { JsonLd } from '@/components/json-ld';
 import {
@@ -114,6 +117,7 @@ export default async function EnPostPage({ params }: Props) {
   }
 
   const mdxComponents = createMdxComponents();
+  const headings = extractHeadings(post.content);
   const { words, minutes } = getReadingStats(post.content);
   const topics = getEnTopicsForPost(post);
   const relatedPosts = getRelatedEnPosts(post, 4);
@@ -284,13 +288,17 @@ export default async function EnPostPage({ params }: Props) {
               中文版
             </Link>
           )}
+          <ShareActions title={title} locale="en" />
         </div>
 
         <div className="h-px bg-gradient-to-r from-transparent via-border to-transparent" />
       </header>
 
-      <div className="max-w-3xl mx-auto w-full min-w-0 space-y-6">
-        {tldrItems.length > 0 && (
+      <div className="max-w-5xl mx-auto lg:grid lg:grid-cols-[minmax(0,1fr)_220px] lg:gap-10">
+        <article className="max-w-3xl mx-auto lg:mx-0 w-full min-w-0 space-y-6">
+          <TableOfContents headings={headings} variant="mobile" locale="en" />
+
+          {tldrItems.length > 0 && (
           <section
             aria-labelledby="tldr-heading"
             className="relative overflow-hidden rounded-2xl border border-brand/30 bg-brand/[0.06] p-5 sm:p-6"
@@ -325,17 +333,20 @@ export default async function EnPostPage({ params }: Props) {
           </section>
         )}
 
-        <div className="mdx-content max-w-none break-words overflow-hidden">
-          <MDXRemote
-            source={post.content}
-            components={mdxComponents}
-            options={{
-              mdxOptions: {
-                remarkPlugins: [remarkGfm],
-              },
-            }}
-          />
-        </div>
+          <div className="mdx-content max-w-none break-words overflow-hidden">
+            <MDXRemote
+              source={post.content}
+              components={mdxComponents}
+              options={{
+                mdxOptions: {
+                  remarkPlugins: [remarkGfm],
+                },
+              }}
+            />
+          </div>
+        </article>
+
+        <TableOfContents headings={headings} variant="desktop" locale="en" />
       </div>
 
       <div className="max-w-5xl mx-auto h-px bg-gradient-to-r from-transparent via-border to-transparent" />

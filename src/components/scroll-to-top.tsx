@@ -6,7 +6,7 @@ import { ArrowUp } from 'lucide-react';
 const RADIUS = 20;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
-export function ScrollToTop() {
+export function ScrollToTop({ label = '返回顶部' }: { label?: string }) {
   const [isVisible, setIsVisible] = useState(false);
   const [progress, setProgress] = useState(0);
 
@@ -34,14 +34,18 @@ export function ScrollToTop() {
   }, []);
 
   const scrollToTop = useCallback(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
   }, []);
 
   return (
     <button
+      type="button"
       onClick={scrollToTop}
-      aria-label="返回顶部"
-      title="返回顶部"
+      aria-label={label}
+      title={label}
+      tabIndex={isVisible ? 0 : -1}
+      aria-hidden={!isVisible}
       className={`fixed bottom-5 right-4 sm:bottom-8 sm:right-8 z-40 group h-11 w-11 sm:h-12 sm:w-12 rounded-full border border-border bg-background/80 backdrop-blur-md shadow-lg shadow-black/5 hover:border-brand/50 hover:shadow-glow-sm transition-all duration-300 ${
         isVisible
           ? 'opacity-100 translate-y-0 pointer-events-auto'

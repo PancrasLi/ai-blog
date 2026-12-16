@@ -17,8 +17,11 @@ function formatEnDate(date: string): string {
 export function EnPostCard({ post }: { post: EnPost }) {
   const { minutes } = getReadingStats(post.content);
   return (
-    <Link href={`/en/posts/${post.slug}`} className="group block h-full">
-      <article className="gradient-border relative flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card/60 p-6 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-transparent hover:shadow-card">
+    <Link
+      href={`/en/posts/${post.slug}`}
+      className="group block h-full rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+    >
+      <article className="gradient-border relative flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card/60 p-6 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-transparent hover:shadow-card group-focus-visible:-translate-y-1 group-focus-visible:border-transparent group-focus-visible:shadow-card">
         <span
           aria-hidden="true"
           className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
@@ -34,7 +37,7 @@ export function EnPostCard({ post }: { post: EnPost }) {
               </span>
             ))}
           </div>
-          <h2 className="text-lg font-semibold leading-snug tracking-tight text-foreground line-clamp-2 transition-colors duration-200 group-hover:text-brand">
+          <h2 className="text-lg font-semibold leading-snug tracking-tight text-foreground line-clamp-2 transition-colors duration-200 group-hover:text-brand group-focus-visible:text-brand">
             {post.metadata.title}
           </h2>
           <p className="text-sm leading-relaxed text-muted-foreground line-clamp-3">

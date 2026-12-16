@@ -3,7 +3,31 @@
 import { useState } from 'react';
 import { Check, Link2, Share2 } from 'lucide-react';
 
-export function ShareActions({ title }: { title: string }) {
+const COPY = {
+  zh: {
+    copyLabel: '复制文章链接',
+    copied: '链接已复制',
+    copy: '复制链接',
+    shareLabel: '分享文章',
+    share: '分享',
+  },
+  en: {
+    copyLabel: 'Copy article link',
+    copied: 'Link copied',
+    copy: 'Copy link',
+    shareLabel: 'Share article',
+    share: 'Share',
+  },
+} as const;
+
+export function ShareActions({
+  title,
+  locale = 'zh',
+}: {
+  title: string;
+  locale?: 'zh' | 'en';
+}) {
+  const t = COPY[locale];
   const [copied, setCopied] = useState(false);
 
   const copyLink = async () => {
@@ -33,13 +57,17 @@ export function ShareActions({ title }: { title: string }) {
 
   return (
     <div className="flex items-center gap-2">
-      <button type="button" onClick={copyLink} className={btn} aria-label="复制文章链接">
-        {copied ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Link2 className="h-3.5 w-3.5" />}
-        {copied ? '链接已复制' : '复制链接'}
+      <button type="button" onClick={copyLink} className={btn} aria-label={t.copyLabel}>
+        {copied ? (
+          <Check className="h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />
+        ) : (
+          <Link2 className="h-3.5 w-3.5" aria-hidden="true" />
+        )}
+        <span aria-live="polite">{copied ? t.copied : t.copy}</span>
       </button>
-      <button type="button" onClick={share} className={`${btn} sm:hidden`} aria-label="分享文章">
-        <Share2 className="h-3.5 w-3.5" />
-        分享
+      <button type="button" onClick={share} className={`${btn} sm:hidden`} aria-label={t.shareLabel}>
+        <Share2 className="h-3.5 w-3.5" aria-hidden="true" />
+        {t.share}
       </button>
     </div>
   );

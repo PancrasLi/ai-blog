@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowRight, Languages } from 'lucide-react';
 import { EnPostCard } from '@/components/en-post-card';
 import { Reveal } from '@/components/reveal';
+import { SearchTriggerButton } from '@/components/search-trigger';
 import { JsonLd } from '@/components/json-ld';
 import { getEnPosts, getEnTopics, topicNameEn } from '@/lib/en-posts';
 import {
@@ -76,7 +77,7 @@ export default function EnHomePage() {
         className="pointer-events-none absolute left-1/2 top-0 -z-10 h-72 w-[680px] max-w-full -translate-x-1/2 rounded-full bg-brand/15 blur-[120px]"
       />
 
-      <header className="space-y-5">
+      <header className="space-y-5 animate-fade-up">
         <p className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.2em] text-brand">
           English Edition
         </p>
@@ -88,24 +89,39 @@ export default function EnHomePage() {
           in Simplified Chinese.
         </p>
         <div className="flex flex-wrap items-center gap-3">
+          <SearchTriggerButton label="Search articles" />
           <Link
             href="/"
             hrefLang="zh-CN"
-            className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/60 px-4 py-2 text-sm font-medium text-foreground transition-all duration-200 hover:border-brand/40 hover:text-brand"
+            className="inline-flex h-11 items-center gap-2 rounded-full border border-border/70 bg-card/60 px-4 text-sm font-medium text-foreground transition-all duration-200 hover:border-brand/40 hover:text-brand"
           >
-            <Languages className="h-4 w-4" />
+            <Languages className="h-4 w-4" aria-hidden="true" />
             Read in 简体中文
           </Link>
           {topics.length > 0 && (
             <Link
               href="/en/topics"
-              className="inline-flex items-center gap-1.5 rounded-full border border-brand/30 bg-brand/[0.07] px-4 py-2 text-sm font-medium text-brand transition-all duration-200 hover:bg-brand/15"
+              className="inline-flex h-11 items-center gap-1.5 rounded-full border border-brand/30 bg-brand/[0.07] px-4 text-sm font-medium text-brand transition-all duration-200 hover:bg-brand/15"
             >
               Browse topics
-              <ArrowRight className="h-3.5 w-3.5" />
+              <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
             </Link>
           )}
         </div>
+        <dl className="grid max-w-md grid-cols-2 gap-3 pt-2">
+          {[
+            { label: 'English articles', value: posts.length },
+            { label: 'Topics covered', value: topics.length },
+          ].map((stat) => (
+            <div
+              key={stat.label}
+              className="rounded-2xl border border-border/70 bg-card/50 px-4 py-3 backdrop-blur-sm"
+            >
+              <dt className="text-xs text-muted-foreground">{stat.label}</dt>
+              <dd className="text-2xl font-bold tracking-tight text-gradient">{stat.value}</dd>
+            </div>
+          ))}
+        </dl>
       </header>
 
       {topics.length > 0 && (

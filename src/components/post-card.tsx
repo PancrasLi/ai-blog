@@ -24,10 +24,13 @@ export function PostCard({ post, minutes }: { post: PostCardPost; minutes?: numb
   };
 
   return (
-    <Link href={`/posts/${post.slug}`} className="group block h-full">
+    <Link
+      href={`/posts/${post.slug}`}
+      className="group block h-full rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/70 focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+    >
       <article
         onMouseMove={handleMouseMove}
-        className="spotlight gradient-border relative flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card/60 p-6 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-transparent hover:shadow-card cursor-pointer"
+        className="spotlight gradient-border relative flex h-full flex-col overflow-hidden rounded-2xl border border-border/70 bg-card/60 p-6 backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:border-transparent hover:shadow-card group-focus-visible:-translate-y-1 group-focus-visible:border-transparent group-focus-visible:shadow-card cursor-pointer"
       >
         {/* 顶部装饰条 */}
         <span
@@ -52,7 +55,7 @@ export function PostCard({ post, minutes }: { post: PostCardPost; minutes?: numb
             )}
           </div>
 
-          <h3 className="text-lg font-semibold leading-snug tracking-tight text-foreground line-clamp-2 transition-colors duration-200 group-hover:text-brand">
+          <h3 className="text-lg font-semibold leading-snug tracking-tight text-foreground line-clamp-2 transition-colors duration-200 group-hover:text-brand group-focus-visible:text-brand">
             {post.metadata.title}
           </h3>
 

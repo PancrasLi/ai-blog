@@ -36,8 +36,23 @@ export function Navbar() {
     setMobileMenuOpen(false);
   }, [pathname]);
 
+  // ESC 关闭移动端菜单
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileMenuOpen]);
+
   const isActive = (href: string) =>
-    href === '/' ? pathname === '/' || pathname.startsWith('/page/') || pathname.startsWith('/posts/') : pathname.startsWith(href);
+    href === '/'
+      ? pathname === '/' ||
+        pathname.startsWith('/page/') ||
+        pathname.startsWith('/posts/') ||
+        pathname.startsWith('/topics')
+      : pathname === href || pathname.startsWith(`${href}/`);
 
   return (
     <header
@@ -47,7 +62,7 @@ export function Navbar() {
           : 'border-b border-transparent bg-background/80 backdrop-blur-md'
       }`}
     >
-      <nav className="container mx-auto px-4 h-16 flex items-center justify-between gap-3">
+      <nav className="container mx-auto px-4 h-16 flex items-center justify-between gap-3" aria-label="主导航">
         {/* Logo */}
         <Link
           href="/"
@@ -115,6 +130,7 @@ export function Navbar() {
             onClick={() => setMobileMenuOpen((v) => !v)}
             aria-label={mobileMenuOpen ? '关闭菜单' : '打开菜单'}
             aria-expanded={mobileMenuOpen}
+            aria-controls="zh-mobile-menu"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </Button>
@@ -123,9 +139,11 @@ export function Navbar() {
 
       {/* Mobile Menu */}
       <div
+        id="zh-mobile-menu"
         className={`md:hidden overflow-hidden border-border/70 glass transition-all duration-300 ease-out ${
           mobileMenuOpen ? 'max-h-96 border-t opacity-100' : 'max-h-0 opacity-0 border-t-0'
         }`}
+        aria-hidden={!mobileMenuOpen}
       >
         <div className="container mx-auto px-4 py-3 space-y-1">
           {NAV_LINKS.map((link) => {
@@ -133,6 +151,7 @@ export function Navbar() {
             const cls = `flex items-center justify-between rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
               active ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'
             }`;
+            const tabIndex = mobileMenuOpen ? 0 : -1;
             return link.external ? (
               <a
                 key={link.label}
@@ -140,6 +159,7 @@ export function Navbar() {
                 target="_blank"
                 rel="noopener noreferrer"
                 className={cls}
+                tabIndex={tabIndex}
               >
                 {link.label}
                 <ArrowUpRight className="h-4 w-4 opacity-60" />
@@ -151,6 +171,8 @@ export function Navbar() {
                 className={cls}
                 onClick={() => setMobileMenuOpen(false)}
                 hrefLang={link.lang}
+                tabIndex={tabIndex}
+                aria-current={active ? 'page' : undefined}
               >
                 {link.label}
               </Link>

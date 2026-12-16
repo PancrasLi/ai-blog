@@ -3,7 +3,10 @@ import { ThemeProvider } from '@/components/theme-provider';
 import { EnHeader } from '@/components/en-header';
 import { EnFooter } from '@/components/en-footer';
 import { ScrollToTop } from '@/components/scroll-to-top';
+import { SearchDialog } from '@/components/search-dialog';
 import { JsonLd } from '@/components/json-ld';
+import { getEnPosts } from '@/lib/en-posts';
+import { getReadingStats } from '@/lib/posts';
 import {
   DEFAULT_OG_IMAGE,
   EN_SITE_DESCRIPTION,
@@ -56,6 +59,15 @@ export default function EnRootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const searchPosts = getEnPosts().map((post) => ({
+    slug: post.slug,
+    title: post.metadata.title,
+    summary: post.metadata.summary,
+    tags: post.metadata.tags,
+    date: post.metadata.date,
+    minutes: getReadingStats(post.content).minutes,
+  }));
+
   const websiteJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
@@ -92,12 +104,19 @@ export default function EnRootLayout({
       <body className="min-h-screen bg-background font-sans antialiased flex flex-col">
         <JsonLd data={websiteJsonLd} />
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-background focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-foreground focus:shadow-card focus:ring-2 focus:ring-brand"
+          >
+            Skip to main content
+          </a>
           <EnHeader />
-          <main className="flex-1">
+          <main id="main-content" tabIndex={-1} className="flex-1 focus:outline-none">
             <div className="container mx-auto px-4">{children}</div>
           </main>
           <EnFooter />
-          <ScrollToTop />
+          <ScrollToTop label="Back to top" />
+          <SearchDialog posts={searchPosts} locale="en" basePath="/en/posts" />
         </ThemeProvider>
       </body>
     </html>
