@@ -3,6 +3,8 @@ import path from 'path';
 
 export interface Game {
   id: string;
+  /** 游戏上线日期（YYYY-MM-DD），用于列表按最新降序排序 */
+  date?: string;
   title: string;
   description: string;
   thumbnail?: string;
@@ -29,8 +31,12 @@ export function getGames(): Game[] {
     const fileContent = fs.readFileSync(gamesIndexPath, 'utf-8');
     const games = JSON.parse(fileContent) as Game[];
     
-    // 按热度排序
-    const sorted = games.sort((a, b) => (b.plays || 0) - (a.plays || 0));
+    // 按上线日期降序：最新更新的排在最前；同日期保持索引顺序
+    const time = (g: Game) => {
+      const t = g.date ? Date.parse(g.date) : NaN;
+      return Number.isNaN(t) ? 0 : t;
+    };
+    const sorted = [...games].sort((a, b) => time(b) - time(a));
     
     console.log('[getGames] Loaded', sorted.length, 'games');
     return sorted;

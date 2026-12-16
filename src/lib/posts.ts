@@ -14,6 +14,8 @@ export interface Post {
   slug: string;
   content: string;
   metadata: PostMetadata;
+  /** 文件最后修改时间（毫秒），仅作同日文章的排序次级依据 */
+  updatedAt: number;
 }
 
 export const POSTS_PER_PAGE = 12;
@@ -23,6 +25,23 @@ const postsDirectory = path.join(process.cwd(), 'content', 'posts');
 
 // 构建期/运行期模块级缓存，避免每次调用都重扫目录
 let postsCache: Post[] | null = null;
+
+/** 解析文章日期：优先 frontmatter 的 date，缺失时依次回退到文件名日期、文件修改时间 */
+function resolvePostDate(rawDate: unknown, slug: string, mtimeMs: number): string {
+  if (rawDate) {
+    const parsed = new Date(rawDate as string | number | Date);
+    if (!Number.isNaN(parsed.getTime())) {
+      return parsed.toISOString().split('T')[0];
+    }
+  }
+  const fromSlug = slug.match(/^(\d{4}-\d{2}-\d{2})/);
+  if (fromSlug) return fromSlug[1];
+  const fromMtime = new Date(mtimeMs);
+  if (!Number.isNaN(fromMtime.getTime())) {
+    return fromMtime.toISOString().split('T')[0];
+  }
+  return '1970-01-01';
+}
 
 function loadPosts(): Post[] {
   if (postsCache) return postsCache;
@@ -43,16 +62,16 @@ function loadPosts(): Post[] {
           const slug = file.replace(/\.mdx?$/, '');
           const filePath = path.join(postsDirectory, file);
           const fileContent = fs.readFileSync(filePath, 'utf-8');
+          const updatedAt = fs.statSync(filePath).mtimeMs;
           const { data, content } = matter(fileContent);
 
           return {
             slug,
             content,
+            updatedAt,
             metadata: {
               title: data.title || slug,
-              date: data.date
-                ? new Date(data.date).toISOString().split('T')[0]
-                : new Date().toISOString().split('T')[0],
+              date: resolvePostDate(data.date, slug, updatedAt),
               tags: Array.isArray(data.tags) ? data.tags : [],
               summary: data.summary || '',
             },
@@ -63,10 +82,15 @@ function loadPosts(): Post[] {
         }
       })
       .filter((post): post is Post => post !== null)
-      .sort(
-        (a, b) =>
-          new Date(b.metadata.date).getTime() - new Date(a.metadata.date).getTime()
-      );
+      // 按日期降序（最新在前）；同一天的文章按文件更新时间降序，再按 slug 兜底
+      .sort((a, b) => {
+        const diff =
+          new Date(b.metadata.date).getTime() - new Date(a.metadata.date).getTime();
+        if (diff !== 0) return diff;
+        const updated = (b.updatedAt ?? 0) - (a.updatedAt ?? 0);
+        if (updated !== 0) return updated;
+        return b.slug.localeCompare(a.slug);
+      });
 
     console.log(`[posts] Loaded ${posts.length} posts`);
     postsCache = posts;
