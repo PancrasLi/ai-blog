@@ -16,7 +16,7 @@ import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
 import { ArrowLeft, ArrowRight, Calendar, Clock, FileText, Tag } from 'lucide-react';
 import { formatDate } from '@/lib/utils';
-import { AdsenseDisplay } from '@/components/adsense-display';
+import { TencentCloudAd } from '@/components/tencent-cloud-ad';
 
 interface Props {
   params: Promise<{
@@ -157,9 +157,9 @@ export default async function PostPage({ params }: Props) {
             />
           </div>
 
-          {/* Google AdSense Display Ad - 中部 */}
+          {/* 推广位 - 腾讯云国际站大促（文章中部） */}
           <div className="my-8">
-            <AdsenseDisplay slot="8574209632" format="auto" />
+            <TencentCloudAd variant="inline" />
           </div>
         </article>
 
@@ -168,9 +168,9 @@ export default async function PostPage({ params }: Props) {
 
       <Separator />
 
-      {/* Google AdSense Display Ad - 底部 */}
+      {/* 推广位 - 腾讯云国际站大促（文章底部） */}
       <div className="max-w-3xl mx-auto my-8">
-        <AdsenseDisplay slot="9284567891" format="horizontal" />
+        <TencentCloudAd variant="banner" />
       </div>
 
       {/* 上一篇 / 下一篇 */}

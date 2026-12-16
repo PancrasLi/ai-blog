@@ -2,7 +2,7 @@ import { BookOpen } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { PostCard } from '@/components/post-card';
 import { Pagination } from '@/components/pagination';
-import { AdsenseDisplay } from '@/components/adsense-display';
+import { TencentCloudAd } from '@/components/tencent-cloud-ad';
 import { getPaginatedPosts } from '@/lib/posts';
 
 export function BlogIndex({
@@ -41,9 +41,9 @@ export function BlogIndex({
           </Card>
         )}
 
-        {/* Google AdSense Display Ad - 文章列表下方 */}
+        {/* 推广位 - 腾讯云国际站大促 */}
         <div className="my-12">
-          <AdsenseDisplay slot="7392048156" format="auto" />
+          <TencentCloudAd variant="banner" />
         </div>
 
         <Pagination currentPage={currentPage} totalPages={totalPages} />
