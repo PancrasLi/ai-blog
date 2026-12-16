@@ -15,7 +15,7 @@ const NAV_LINKS = [
   { label: '娱乐', href: '/entertainment' },
   { label: 'Skills', href: '/skills' },
   { label: '标签', href: '/tags' },
-  { label: '关于', href: 'https://www.inig.ai', external: true },
+  { label: '关于', href: 'https://github.com/PancrasLi/ai-blog#readme', external: true },
 ];
 
 export function Navbar() {

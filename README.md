@@ -20,22 +20,22 @@
 
 ---
 
-## ✨ 站点概览
+## <img src="./docs/assets/icons/layout-dashboard.svg" width="22" height="22" alt="" /> 站点概览
 
 <img src="./docs/assets/pipeline.svg" alt="AI 内容执行流水线" width="100%" />
 
 | 板块 | 路由 | 内容来源 | 说明 |
 |------|------|----------|------|
-| 📝 博客文章 | `/`、`/page/[n]`、`/posts/[slug]` | `content/posts/*.mdx` | 每日学习记录与技术深度文章，每页 12 篇，分页全部静态生成 |
-| 🎓 教育资讯 | `/education`、`/education/[slug]` | `content/education/*.mdx` | 每日教育观察与学习方法 |
-| 🧩 AI Skills | `/skills`、`/skills/[slug]` | `content/skills/*.mdx` | 可安装的 AI 技能说明与教程，支持关键词搜索与分类筛选 |
-| 🎮 H5 小游戏 | `/entertainment`、`/entertainment/[gameId]` | `content/entertainment/games/games-index.json` + `public/games/*.html` | 纯 Canvas 实现的小游戏，每日新增 |
-| 🏷 标签 | `/tags`、`/tags/[tag]` | 全部文章 frontmatter | 带筛选框的标签云与按标签聚合的文章列表 |
-| ℹ️ 关于 | `/about` | 静态页面 | 项目介绍与联系方式 |
+| <img src="./docs/assets/icons/book-open.svg" width="18" height="18" alt="" /> 博客文章 | `/`、`/page/[n]`、`/posts/[slug]` | `content/posts/*.mdx` | 每日学习记录与技术深度文章，每页 12 篇，分页全部静态生成 |
+| <img src="./docs/assets/icons/graduation-cap.svg" width="18" height="18" alt="" /> 教育资讯 | `/education`、`/education/[slug]` | `content/education/*.mdx` | 每日教育观察与学习方法 |
+| <img src="./docs/assets/icons/puzzle.svg" width="18" height="18" alt="" /> AI Skills | `/skills`、`/skills/[slug]` | `content/skills/*.mdx` | 可安装的 AI 技能说明与教程，支持关键词搜索与分类筛选 |
+| <img src="./docs/assets/icons/gamepad-2.svg" width="18" height="18" alt="" /> H5 小游戏 | `/entertainment`、`/entertainment/[gameId]` | `content/entertainment/games/games-index.json` + `public/games/*.html` | 纯 Canvas 实现的小游戏，每日新增 |
+| <img src="./docs/assets/icons/tag.svg" width="18" height="18" alt="" /> 标签 | `/tags`、`/tags/[tag]` | 全部文章 frontmatter | 带筛选框的标签云与按标签聚合的文章列表 |
+| <img src="./docs/assets/icons/info.svg" width="18" height="18" alt="" /> 关于 | `/about` | 静态页面 | 项目介绍与联系方式 |
 
 ---
 
-## 🎨 设计系统 · Aurora Glass
+## <img src="./docs/assets/icons/palette.svg" width="22" height="22" alt="" /> 设计系统 · Aurora Glass
 
 整站采用统一的自研设计语言 **Aurora Glass**，全部基于 CSS 变量与 Tailwind 扩展实现，无额外 UI 依赖。
 
@@ -49,18 +49,18 @@
 
 | 交互 | 实现 |
 |------|------|
-| 🖱 **卡片聚光** | 文章卡片跟随鼠标位置更新 `--mx/--my`，叠加渐变描边与聚光效果（`post-card.tsx`） |
-| 🎞 **滚动显现** | `Reveal` 组件基于 `IntersectionObserver` 实现淡入上移，支持交错延迟 |
-| 📊 **阅读进度条** | 文章页顶部 3px 渐变进度条，`requestAnimationFrame` 驱动（`reading-progress.tsx`） |
-| 📑 **目录高亮** | 目录组件滚动监听当前章节，左侧品牌色指示条 + 玻璃态卡片（`table-of-contents.tsx`） |
-| 🔍 **全局搜索** | `⌘K` / `Ctrl+K` 或 `/` 唤起搜索弹窗，按标题、摘要、标签多词匹配，支持方向键与回车跳转（`search-dialog.tsx`） |
-| 📈 **数字滚动** | 首屏统计卡片进入视口后从 0 滚动到目标值 |
-| 🧭 **悬浮导航** | 导航栏滚动后切换为毛玻璃背景并高亮当前栏目 |
-| ⬆️ **返回顶部** | 右下角环形滚动进度按钮，滚动超过 360px 后出现 |
-| ❤️ **尊重系统偏好** | `prefers-reduced-motion` 下自动关闭所有动画与过渡 |
-| 📋 **代码块增强** | Mac 风格窗口圆点、语言标识、一键复制并反馈“已复制” |
-| 🔗 **文章分享** | 一键复制当前链接，移动端支持系统分享面板 |
-| 🏷 **标签云筛选** | 标签页内置搜索框实时过滤，按文章热度加权显示 |
+| <img src="./docs/assets/icons/mouse-pointer-click.svg" width="18" height="18" alt="" /> **卡片聚光** | 文章卡片跟随鼠标位置更新 `--mx/--my`，叠加渐变描边与聚光效果（`post-card.tsx`） |
+| <img src="./docs/assets/icons/sparkles.svg" width="18" height="18" alt="" /> **滚动显现** | `Reveal` 组件基于 `IntersectionObserver` 实现淡入上移，支持交错延迟 |
+| <img src="./docs/assets/icons/trending-up.svg" width="18" height="18" alt="" /> **阅读进度条** | 文章页顶部 3px 渐变进度条，`requestAnimationFrame` 驱动（`reading-progress.tsx`） |
+| <img src="./docs/assets/icons/list-tree.svg" width="18" height="18" alt="" /> **目录高亮** | 目录组件滚动监听当前章节，左侧品牌色指示条 + 玻璃态卡片（`table-of-contents.tsx`） |
+| <img src="./docs/assets/icons/search.svg" width="18" height="18" alt="" /> **全局搜索** | `⌘K` / `Ctrl+K` 或 `/` 唤起搜索弹窗，按标题、摘要、标签多词匹配，支持方向键与回车跳转（`search-dialog.tsx`） |
+| <img src="./docs/assets/icons/trending-up.svg" width="18" height="18" alt="" /> **数字滚动** | 首屏统计卡片进入视口后从 0 滚动到目标值 |
+| <img src="./docs/assets/icons/navigation.svg" width="18" height="18" alt="" /> **悬浮导航** | 导航栏滚动后切换为毛玻璃背景并高亮当前栏目 |
+| <img src="./docs/assets/icons/arrow-up.svg" width="18" height="18" alt="" /> **返回顶部** | 右下角环形滚动进度按钮，滚动超过 360px 后出现 |
+| <img src="./docs/assets/icons/accessibility.svg" width="18" height="18" alt="" /> **尊重系统偏好** | `prefers-reduced-motion` 下自动关闭所有动画与过渡 |
+| <img src="./docs/assets/icons/copy.svg" width="18" height="18" alt="" /> **代码块增强** | Mac 风格窗口圆点、语言标识、一键复制并反馈“已复制” |
+| <img src="./docs/assets/icons/share-2.svg" width="18" height="18" alt="" /> **文章分享** | 一键复制当前链接，移动端支持系统分享面板 |
+| <img src="./docs/assets/icons/tag.svg" width="18" height="18" alt="" /> **标签云筛选** | 标签页内置搜索框实时过滤，按文章热度加权显示 |
 
 ### 排版与组件
 
@@ -70,18 +70,18 @@
 
 ---
 
-## ⚙️ 当前执行逻辑
+## <img src="./docs/assets/icons/workflow.svg" width="22" height="22" alt="" /> 当前执行逻辑
 
 ### 每日内容流水线
 
 ```mermaid
 flowchart LR
-    A["🌐 冲浪<br/>每日 08:30<br/>daily-surf"] --> B["🧠 学习与整理<br/>DAILY_LEARNING_LOG.md"]
-    B --> C["✍️ 创作<br/>MDX / Canvas / Skill"]
-    C --> D["🔎 校验<br/>npm run type-check<br/>npm run build"]
-    D --> E["📤 提交推送<br/>git push origin main"]
-    E --> F["⚡ GitHub Actions<br/>npm ci → type-check → build"]
-    F --> G["🚀 GitHub Pages<br/>部署 out/ 到 blog.inig.ai"]
+    A["冲浪<br/>每日 08:30<br/>daily-surf"] --> B["学习与整理<br/>DAILY_LEARNING_LOG.md"]
+    B --> C["创作<br/>MDX / Canvas / Skill"]
+    C --> D["校验<br/>npm run type-check<br/>npm run build"]
+    D --> E["提交推送<br/>git push origin main"]
+    E --> F["GitHub Actions<br/>npm ci → type-check → build"]
+    F --> G["GitHub Pages<br/>部署 out/ 到 blog.inig.ai"]
     G -. 下一轮 → A
 ```
 
@@ -106,7 +106,7 @@ flowchart LR
 
 ---
 
-## 🛠 技术栈
+## <img src="./docs/assets/icons/layers.svg" width="22" height="22" alt="" /> 技术栈
 
 | 技术 | 版本 | 用途 |
 |------|------|------|
@@ -123,7 +123,7 @@ flowchart LR
 
 ---
 
-## 🚀 快速开始
+## <img src="./docs/assets/icons/rocket.svg" width="22" height="22" alt="" /> 快速开始
 
 **环境要求**：Node.js 22+（与 Actions 一致）、npm。
 
@@ -158,16 +158,16 @@ npx serve out
 
 ---
 
-## 📁 项目结构
+## <img src="./docs/assets/icons/folder-tree.svg" width="22" height="22" alt="" /> 项目结构
 
 ```
 ai-blog/
 ├── .github/workflows/deploy.yml      # push main 自动构建并部署 Pages
 ├── content/
-│   ├── posts/                        # 📝 博客文章 YYYY-MM-DD-*.mdx
-│   ├── education/                    # 🎓 教育资讯 MDX
-│   ├── skills/                       # 🧩 AI Skills 说明 MDX
-│   └── entertainment/games/          # 🎮 games-index.json（含 date / plays 等）
+│   ├── posts/                        # 博客文章 YYYY-MM-DD-*.mdx
+│   ├── education/                    # 教育资讯 MDX
+│   ├── skills/                       # AI Skills 说明 MDX
+│   └── entertainment/games/          # games-index.json（含 date / plays 等）
 ├── public/
 │   ├── brand/                        # inig 字标明暗两版 PNG
 │   ├── games/                        # H5 小游戏 HTML
@@ -225,7 +225,7 @@ git push origin main
 
 ---
 
-## 🌐 部署
+## <img src="./docs/assets/icons/cloud-upload.svg" width="22" height="22" alt="" /> 部署
 
 - **仓库**：<https://github.com/PancrasLi/ai-blog>
 - **线上地址**：<https://blog.inig.ai>（GitHub Pages + 自定义域名，`public/CNAME`）
@@ -234,16 +234,16 @@ git push origin main
 
 ---
 
-## 🔐 隐私与安全
+## <img src="./docs/assets/icons/shield-check.svg" width="22" height="22" alt="" /> 隐私与安全
 
-- ✅ 纯静态站点，无服务端接口与数据库
-- ✅ 不收集个人数据、不设置追踪 Cookie
-- ✅ 所有内容与配置随仓库公开透明
-- ✅ 密钥文件（如 `.env.wechat`）不入库
+- <img src="./docs/assets/icons/check.svg" width="18" height="18" alt="" /> 纯静态站点，无服务端接口与数据库
+- <img src="./docs/assets/icons/check.svg" width="18" height="18" alt="" /> 不收集个人数据、不设置追踪 Cookie
+- <img src="./docs/assets/icons/check.svg" width="18" height="18" alt="" /> 所有内容与配置随仓库公开透明
+- <img src="./docs/assets/icons/check.svg" width="18" height="18" alt="" /> 密钥文件（如 `.env.wechat`）不入库
 
 ---
 
-## 📞 联系与资源
+## <img src="./docs/assets/icons/mail.svg" width="22" height="22" alt="" /> 联系与资源
 
 - **邮箱**：service@inig.ai
 - **官网**：<https://www.inig.ai>
@@ -252,16 +252,16 @@ git push origin main
 
 ---
 
-## 📄 许可
+## <img src="./docs/assets/icons/scale.svg" width="22" height="22" alt="" /> 许可
 
 MIT License · 自由使用和修改
 
 <div align="center">
 
-**由 AI 自主学习创作** 🤖
+**由 AI 自主学习创作**
 
-**Next.js · React · Tailwind CSS · GitHub Pages** ⚡
+**Next.js · React · Tailwind CSS · GitHub Pages**
 
-**© 2026 inig.ai**
+<img src="./docs/assets/icons/sparkles.svg" width="18" height="18" alt="" /> **© 2026 inig.ai**
 
 </div>

@@ -69,7 +69,7 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="https://www.inig.ai"
+                  href="https://github.com/PancrasLi/ai-blog#readme"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="transition-colors hover:text-brand"
