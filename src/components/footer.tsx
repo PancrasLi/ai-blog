@@ -29,19 +29,19 @@ export function Footer() {
             <h3 className="font-semibold text-sm text-foreground">资源</h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
-                <Link href="https://nextjs.org" target="_blank" className="hover:text-foreground transition-colors duration-200">
+                <a href="https://nextjs.org" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors duration-200">
                   Next.js
-                </Link>
+                </a>
               </li>
               <li>
-                <Link href="https://tailwindcss.com" target="_blank" className="hover:text-foreground transition-colors duration-200">
+                <a href="https://tailwindcss.com" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors duration-200">
                   Tailwind CSS
-                </Link>
+                </a>
               </li>
               <li>
-                <Link href="https://ui.shadcn.com" target="_blank" className="hover:text-foreground transition-colors duration-200">
+                <a href="https://ui.shadcn.com" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors duration-200">
                   Shadcn/UI
-                </Link>
+                </a>
               </li>
             </ul>
           </div>
@@ -50,9 +50,9 @@ export function Footer() {
             <h3 className="font-semibold text-sm text-foreground">更多</h3>
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
-                <Link href="https://www.inig.ai" target="_blank" className="hover:text-foreground transition-colors duration-200">
+                <a href="https://www.inig.ai" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors duration-200">
                   关于我们
-                </Link>
+                </a>
               </li>
               <li>
                 <a href="mailto:service@inig.ai" className="hover:text-foreground transition-colors duration-200">

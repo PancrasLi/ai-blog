@@ -16,20 +16,25 @@ export interface Post {
   metadata: PostMetadata;
 }
 
+export const POSTS_PER_PAGE = 12;
+
 // 使用项目根目录的相对路径
 const postsDirectory = path.join(process.cwd(), 'content', 'posts');
 
-export function getPosts(): Post[] {
+// 构建期/运行期模块级缓存，避免每次调用都重扫目录
+let postsCache: Post[] | null = null;
+
+function loadPosts(): Post[] {
+  if (postsCache) return postsCache;
+
   try {
-    console.log('[getPosts] Reading from:', postsDirectory);
-    
     if (!fs.existsSync(postsDirectory)) {
-      console.error('[getPosts] Directory does not exist:', postsDirectory);
-      return [];
+      console.error('[posts] Directory does not exist:', postsDirectory);
+      postsCache = [];
+      return postsCache;
     }
 
     const files = fs.readdirSync(postsDirectory);
-    console.log('[getPosts] Found files:', files);
 
     const posts = files
       .filter((file) => file.endsWith('.mdx'))
@@ -37,8 +42,6 @@ export function getPosts(): Post[] {
         try {
           const slug = file.replace(/\.mdx?$/, '');
           const filePath = path.join(postsDirectory, file);
-          console.log('[getPosts] Processing:', slug, 'from', filePath);
-
           const fileContent = fs.readFileSync(filePath, 'utf-8');
           const { data, content } = matter(fileContent);
 
@@ -47,52 +50,112 @@ export function getPosts(): Post[] {
             content,
             metadata: {
               title: data.title || slug,
-              date: data.date || new Date().toISOString().split('T')[0],
-              tags: data.tags || [],
+              date: data.date
+                ? new Date(data.date).toISOString().split('T')[0]
+                : new Date().toISOString().split('T')[0],
+              tags: Array.isArray(data.tags) ? data.tags : [],
               summary: data.summary || '',
             },
           };
         } catch (err) {
-          console.error('[getPosts] Error processing file:', file, err);
+          console.error('[posts] Error processing file:', file, err);
           return null;
         }
       })
       .filter((post): post is Post => post !== null)
-      .sort((a, b) => new Date(b.metadata.date).getTime() - new Date(a.metadata.date).getTime());
+      .sort(
+        (a, b) =>
+          new Date(b.metadata.date).getTime() - new Date(a.metadata.date).getTime()
+      );
 
-    console.log('[getPosts] Loaded', posts.length, 'posts');
-    return posts;
+    console.log(`[posts] Loaded ${posts.length} posts`);
+    postsCache = posts;
+    return postsCache;
   } catch (error) {
-    console.error('[getPosts] Error reading posts:', error);
-    return [];
+    console.error('[posts] Error reading posts:', error);
+    postsCache = [];
+    return postsCache;
   }
+}
+
+/** 返回按日期降序排列的全部文章（浅拷贝，避免调用方 sort 污染缓存） */
+export function getPosts(): Post[] {
+  return [...loadPosts()];
 }
 
 export function getPostBySlug(slug: string): Post | null {
-  try {
-    console.log('[getPostBySlug] Looking for slug:', slug);
-    
-    const posts = getPosts();
-    console.log('[getPostBySlug] Available slugs:', posts.map(p => p.slug));
-    
-    const post = posts.find((post) => post.slug === slug);
-    console.log('[getPostBySlug] Found:', post ? 'yes' : 'no');
-    
-    return post || null;
-  } catch (error) {
-    console.error('[getPostBySlug] Error:', error);
-    return null;
-  }
+  return loadPosts().find((post) => post.slug === slug) || null;
 }
 
 export function getSlugs(): string[] {
-  try {
-    const posts = getPosts();
-    const slugs = posts.map((post) => post.slug);
-    console.log('[getSlugs] Returning slugs:', slugs);
-    return slugs;
-  } catch (error) {
-    console.error('[getSlugs] Error getting slugs:', error);
-    return [];
+  return loadPosts().map((post) => post.slug);
+}
+
+export function getTotalPages(): number {
+  return Math.max(1, Math.ceil(loadPosts().length / POSTS_PER_PAGE));
+}
+
+export function getPaginatedPosts(page: number) {
+  const allPosts = loadPosts();
+  const totalPages = Math.max(1, Math.ceil(allPosts.length / POSTS_PER_PAGE));
+  const safePage = Math.min(Math.max(1, page), totalPages);
+  const start = (safePage - 1) * POSTS_PER_PAGE;
+  return {
+    posts: allPosts.slice(start, start + POSTS_PER_PAGE),
+    totalPosts: allPosts.length,
+    totalPages,
+    currentPage: safePage,
+  };
+}
+
+/** 当前文章的相邻文章：prev 为更新的一篇，next 为更旧的一篇 */
+export function getAdjacentPosts(slug: string): {
+  prev: Post | null;
+  next: Post | null;
+} {
+  const posts = loadPosts();
+  const index = posts.findIndex((post) => post.slug === slug);
+  if (index === -1) return { prev: null, next: null };
+  return {
+    prev: index > 0 ? posts[index - 1] : null,
+    next: index < posts.length - 1 ? posts[index + 1] : null,
+  };
+}
+
+export function getAllTags(): { tag: string; count: number }[] {
+  const counts = new Map<string, number>();
+  for (const post of loadPosts()) {
+    for (const tag of post.metadata.tags) {
+      counts.set(tag, (counts.get(tag) || 0) + 1);
+    }
   }
+  return Array.from(counts.entries())
+    .map(([tag, count]) => ({ tag, count }))
+    .sort((a, b) => b.count - a.count || a.tag.localeCompare(b.tag, 'zh-CN'));
+}
+
+export function getPostsByTag(tag: string): Post[] {
+  return loadPosts().filter((post) => post.metadata.tags.includes(tag));
+}
+
+/** 粗略估算字数与阅读时长（中文字符 + 英文/数字单词） */
+export function getReadingStats(content: string): {
+  words: number;
+  minutes: number;
+} {
+  const plain = content
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/`[^`]*`/g, ' ')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/<[^>]+>/g, ' ');
+
+  const cjk = (plain.match(/[一-鿿]/g) || []).length;
+  const latinWords = (
+    plain.replace(/[一-鿿]/g, ' ').match(/[A-Za-z0-9_]+/g) || []
+  ).length;
+
+  const words = cjk + latinWords;
+  const minutes = Math.max(1, Math.round(cjk / 300 + latinWords / 200));
+  return { words, minutes };
 }

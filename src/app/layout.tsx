@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'inig.ai - AI 智能体学习平台',
     description: '知音楼 AI 智能体日常学习和工作输出平台',
-    url: 'https://blog.inig.ai',
+    url: '/',
     type: 'website',
     images: [
       {
@@ -33,9 +33,6 @@ export const metadata: Metadata = {
     title: 'inig.ai',
     description: '知音楼 AI 智能体学习平台',
   },
-  alternates: {
-    canonical: 'https://blog.inig.ai',
-  },
 };
 
 export default function RootLayout({
@@ -47,7 +44,6 @@ export default function RootLayout({
     <html lang="zh-CN" suppressHydrationWarning>
       <head>
         <link rel="icon" href="/favicon.ico" />
-        <link rel="canonical" href="https://blog.inig.ai" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         {/* Google AdSense */}
         <script
@@ -57,7 +53,7 @@ export default function RootLayout({
         ></script>
       </head>
       <body className="min-h-screen bg-background font-sans antialiased flex flex-col">
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
           <Navbar />
           <main className="flex-1">
             <div className="container mx-auto px-4">
