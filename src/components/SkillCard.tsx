@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { Star, Download, ArrowRight, Sparkles } from 'lucide-react';
 import { getIconSVG } from '@/lib/iconUtils';
 
 interface SkillCardProps {
@@ -26,108 +27,60 @@ export default function SkillCard({
   featured = false,
 }: SkillCardProps) {
   return (
-    <Link href={`/skills/${slug}`}>
+    <Link href={`/skills/${slug}`} className="group block h-full">
       <div
         className={`
-          group relative flex flex-col gap-4 rounded-lg border p-6
-          transition-all duration-200
+          gradient-border relative flex h-full flex-col gap-4 rounded-2xl border p-6
+          backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-card
           ${
             featured
-              ? 'border-gray-300 bg-white shadow-md hover:shadow-lg dark:border-gray-700 dark:bg-gray-900'
-              : 'border-gray-200 bg-white hover:border-gray-300 hover:shadow-md dark:border-gray-800 dark:bg-gray-950 dark:hover:border-gray-700'
+              ? 'border-brand/30 bg-gradient-to-b from-brand/[0.06] to-card/60'
+              : 'border-border/70 bg-card/60 hover:border-transparent'
           }
-          cursor-pointer
         `}
       >
-        {/* Featured Badge */}
+        {/* 精选标识 */}
         {featured && (
-          <div className="absolute right-4 top-4 flex items-center gap-1 rounded-full bg-amber-50 px-3 py-1 dark:bg-amber-950/30">
-            <svg
-              className="h-4 w-4 text-amber-600 dark:text-amber-400"
-              fill="currentColor"
-              viewBox="0 0 20 20"
-            >
-              <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-            </svg>
-            <span className="text-xs font-medium text-amber-700 dark:text-amber-300">
-              Featured
+          <div className="absolute right-4 top-4 inline-flex items-center gap-1 rounded-full border border-amber-500/25 bg-amber-500/10 px-2.5 py-1">
+            <Sparkles className="h-3 w-3 text-amber-500" />
+            <span className="text-[11px] font-medium text-amber-600 dark:text-amber-300">
+              精选
             </span>
           </div>
         )}
 
-        {/* Icon */}
+        {/* 图标与标题 */}
         <div className="flex items-center gap-3">
           <div
-            className="flex h-12 w-12 items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-800"
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border/70 bg-muted/60 transition-transform duration-300 group-hover:scale-105"
             dangerouslySetInnerHTML={{ __html: getIconSVG(icon) }}
           />
-          <div className="flex-1">
-            <h3 className="font-semibold text-gray-900 dark:text-white">
+          <div className="min-w-0 flex-1 pr-12">
+            <h3 className="font-semibold text-foreground transition-colors group-hover:text-brand line-clamp-1">
               {title}
             </h3>
-            <p className="text-xs text-gray-600 dark:text-gray-400">
-              {category}
-            </p>
+            <p className="text-xs text-muted-foreground">{category}</p>
           </div>
         </div>
 
-        {/* Description */}
-        <p className="line-clamp-2 text-sm text-gray-600 dark:text-gray-400">
+        {/* 描述 */}
+        <p className="line-clamp-2 flex-1 text-sm leading-relaxed text-muted-foreground">
           {description}
         </p>
 
-        {/* Stats Footer */}
-        <div className="flex items-center justify-between border-t border-gray-200 pt-4 dark:border-gray-800">
-          {/* Rating */}
-          <div className="flex items-center gap-2">
-            <div className="flex items-center gap-1">
-              <svg
-                className="h-4 w-4 text-amber-400"
-                fill="currentColor"
-                viewBox="0 0 20 20"
-              >
-                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-              </svg>
-              <span className="text-xs font-medium text-gray-700 dark:text-gray-300">
-                {rating.toFixed(1)}
-              </span>
-            </div>
+        {/* 底部统计 */}
+        <div className="flex items-center justify-between border-t border-border/70 pt-4">
+          <div className="inline-flex items-center gap-1 text-xs font-medium text-amber-500">
+            <Star className="h-3.5 w-3.5 fill-current" />
+            {rating.toFixed(1)}
           </div>
-
-          {/* Downloads */}
-          <div className="flex items-center gap-2 text-xs text-gray-600 dark:text-gray-400">
-            <svg
-              className="h-4 w-4"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
-              />
-            </svg>
-            <span>{downloads.toLocaleString()}</span>
+          <div className="flex items-center gap-3 text-xs text-muted-foreground">
+            <span className="inline-flex items-center gap-1">
+              <Download className="h-3.5 w-3.5" />
+              {downloads.toLocaleString()}
+            </span>
+            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-brand" />
           </div>
-        </div>
-
-        {/* Hover Arrow */}
-        <div className="absolute bottom-4 right-4 opacity-0 transition-opacity group-hover:opacity-100">
-          <svg
-            className="h-5 w-5 text-gray-600 dark:text-gray-400"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M9 5l7 7-7 7"
-            />
-          </svg>
         </div>
       </div>
     </Link>

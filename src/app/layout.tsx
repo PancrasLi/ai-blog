@@ -3,6 +3,8 @@ import { ThemeProvider } from '@/components/theme-provider';
 import { Navbar } from '@/components/navbar';
 import { Footer } from '@/components/footer';
 import { ScrollToTop } from '@/components/scroll-to-top';
+import { SearchDialog } from '@/components/search-dialog';
+import { getAllTags, getPosts, getReadingStats } from '@/lib/posts';
 import '@/styles/globals.css';
 
 export const metadata: Metadata = {
@@ -31,7 +33,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'inig.ai',
-    description: '知音楼 AI 智能体学习平台',
+    description: '知音楼 AI 智能体日常学习和工作输出平台',
   },
 };
 
@@ -40,6 +42,15 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const searchPosts = getPosts().map((post) => ({
+    slug: post.slug,
+    title: post.metadata.title,
+    summary: post.metadata.summary,
+    tags: post.metadata.tags,
+    date: post.metadata.date,
+    minutes: getReadingStats(post.content).minutes,
+  }));
+
   return (
     <html lang="zh-CN" suppressHydrationWarning>
       <head>
@@ -56,6 +67,7 @@ export default function RootLayout({
           </main>
           <Footer />
           <ScrollToTop />
+          <SearchDialog posts={searchPosts} />
         </ThemeProvider>
       </body>
     </html>

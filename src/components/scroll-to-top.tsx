@@ -1,37 +1,87 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { ArrowUp } from 'lucide-react';
+
+const RADIUS = 20;
+const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
 export function ScrollToTop() {
   const [isVisible, setIsVisible] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const toggleVisibility = () => {
-      setIsVisible(window.scrollY > 300);
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setIsVisible(scrollTop > 360);
+      setProgress(docHeight > 0 ? Math.min(1, scrollTop / docHeight) : 0);
+    };
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
     };
 
-    toggleVisibility();
-    window.addEventListener('scroll', toggleVisibility, { passive: true });
-    return () => window.removeEventListener('scroll', toggleVisibility);
+    update();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+      if (frame) window.cancelAnimationFrame(frame);
+    };
   }, []);
 
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    });
-  };
-
-  if (!isVisible) return null;
+  const scrollToTop = useCallback(() => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
 
   return (
     <button
       onClick={scrollToTop}
-      className="fixed bottom-5 right-4 sm:bottom-8 sm:right-8 p-2.5 sm:p-3 bg-foreground text-background border border-border hover:bg-foreground/90 rounded-full shadow-md hover:shadow-lg transition-all duration-200 z-40 animate-fade-in"
       aria-label="返回顶部"
+      title="返回顶部"
+      className={`fixed bottom-5 right-4 sm:bottom-8 sm:right-8 z-40 group h-11 w-11 sm:h-12 sm:w-12 rounded-full border border-border bg-background/80 backdrop-blur-md shadow-lg shadow-black/5 hover:border-brand/50 hover:shadow-glow-sm transition-all duration-300 ${
+        isVisible
+          ? 'opacity-100 translate-y-0 pointer-events-auto'
+          : 'opacity-0 translate-y-4 pointer-events-none'
+      }`}
     >
-      <ArrowUp className="h-4 w-4 sm:h-5 sm:w-5" />
+      <svg
+        className="absolute inset-0 h-full w-full -rotate-90"
+        viewBox="0 0 48 48"
+        aria-hidden="true"
+      >
+        <circle
+          cx="24"
+          cy="24"
+          r={RADIUS}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          className="text-border"
+        />
+        <circle
+          cx="24"
+          cy="24"
+          r={RADIUS}
+          fill="none"
+          stroke="url(#scroll-progress-gradient)"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeDasharray={CIRCUMFERENCE}
+          strokeDashoffset={CIRCUMFERENCE * (1 - progress)}
+          className="transition-[stroke-dashoffset] duration-150 ease-out"
+        />
+        <defs>
+          <linearGradient id="scroll-progress-gradient" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="hsl(var(--brand))" />
+            <stop offset="100%" stopColor="hsl(var(--brand-violet))" />
+          </linearGradient>
+        </defs>
+      </svg>
+      <ArrowUp className="relative z-10 mx-auto h-4 w-4 sm:h-5 sm:w-5 text-foreground transition-transform duration-300 group-hover:-translate-y-0.5" />
     </button>
   );
 }

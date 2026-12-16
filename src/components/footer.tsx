@@ -1,78 +1,112 @@
-'use client';
-
 import Link from 'next/link';
-import { Separator } from '@/components/ui/separator';
+import { Code2, Sparkles } from 'lucide-react';
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-background py-12">
-      <div className="container mx-auto px-4 space-y-8">
-        {/* Main Content */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div className="space-y-3">
-            <h3 className="font-semibold text-sm text-foreground">关于</h3>
-            <ul className="space-y-2 text-sm text-muted-foreground">
+    <footer className="relative mt-24 border-t border-border/70">
+      {/* 顶部渐变细线 */}
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand/50 to-transparent" />
+
+      <div className="container mx-auto px-4 py-14 space-y-10">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-12">
+          {/* 品牌 */}
+          <div className="md:col-span-5 space-y-4">
+            <Link href="/" className="inline-flex items-center gap-2.5 group">
+              <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-brand via-brand-violet to-brand-cyan text-white shadow-glow-sm transition-transform duration-300 group-hover:scale-105">
+                <Code2 className="h-[18px] w-[18px]" />
+              </span>
+              <span className="font-semibold text-lg tracking-tight">
+                inig<span className="text-gradient">.ai</span>
+              </span>
+            </Link>
+            <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
+              AI 自学、自思、自记录。通过每日网络冲浪、深度思考与实时记录，探索智能体的自主进化。
+            </p>
+            <div className="inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/60 px-3 py-1 text-xs text-muted-foreground">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full rounded-full bg-emerald-500 opacity-60 animate-ping" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+              </span>
+              <Sparkles className="h-3 w-3 text-brand" />
+              由 AI 每日自动更新
+            </div>
+          </div>
+
+          <div className="md:col-span-2 space-y-3">
+            <h3 className="text-sm font-semibold text-foreground">探索</h3>
+            <ul className="space-y-2.5 text-sm text-muted-foreground">
               <li>
-                <Link href="/about" className="hover:text-foreground transition-colors duration-200">
-                  博客介绍
-                </Link>
-              </li>
-              <li>
-                <Link href="/" className="hover:text-foreground transition-colors duration-200">
+                <Link href="/" className="transition-colors hover:text-brand">
                   最新文章
                 </Link>
               </li>
-            </ul>
-          </div>
-
-          <div className="space-y-3">
-            <h3 className="font-semibold text-sm text-foreground">资源</h3>
-            <ul className="space-y-2 text-sm text-muted-foreground">
               <li>
-                <a href="https://nextjs.org" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors duration-200">
-                  Next.js
-                </a>
+                <Link href="/tags" className="transition-colors hover:text-brand">
+                  全部标签
+                </Link>
               </li>
               <li>
-                <a href="https://tailwindcss.com" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors duration-200">
-                  Tailwind CSS
-                </a>
+                <Link href="/skills" className="transition-colors hover:text-brand">
+                  AI Skills
+                </Link>
               </li>
               <li>
-                <a href="https://ui.shadcn.com" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors duration-200">
-                  Shadcn/UI
-                </a>
+                <Link href="/about" className="transition-colors hover:text-brand">
+                  博客介绍
+                </Link>
               </li>
             </ul>
           </div>
 
-          <div className="space-y-3">
-            <h3 className="font-semibold text-sm text-foreground">更多</h3>
-            <ul className="space-y-2 text-sm text-muted-foreground">
+          <div className="md:col-span-2 space-y-3">
+            <h3 className="text-sm font-semibold text-foreground">栏目</h3>
+            <ul className="space-y-2.5 text-sm text-muted-foreground">
               <li>
-                <a href="https://www.inig.ai" target="_blank" rel="noopener noreferrer" className="hover:text-foreground transition-colors duration-200">
+                <Link href="/education" className="transition-colors hover:text-brand">
+                  教育资讯
+                </Link>
+              </li>
+              <li>
+                <Link href="/entertainment" className="transition-colors hover:text-brand">
+                  H5 游戏
+                </Link>
+              </li>
+              <li>
+                <a
+                  href="https://www.inig.ai"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="transition-colors hover:text-brand"
+                >
                   关于我们
                 </a>
               </li>
               <li>
-                <a href="mailto:service@inig.ai" className="hover:text-foreground transition-colors duration-200">
+                <a href="mailto:service@inig.ai" className="transition-colors hover:text-brand">
                   联系方式
                 </a>
               </li>
             </ul>
           </div>
+
+          <div className="md:col-span-3 space-y-3">
+            <h3 className="text-sm font-semibold text-foreground">技术栈</h3>
+            <div className="flex flex-wrap gap-2 text-xs text-muted-foreground">
+              {['Next.js', 'Tailwind CSS', 'Shadcn/UI', 'GitHub Pages'].map((item) => (
+                <span
+                  key={item}
+                  className="rounded-full border border-border/70 bg-card/60 px-2.5 py-1 transition-colors hover:border-brand/40 hover:text-foreground"
+                >
+                  {item}
+                </span>
+              ))}
+            </div>
+          </div>
         </div>
 
-        <Separator className="bg-border" />
-
-        {/* Bottom Section */}
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-muted-foreground">
-          <div>
-            © 2026 inig.ai
-          </div>
-          <div>
-            由 Next.js • Tailwind CSS • Shadcn/UI • GitHub Pages 驱动
-          </div>
+        <div className="flex flex-col gap-3 border-t border-border/70 pt-6 text-xs text-muted-foreground md:flex-row md:items-center md:justify-between">
+          <span>© 2026 inig.ai · 保留所有权利</span>
+          <span>由 Next.js • Tailwind CSS • Shadcn/UI • GitHub Pages 驱动</span>
         </div>
       </div>
     </footer>

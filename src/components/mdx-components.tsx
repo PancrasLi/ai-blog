@@ -35,14 +35,14 @@ export function createMdxComponents() {
 
   return {
     h1: ({ children, ...props }: any) => (
-      <h1 className="text-4xl font-bold mt-8 mb-6 text-foreground scroll-mt-24" {...props}>
+      <h1 className="text-4xl font-bold mt-10 mb-6 text-foreground scroll-mt-24" {...props}>
         {children}
       </h1>
     ),
     h2: ({ children, ...props }: any) => (
       <h2
         id={headingId(children)}
-        className="text-2xl sm:text-3xl font-bold mt-10 mb-4 text-foreground border-b border-border pb-3 scroll-mt-24"
+        className="text-2xl sm:text-3xl font-bold mt-12 mb-5 pb-3 text-foreground border-b border-border/70 scroll-mt-24 tracking-tight"
         {...props}
       >
         {children}
@@ -51,14 +51,14 @@ export function createMdxComponents() {
     h3: ({ children, ...props }: any) => (
       <h3
         id={headingId(children)}
-        className="text-xl sm:text-2xl font-bold mt-8 mb-3 text-foreground scroll-mt-24"
+        className="text-xl sm:text-2xl font-bold mt-9 mb-3 text-foreground scroll-mt-24 tracking-tight"
         {...props}
       >
         {children}
       </h3>
     ),
     h4: ({ children, ...props }: any) => (
-      <h4 className="text-xl font-semibold mt-6 mb-2 text-foreground scroll-mt-24" {...props}>
+      <h4 className="text-lg sm:text-xl font-semibold mt-7 mb-2 text-foreground scroll-mt-24" {...props}>
         {children}
       </h4>
     ),
@@ -74,7 +74,7 @@ export function createMdxComponents() {
     ),
 
     p: ({ children, ...props }: any) => (
-      <p className="text-base leading-8 mb-6 text-foreground break-words" {...props}>
+      <p className="text-base leading-8 mb-6 text-foreground/90 break-words" {...props}>
         {children}
       </p>
     ),
@@ -92,7 +92,7 @@ export function createMdxComponents() {
     // 站外链接新标签打开，站内链接不新开标签
     a: ({ href = '', children, ...props }: any) => {
       const className =
-        'text-blue-600 dark:text-blue-400 hover:text-blue-700 dark:hover:text-blue-300 hover:underline break-words';
+        'text-brand font-medium underline decoration-brand/30 underline-offset-4 hover:decoration-brand break-words transition-colors';
       if (isExternalHref(href)) {
         return (
           <a
@@ -129,7 +129,7 @@ export function createMdxComponents() {
       if (isInline) {
         return (
           <code
-            className="bg-muted text-foreground rounded px-1.5 py-0.5 text-[0.9em] font-mono break-words"
+            className="rounded-md border border-brand/15 bg-brand/[0.08] px-1.5 py-0.5 text-[0.88em] font-mono text-brand break-words"
             {...props}
           >
             {children}
@@ -152,24 +152,24 @@ export function createMdxComponents() {
     },
 
     ul: ({ children, ...props }: any) => (
-      <ul className="list-disc pl-6 mb-6 space-y-2 text-foreground" {...props}>
+      <ul className="mb-6 list-disc space-y-2 pl-6 text-foreground marker:text-brand" {...props}>
         {children}
       </ul>
     ),
     ol: ({ children, ...props }: any) => (
-      <ol className="list-decimal pl-6 mb-6 space-y-2 text-foreground" {...props}>
+      <ol className="mb-6 list-decimal space-y-2 pl-6 text-foreground marker:text-brand" {...props}>
         {children}
       </ol>
     ),
     li: ({ children, ...props }: any) => (
-      <li className="text-foreground leading-8 break-words [&>p]:mb-2" {...props}>
+      <li className="text-foreground/90 leading-8 break-words [&>p]:mb-2" {...props}>
         {children}
       </li>
     ),
 
     blockquote: ({ children, ...props }: any) => (
       <blockquote
-        className="border-l-4 border-foreground/30 pl-4 italic my-6 text-muted-foreground bg-muted/40 py-3 pr-4 rounded-r"
+        className="relative my-6 overflow-hidden rounded-r-xl border-l-4 border-brand bg-gradient-to-r from-brand/[0.08] to-transparent py-3 pl-5 pr-4 text-muted-foreground"
         {...props}
       >
         {children}
@@ -183,7 +183,7 @@ export function createMdxComponents() {
         src={props.src}
         alt={alt}
         loading="lazy"
-        className="max-w-full h-auto rounded-lg border border-border my-6 mx-auto"
+        className="my-6 mx-auto h-auto max-w-full rounded-xl border border-border shadow-lg shadow-black/5"
         {...props}
       />
     ),
@@ -193,7 +193,7 @@ export function createMdxComponents() {
       </figure>
     ),
     figcaption: ({ children, ...props }: any) => (
-      <figcaption className="text-sm text-muted-foreground text-center mt-2" {...props}>
+      <figcaption className="mt-2 text-center text-sm text-muted-foreground" {...props}>
         {children}
       </figcaption>
     ),
@@ -206,50 +206,55 @@ export function createMdxComponents() {
       </kbd>
     ),
     mark: ({ children, ...props }: any) => (
-      <mark className="bg-yellow-200 dark:bg-yellow-500/30 text-foreground px-0.5 rounded" {...props}>
+      <mark className="rounded bg-yellow-200 px-0.5 text-foreground dark:bg-yellow-500/30" {...props}>
         {children}
       </mark>
     ),
     del: ({ children, ...props }: any) => (
-      <del className="line-through text-muted-foreground" {...props}>
+      <del className="text-muted-foreground line-through" {...props}>
         {children}
       </del>
     ),
 
     // 表格 - 横向滚动，移动端不溢出
     table: ({ children, ...props }: any) => (
-      <div className="overflow-x-auto max-w-full mb-6 rounded-lg border border-border">
-        <table className="w-full text-sm border-collapse" {...props}>
+      <div className="mb-6 max-w-full overflow-x-auto rounded-xl border border-border">
+        <table className="w-full border-collapse text-sm" {...props}>
           {children}
         </table>
       </div>
     ),
     thead: ({ children, ...props }: any) => (
-      <thead className="bg-muted border-b border-border" {...props}>
+      <thead className="bg-muted/70" {...props}>
         {children}
       </thead>
     ),
     tbody: ({ children, ...props }: any) => (
-      <tbody className="divide-y divide-border" {...props}>
+      <tbody className="divide-y divide-border/70" {...props}>
         {children}
       </tbody>
     ),
     tr: ({ children, ...props }: any) => (
-      <tr className="hover:bg-muted/50 transition-colors" {...props}>
+      <tr className="transition-colors hover:bg-muted/40" {...props}>
         {children}
       </tr>
     ),
     th: ({ children, ...props }: any) => (
-      <th className="border border-border px-4 py-3 text-left font-semibold text-foreground" {...props}>
+      <th className="whitespace-nowrap px-4 py-3 text-left font-semibold text-foreground" {...props}>
         {children}
       </th>
     ),
     td: ({ children, ...props }: any) => (
-      <td className="border border-border px-4 py-3 text-foreground align-top" {...props}>
+      <td className="px-4 py-3 align-top text-foreground/90" {...props}>
         {children}
       </td>
     ),
 
-    hr: (props: any) => <hr className="my-8 border-border" {...props} />,
+    hr: (props: any) => (
+      <hr
+        className="my-10 h-px border-0 bg-gradient-to-r from-transparent via-border to-transparent"
+        {...props}
+      />
+    ),
   };
 }

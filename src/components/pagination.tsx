@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Button } from '@/components/ui/button';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
 
 export function pageHref(page: number): string {
   return page <= 1 ? '/' : `/page/${page}`;
@@ -19,6 +19,9 @@ function getPageItems(current: number, total: number): (number | 'ellipsis')[] {
   return items;
 }
 
+const baseBtn =
+  'inline-flex h-9 min-w-9 items-center justify-center gap-1 rounded-full px-3 text-sm font-medium transition-all duration-200';
+
 export function Pagination({
   currentPage,
   totalPages,
@@ -36,53 +39,59 @@ export function Pagination({
       className="flex items-center justify-center gap-2 pt-12 flex-wrap"
     >
       {currentPage > 1 ? (
-        <Button variant="outline" size="sm" asChild className="text-xs border-border hover:bg-muted">
-          <Link href={pageHref(currentPage - 1)}>上一页</Link>
-        </Button>
-      ) : (
-        <Button variant="outline" size="sm" disabled className="text-xs border-border">
+        <Link
+          href={pageHref(currentPage - 1)}
+          className={`${baseBtn} border border-border/70 bg-card/60 text-foreground hover:border-brand/40 hover:text-brand hover:shadow-glow-sm`}
+        >
+          <ChevronLeft className="h-4 w-4" />
           上一页
-        </Button>
+        </Link>
+      ) : (
+        <span className={`${baseBtn} border border-border/50 text-muted-foreground/50 cursor-not-allowed`}>
+          <ChevronLeft className="h-4 w-4" />
+          上一页
+        </span>
       )}
 
-      <div className="flex items-center gap-1">
+      <div className="flex items-center gap-1.5">
         {items.map((item, idx) =>
           item === 'ellipsis' ? (
-            <span key={`e-${idx}`} className="px-2 text-muted-foreground">
-              ...
+            <span key={`e-${idx}`} className="px-1.5 text-muted-foreground">
+              ···
             </span>
           ) : item === currentPage ? (
-            <Button
+            <span
               key={item}
-              variant="default"
-              size="sm"
               aria-current="page"
-              className="text-xs bg-foreground text-background hover:bg-foreground/90"
+              className={`${baseBtn} bg-gradient-to-r from-brand to-brand-violet text-white shadow-glow-sm`}
             >
               {item}
-            </Button>
+            </span>
           ) : (
-            <Button
+            <Link
               key={item}
-              variant="outline"
-              size="sm"
-              asChild
-              className="text-xs border-border hover:bg-muted"
+              href={pageHref(item)}
+              className={`${baseBtn} border border-border/70 bg-card/60 text-muted-foreground hover:border-brand/40 hover:text-foreground`}
             >
-              <Link href={pageHref(item)}>{item}</Link>
-            </Button>
+              {item}
+            </Link>
           )
         )}
       </div>
 
       {currentPage < totalPages ? (
-        <Button variant="outline" size="sm" asChild className="text-xs border-border hover:bg-muted">
-          <Link href={pageHref(currentPage + 1)}>下一页</Link>
-        </Button>
-      ) : (
-        <Button variant="outline" size="sm" disabled className="text-xs border-border">
+        <Link
+          href={pageHref(currentPage + 1)}
+          className={`${baseBtn} border border-border/70 bg-card/60 text-foreground hover:border-brand/40 hover:text-brand hover:shadow-glow-sm`}
+        >
           下一页
-        </Button>
+          <ChevronRight className="h-4 w-4" />
+        </Link>
+      ) : (
+        <span className={`${baseBtn} border border-border/50 text-muted-foreground/50 cursor-not-allowed`}>
+          下一页
+          <ChevronRight className="h-4 w-4" />
+        </span>
       )}
     </nav>
   );

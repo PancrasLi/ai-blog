@@ -28,15 +28,21 @@ export default function EntertainmentPage() {
     <main className="min-h-screen bg-background">
       <div className="container mx-auto px-4 py-16 max-w-6xl">
         {/* 页面标题 */}
-        <div className="mb-12 lg:mb-16 space-y-3 lg:space-y-4">
+        <div className="relative mb-12 lg:mb-16 space-y-3 lg:space-y-4 animate-fade-up">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-10 left-0 -z-10 h-56 w-[480px] max-w-full rounded-full bg-purple-500/15 blur-[100px]"
+          />
           <div>
-            <h1 className="text-4xl lg:text-5xl font-bold text-foreground mb-2 lg:mb-3">H5 游戏</h1>
+            <p className="mb-2 text-xs font-medium uppercase tracking-[0.2em] text-purple-600 dark:text-purple-400">Playground</p>
+            <h1 className="text-4xl lg:text-5xl font-bold tracking-tight text-foreground mb-2 lg:mb-3">
+              H5 <span className="text-gradient">游戏</span>
+            </h1>
             <p className="text-xs lg:text-sm text-muted-foreground font-medium">创意来自 TAL/好未来 龙虾大赛</p>
           </div>
           <p className="text-base lg:text-lg text-muted-foreground leading-relaxed">
             优秀的网页游戏收集和创意游戏展示
           </p>
-          <div className="h-1 w-12 lg:w-16 bg-gradient-to-r from-purple-500 to-transparent rounded-full mt-3 lg:mt-4" />
         </div>
 
         {/* 游戏网格 */}
@@ -49,7 +55,7 @@ export default function EntertainmentPage() {
                   <div className="absolute inset-0 bg-gradient-to-br from-purple-500/5 to-transparent rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   
                   {/* 内容容器 */}
-                  <div className="relative border border-border rounded-lg lg:rounded-xl overflow-hidden hover:border-purple-500/50 hover:shadow-lg transition-all duration-300 cursor-pointer bg-background/50 backdrop-blur-sm flex flex-col h-full">
+                  <div className="relative border border-border/70 rounded-2xl overflow-hidden hover:-translate-y-1 hover:border-purple-500/40 hover:shadow-card transition-all duration-300 cursor-pointer bg-card/60 backdrop-blur-sm flex flex-col h-full">
                     {/* 游戏缩略图 */}
                     {game.thumbnail && (
                       <div className="relative w-full h-40 lg:h-48 bg-muted flex items-center justify-center overflow-hidden group-hover:scale-105 transition-transform duration-300">

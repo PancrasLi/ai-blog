@@ -1,101 +1,159 @@
 'use client';
 
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { ThemeToggle } from '@/components/theme-toggle';
+import { openSearchDialog } from '@/components/search-dialog';
 import { Button } from '@/components/ui/button';
-import { Separator } from '@/components/ui/separator';
-import { Code2, Menu, X } from 'lucide-react';
-import { useState } from 'react';
+import { Code2, Menu, Search, X, ArrowUpRight } from 'lucide-react';
+import { useEffect, useState } from 'react';
+
+const NAV_LINKS = [
+  { label: '博客', href: '/' },
+  { label: '教育', href: '/education' },
+  { label: '娱乐', href: '/entertainment' },
+  { label: 'Skills', href: '/skills' },
+  { label: '标签', href: '/tags' },
+  { label: '关于', href: 'https://www.inig.ai', external: true },
+];
 
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const pathname = usePathname();
 
-  const navLinks = [
-    { label: '博客', href: '/' },
-    { label: '教育', href: '/education' },
-    { label: '娱乐', href: '/entertainment' },
-    { label: 'Skills', href: '/skills' },
-    { label: '关于', href: 'https://www.inig.ai', external: true },
-  ];
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  // 路由变化时关闭移动端菜单
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
+
+  const isActive = (href: string) =>
+    href === '/' ? pathname === '/' || pathname.startsWith('/page/') || pathname.startsWith('/posts/') : pathname.startsWith(href);
 
   return (
-    <nav className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
-      <div className="container mx-auto px-4 h-16 flex items-center justify-between">
+    <header
+      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
+        scrolled
+          ? 'border-b border-border/70 glass shadow-sm shadow-black/[0.03]'
+          : 'border-b border-transparent bg-background/80 backdrop-blur-md'
+      }`}
+    >
+      <nav className="container mx-auto px-4 h-16 flex items-center justify-between gap-3">
         {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 hover:opacity-80 transition-opacity duration-200">
-          <div className="w-8 h-8 rounded bg-foreground flex items-center justify-center">
-            <Code2 className="h-5 w-5 text-background" />
-          </div>
-          <span className="font-semibold text-base hidden sm:inline tracking-tight">inig.ai</span>
+        <Link
+          href="/"
+          className="group flex items-center gap-2.5 rounded-lg py-1 transition-opacity"
+          aria-label="inig.ai 首页"
+        >
+          <span className="relative flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-brand via-brand-violet to-brand-cyan text-white shadow-glow-sm transition-transform duration-300 group-hover:scale-105 group-hover:rotate-3">
+            <Code2 className="h-[18px] w-[18px]" />
+          </span>
+          <span className="hidden sm:inline font-semibold text-base tracking-tight text-foreground">
+            inig<span className="text-gradient">.ai</span>
+          </span>
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden md:flex items-center gap-1">
-          {navLinks.map((link) => (
-            <Button key={link.label} variant="ghost" asChild size="sm" className="text-sm font-medium">
-              {link.external ? (
-                <a href={link.href} target="_blank" rel="noopener noreferrer">
-                  {link.label}
-                </a>
-              ) : (
-                <Link href={link.href}>{link.label}</Link>
-              )}
-            </Button>
-          ))}
+        <div className="hidden md:flex items-center gap-0.5 rounded-full border border-border/60 bg-muted/40 p-1">
+          {NAV_LINKS.map((link) => {
+            const active = !link.external && isActive(link.href);
+            const cls = `relative inline-flex items-center gap-1 rounded-full px-3.5 py-1.5 text-sm font-medium transition-all duration-200 ${
+              active
+                ? 'bg-background text-foreground shadow-sm'
+                : 'text-muted-foreground hover:text-foreground hover:bg-background/60'
+            }`;
+            return link.external ? (
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cls}
+              >
+                {link.label}
+                <ArrowUpRight className="h-3 w-3 opacity-60" />
+              </a>
+            ) : (
+              <Link key={link.label} href={link.href} className={cls} aria-current={active ? 'page' : undefined}>
+                {link.label}
+              </Link>
+            );
+          })}
         </div>
 
-        {/* Mobile Menu & Theme Toggle */}
-        <div className="flex items-center gap-2">
-          {/* Mobile Menu Button */}
+        {/* Right Actions */}
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={openSearchDialog}
+            className="group inline-flex items-center gap-2 rounded-full border border-border/70 bg-card/60 px-2.5 sm:px-3 h-9 text-sm text-muted-foreground hover:text-foreground hover:border-brand/40 hover:shadow-glow-sm transition-all duration-200"
+            aria-label="搜索文章"
+          >
+            <Search className="h-4 w-4" />
+            <span className="hidden sm:inline">搜索</span>
+            <kbd className="hidden lg:inline-flex items-center rounded border border-border bg-muted px-1.5 py-0.5 text-[10px] font-sans text-muted-foreground group-hover:text-foreground">
+              ⌘K
+            </kbd>
+          </button>
+
+          <ThemeToggle />
+
           <Button
             variant="ghost"
-            size="sm"
-            className="md:hidden"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            size="icon"
+            className="md:hidden rounded-full h-9 w-9"
+            onClick={() => setMobileMenuOpen((v) => !v)}
+            aria-label={mobileMenuOpen ? '关闭菜单' : '打开菜单'}
+            aria-expanded={mobileMenuOpen}
           >
-            {mobileMenuOpen ? (
-              <X className="h-5 w-5" />
-            ) : (
-              <Menu className="h-5 w-5" />
-            )}
+            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </Button>
-
-          <Separator orientation="vertical" className="h-6 hidden sm:block bg-border" />
-
-          {/* Theme Toggle */}
-          <ThemeToggle />
         </div>
-      </div>
+      </nav>
 
       {/* Mobile Menu */}
-      {mobileMenuOpen && (
-        <div className="md:hidden border-t border-border bg-background/95 backdrop-blur">
-          <div className="container mx-auto px-4 py-4 space-y-2">
-            {navLinks.map((link) => (
-              <div key={link.label} className="block">
-                {link.external ? (
-                  <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="w-full px-4 py-2 text-left hover:bg-muted rounded-lg transition-colors block"
-                  >
-                    {link.label}
-                  </a>
-                ) : (
-                  <Link
-                    href={link.href}
-                    className="w-full px-4 py-2 text-left hover:bg-muted rounded-lg transition-colors block"
-                    onClick={() => setMobileMenuOpen(false)}
-                  >
-                    {link.label}
-                  </Link>
-                )}
-              </div>
-            ))}
-          </div>
+      <div
+        className={`md:hidden overflow-hidden border-border/70 glass transition-all duration-300 ease-out ${
+          mobileMenuOpen ? 'max-h-96 border-t opacity-100' : 'max-h-0 opacity-0 border-t-0'
+        }`}
+      >
+        <div className="container mx-auto px-4 py-3 space-y-1">
+          {NAV_LINKS.map((link) => {
+            const active = !link.external && isActive(link.href);
+            const cls = `flex items-center justify-between rounded-xl px-4 py-2.5 text-sm font-medium transition-colors ${
+              active ? 'bg-muted text-foreground' : 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'
+            }`;
+            return link.external ? (
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cls}
+              >
+                {link.label}
+                <ArrowUpRight className="h-4 w-4 opacity-60" />
+              </a>
+            ) : (
+              <Link
+                key={link.label}
+                href={link.href}
+                className={cls}
+                onClick={() => setMobileMenuOpen(false)}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </div>
-      )}
-    </nav>
+      </div>
+    </header>
   );
 }

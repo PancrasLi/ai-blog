@@ -1,10 +1,11 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, Hash } from 'lucide-react';
 import { PostCard } from '@/components/post-card';
+import { Reveal } from '@/components/reveal';
 import { Card, CardContent } from '@/components/ui/card';
-import { getAllTags, getPostsByTag } from '@/lib/posts';
+import { getAllTags, getPostsByTag, getReadingStats } from '@/lib/posts';
 
 interface Props {
   params: Promise<{ tag: string }>;
@@ -43,25 +44,37 @@ export default async function TagPage({ params }: Props) {
   if (posts.length === 0) notFound();
 
   return (
-    <div className="py-16 space-y-10 max-w-6xl mx-auto">
-      <div className="space-y-4">
-        <Link
-          href="/tags"
-          className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          全部标签
-        </Link>
-        <h1 className="text-4xl font-bold tracking-tight text-foreground">
-          #{decoded}
-        </h1>
-        <p className="text-sm text-muted-foreground">{posts.length} 篇文章</p>
-      </div>
+    <div className="relative mx-auto max-w-6xl space-y-10 py-16">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/4 top-0 -z-10 h-72 w-[560px] max-w-full -translate-x-1/2 rounded-full bg-brand/15 blur-[110px]"
+      />
+
+      <Reveal>
+        <div className="space-y-4">
+          <Link
+            href="/tags"
+            className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            全部标签
+          </Link>
+          <h1 className="flex items-center gap-2 text-4xl font-bold tracking-tight text-foreground">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-brand to-brand-violet text-white shadow-glow-sm">
+              <Hash className="h-5 w-5" />
+            </span>
+            <span className="text-gradient">{decoded}</span>
+          </h1>
+          <p className="text-sm text-muted-foreground">{posts.length} 篇相关文章</p>
+        </div>
+      </Reveal>
 
       {posts.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {posts.map((post) => (
-            <PostCard key={post.slug} post={post} />
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 sm:gap-6">
+          {posts.map((post, index) => (
+            <Reveal key={post.slug} delay={(index % 4) * 60} className="h-full">
+              <PostCard post={post} minutes={getReadingStats(post.content).minutes} />
+            </Reveal>
           ))}
         </div>
       ) : (

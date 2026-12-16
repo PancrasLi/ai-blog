@@ -2,62 +2,233 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Vercel-style Minimalist Theme */
+/* Modern Aurora Glass Theme */
 @layer base {
   :root {
-    /* Light Mode - Pure & Clean */
-    --background: 0 0% 100%;
-    --foreground: 0 0% 6.7%;
-    --card: 0 0% 98%;
-    --card-foreground: 0 0% 6.7%;
+    /* Light Mode */
+    --background: 240 20% 99%;
+    --foreground: 240 10% 8%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 8%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 6.7%;
-    --muted: 0 0% 93.3%;
-    --muted-foreground: 0 0% 40%;
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 6.7%;
+    --popover-foreground: 240 10% 8%;
+    --muted: 240 12% 95%;
+    --muted-foreground: 240 5% 42%;
+    --accent: 240 12% 95%;
+    --accent-foreground: 240 10% 8%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
-    --border: 0 0% 90.2%;
-    --input: 0 0% 95.3%;
-    --ring: 0 0% 40%;
-    --primary: 0 0% 0%;
+    --border: 240 10% 90%;
+    --input: 240 10% 92%;
+    --ring: 245 75% 58%;
+    --primary: 240 10% 8%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 0 0% 90.2%;
-    --secondary-foreground: 0 0% 6.7%;
-    --radius: 0.375rem;
+    --secondary: 240 12% 95%;
+    --secondary-foreground: 240 10% 8%;
+    --brand: 245 75% 58%;
+    --brand-foreground: 0 0% 100%;
+    --brand-violet: 275 72% 62%;
+    --brand-cyan: 190 85% 44%;
+    --radius: 0.75rem;
   }
 
   .dark {
-    /* Dark Mode - Sophisticated */
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 97.3%;
-    --card: 0 0% 8.6%;
-    --card-foreground: 0 0% 97.3%;
-    --popover: 0 0% 10.2%;
-    --popover-foreground: 0 0% 97.3%;
-    --muted: 0 0% 19.6%;
-    --muted-foreground: 0 0% 61.2%;
-    --accent: 0 0% 15.3%;
-    --accent-foreground: 0 0% 97.3%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 97.3%;
-    --border: 0 0% 19.6%;
-    --input: 0 0% 15.3%;
-    --ring: 0 0% 61.2%;
-    --primary: 0 0% 100%;
-    --primary-foreground: 0 0% 0%;
-    --secondary: 0 0% 19.6%;
-    --secondary-foreground: 0 0% 97.3%;
+    /* Dark Mode */
+    --background: 240 14% 5%;
+    --foreground: 240 15% 96%;
+    --card: 240 12% 8%;
+    --card-foreground: 240 15% 96%;
+    --popover: 240 12% 9%;
+    --popover-foreground: 240 15% 96%;
+    --muted: 240 8% 14%;
+    --muted-foreground: 240 6% 66%;
+    --accent: 240 8% 14%;
+    --accent-foreground: 240 15% 96%;
+    --destructive: 0 62.8% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 240 8% 17%;
+    --input: 240 8% 18%;
+    --ring: 245 85% 68%;
+    --primary: 240 15% 96%;
+    --primary-foreground: 240 10% 8%;
+    --secondary: 240 8% 16%;
+    --secondary-foreground: 240 15% 96%;
+    --brand: 245 85% 68%;
+    --brand-foreground: 240 10% 8%;
+    --brand-violet: 275 80% 72%;
+    --brand-cyan: 190 90% 58%;
   }
 
   * {
     @apply border-border;
   }
 
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
   body {
     @apply bg-background text-foreground;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
   }
+
+  ::selection {
+    background: hsl(var(--brand) / 0.25);
+    color: hsl(var(--foreground));
+  }
+
+  :focus-visible {
+    outline: 2px solid hsl(var(--brand) / 0.7);
+    outline-offset: 2px;
+  }
+
+  /* 细滚动条 */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--muted-foreground) / 0.3);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--muted-foreground) / 0.5);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background-image: linear-gradient(
+      100deg,
+      hsl(var(--brand)),
+      hsl(var(--brand-violet)) 45%,
+      hsl(var(--brand-cyan))
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .text-gradient-animated {
+    background-image: linear-gradient(
+      100deg,
+      hsl(var(--brand)),
+      hsl(var(--brand-violet)) 35%,
+      hsl(var(--brand-cyan)) 60%,
+      hsl(var(--brand)) 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: gradient-x 6s ease infinite;
+  }
+
+  .glass {
+    background: hsl(var(--background) / 0.72);
+    backdrop-filter: blur(16px) saturate(160%);
+    -webkit-backdrop-filter: blur(16px) saturate(160%);
+  }
+
+  .glass-card {
+    background: hsl(var(--card) / 0.65);
+    backdrop-filter: blur(12px) saturate(140%);
+    -webkit-backdrop-filter: blur(12px) saturate(140%);
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, hsl(var(--border) / 0.6) 1px, transparent 1px),
+      linear-gradient(to bottom, hsl(var(--border) / 0.6) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .mask-fade-b {
+    mask-image: linear-gradient(to bottom, black 30%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 30%, transparent 100%);
+  }
+
+  .mask-fade-x {
+    mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
+  }
+
+  .gradient-border {
+    position: relative;
+  }
+  .gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      135deg,
+      hsl(var(--brand) / 0.55),
+      hsl(var(--brand-violet) / 0.35),
+      hsl(var(--brand-cyan) / 0.45)
+    );
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+  .gradient-border:hover::before,
+  .gradient-border:focus-visible::before {
+    opacity: 1;
+  }
+
+  .spotlight::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      360px circle at var(--mx, 50%) var(--my, 0%),
+      hsl(var(--brand) / 0.12),
+      transparent 65%
+    );
+    opacity: 0;
+    transition: opacity 0.35s ease;
+    pointer-events: none;
+  }
+  .spotlight:hover::after {
+    opacity: 1;
+  }
+}
+
+/* 滚动显现动画 */
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .animate-in {
@@ -69,14 +240,11 @@
     opacity: 0;
     transform: translateY(10px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
-
-/* Minimal Animations - Simple & Clean */
 
 /* 极简脉冲 - 微妙的呼吸效果 */
 @keyframes subtle-pulse {
@@ -87,24 +255,14 @@
     opacity: 0.7;
   }
 }
-
 .animate-subtle-pulse {
   animation: subtle-pulse 3s ease-in-out infinite;
 }
 
 /* 极简渐变流动 - 背景颜色缓慢变化 */
-@keyframes gradient-shift {
-  0%, 100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
 .animate-gradient-shift {
   background-size: 200% 200%;
-  animation: gradient-shift 8s ease-in-out infinite;
+  animation: gradient-x 8s ease-in-out infinite;
 }
 
 /* 淡入动画 - 返回顶部按钮 */
@@ -118,7 +276,6 @@
     transform: translateY(0);
   }
 }
-
 .animate-fade-in {
   animation: fade-in 0.3s ease-out;
 }
@@ -134,7 +291,6 @@
     opacity: 1;
   }
 }
-
 .animate-float-down {
   animation: float-down 2s ease-in-out infinite;
 }
@@ -154,10 +310,11 @@
 }
 
 .mdx-content img {
-  border-radius: 0.5rem;
+  border-radius: 0.75rem;
   border: 1px solid hsl(var(--border));
   margin: 1.5rem auto;
   display: block;
+  box-shadow: 0 12px 32px -16px hsl(240 10% 10% / 0.25);
 }
 
 .mdx-content figure {
@@ -202,7 +359,8 @@
   margin: 1.25rem 0;
   padding: 0.75rem 1rem;
   border: 1px solid hsl(var(--border));
-  border-radius: 0.5rem;
+  border-radius: 0.75rem;
+  background: hsl(var(--card) / 0.5);
 }
 
 .mdx-content summary {
@@ -216,6 +374,28 @@
   line-height: 0;
 }
 
-html {
-  scroll-behavior: smooth;
+/* 文章标题锚点：悬停时显示微弱的 # */
+.mdx-content h2,
+.mdx-content h3 {
+  position: relative;
+}
+.mdx-content h2::before,
+.mdx-content h3::before {
+  content: '#';
+  position: absolute;
+  left: -1.1em;
+  color: hsl(var(--brand));
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  font-weight: 500;
+}
+.mdx-content h2:hover::before,
+.mdx-content h3:hover::before {
+  opacity: 0.7;
+}
+@media (max-width: 1024px) {
+  .mdx-content h2::before,
+  .mdx-content h3::before {
+    display: none;
+  }
 }
