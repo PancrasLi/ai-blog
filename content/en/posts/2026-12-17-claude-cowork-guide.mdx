@@ -1,0 +1,190 @@
+---
+title: "How to Use Claude Cowork: A Practical Guide to Handing Multi-Step Work to Claude"
+date: "2026-12-17"
+updated: "2026-12-17"
+lang: en
+original: "/posts/2026-12-17-claude-cowork-guide"
+tags: ["AI Agents", "Tutorial", "Claude", "Engineering"]
+summary: "Claude Cowork brings the Claude Code agent architecture to knowledge work beyond coding, without requiring a terminal: you describe an outcome, and Claude plans the work, breaks it into subtasks, coordinates parallel sub-agents and delivers finished documents, spreadsheets and slide decks. Based on Anthropic's official support documentation, this guide explains which paid plans and platforms can use Cowork, how cloud sessions and local file access work, how to organize work with Projects, how to create scheduled tasks with /schedule, how connectors, plugins and the three permission modes fit together, and what safety points to keep in mind before handing over real work."
+tldr:
+  - "Claude Cowork uses the same agent architecture as Claude Code but without a terminal: you describe an outcome, and Claude breaks it into parallel subtasks and delivers finished documents, spreadsheets, slides and more."
+  - "It is available on all paid plans (Pro, Max, Ultra, Team, Enterprise); desktop, web, mobile and the Claude in Chrome side panel differ in availability, and local file access, browser use and computer use require Claude Desktop to stay open."
+  - "Sessions run in the cloud and follow your account across devices; use Projects to organize tasks, /schedule to create cloud-run scheduled tasks, and connectors (MCP) and plugins to extend capabilities."
+  - "By default Claude asks before permanently deleting files, but automatic-mode safety checks are not infallible; for money, messages sent in your name or important files, switch back to manual approval and stay close to the work."
+faq:
+  - q: "Which plan do I need to use Claude Cowork?"
+    a: "A paid Claude subscription is required. Desktop (macOS, Windows, Linux beta) and the Claude in Chrome side panel work on all paid plans; web and mobile are available on Pro, Max, Ultra, Team (beta) and Enterprise plans when an owner enables them."
+  - q: "What is the difference between Claude Cowork and Claude Code?"
+    a: "Cowork uses the same agent architecture as Claude Code but needs no terminal, and targets multi-step knowledge work beyond coding, such as organizing files, research, and creating spreadsheets and slide decks."
+  - q: "Does a Claude Cowork task keep running after I close my laptop?"
+    a: "Yes. Cowork sessions run in an isolated environment on Anthropic's servers, and sessions and files are saved to your Claude account; however, reading local files or using the browser or computer requires Claude Desktop to stay open on that computer."
+  - q: "How do I make Claude Cowork run tasks automatically on a schedule?"
+    a: "Type /schedule in a Cowork task, or open the Scheduled page in the left sidebar to create a task with a name, instructions, approval mode and cadence (hourly, daily, weekly, weekdays or manual). Scheduled tasks run in the cloud even when your computer is asleep."
+  - q: "What permission modes does Claude Cowork have?"
+    a: "There are three: manual pauses to ask for approval before each action; auto reviews the safety of actions first and is rolling out as the default on Pro, Max, Ultra and Team; skip neither pauses nor runs automatic checks and should only be used when you fully trust every action involved."
+howto:
+  - name: "Confirm your subscription and prepare the app"
+    text: "Make sure you are on a paid Claude plan, download or update Claude Desktop at claude.com/download as needed, and keep the desktop app open when local files, browser or computer use are needed."
+  - name: "Start a Cowork session"
+    text: "On claude.ai, the Claude desktop app or the mobile app, select Cowork in the message box and describe the task you want Claude to complete."
+  - name: "Review the plan and steer when needed"
+    text: "Watch Claude's approach and progress, step in to correct course or add guidance at any time; complex work is handled in parallel by multiple sub-agents."
+  - name: "Capture context with Projects"
+    text: "Group related tasks in a project and give it its own instructions, context, files, memory and scheduled tasks."
+  - name: "Set up scheduled tasks with /schedule"
+    text: "Type /schedule in a task or open the Scheduled page, fill in the name, instructions, approval mode and cadence, and save it to run in the cloud on schedule."
+  - name: "Pick a permission mode and review the output"
+    text: "Switch between manual, auto and skip according to task risk, then preview and download deliverables from the session when done."
+type: "tutorial"
+---
+
+# How to Use Claude Cowork: A Practical Guide to Handing Multi-Step Work to Claude
+
+## The Bottom Line
+
+Claude Cowork is Anthropic's extension of the **Claude Code agent architecture to knowledge work beyond coding**, with no terminal required: describe an outcome and walk away, and Claude breaks it into multi-step subtasks, runs them in parallel where appropriate, and delivers formatted documents, organized folders, Excel spreadsheets with working formulas or PowerPoint slide decks.
+
+According to Anthropic's official support documentation (all details below are subject to the current official documentation):
+
+- **Who can use it**: all paid plans (Pro, Max, Ultra, Team, Enterprise); desktop covers macOS, Windows and Linux beta, while web and mobile have a narrower availability.
+- **Where it runs**: sessions run in an isolated environment on Anthropic's servers, and sessions and files are saved to your Claude account and follow you across desktop, web and mobile; local files, browser and computer use are accessed through the desktop app.
+- **How to organize**: group tasks with Projects, run recurring work with /schedule, and extend tools and skills with connectors (MCP) and plugins.
+- **How to control permissions**: three modes — manual, auto and skip. As auto rolls out as the default on Pro, Max, Ultra and Team, Anthropic also notes that no mode replaces your own judgment.
+
+<CoworkDemo lang="en" />
+
+*Illustration: the typical Claude Cowork flow — describing an outcome, breaking it into parallel subtasks, delivering files, and running on a cycle through Projects and scheduled tasks.*
+
+---
+
+## What Is Claude Cowork, and How Does It Relate to Claude Code?
+
+The official documentation puts it plainly: Cowork uses the **same agent architecture as Claude Code**, the difference being that it needs no terminal and targets multi-step work beyond coding. Instead of responding to one prompt at a time, it takes on a complex, multi-step task and executes it on your behalf, delivering finished outputs.
+
+Its main capabilities include:
+
+| Capability | What the official docs say |
+| --- | --- |
+| Work from anywhere | Cloud sessions follow your Claude account: start on one platform, guide from another, get results anywhere |
+| Keep going without you | In cloud sessions, Claude keeps working after you close your laptop or walk away |
+| Shared memory with chat | Cloud sessions start from what Claude already remembers from chat, and what happens in Cowork goes back to chat |
+| Direct local file access | On desktop, Claude reads and writes local files without manual uploads or downloads |
+| Sub-agent coordination | Claude breaks complex work into smaller tasks and coordinates parallel workflows |
+| Professional output | Produces polished deliverables such as Excel spreadsheets with working formulas, PowerPoint presentations and formatted documents |
+| Edit drafts in place | When Claude drafts Markdown, highlight the text, click "Edit with Claude" and type your request |
+| Long-running tasks | Handles complex tasks over long periods without being cut off by conversation timeouts or context limits |
+| Scheduled tasks | Save tasks to run on demand or on a chosen cadence, in the cloud without your device online |
+| Projects | Group related tasks into workspaces with their own files, context, instructions and memory |
+| Browser use | Opens websites, reads pages, clicks, types and fills forms; on desktop Claude uses the browser built into Claude Desktop by default, or Claude in Chrome if you prefer |
+| Spreadsheets and presentations | Generates spreadsheets and slides that can be edited further with Claude for Excel and PowerPoint |
+
+---
+
+## Which Plans and Platforms Can Use It?
+
+The official support documentation lists availability by surface (subject to current official documentation):
+
+| Surface | Available plans | Notes |
+| --- | --- | --- |
+| Claude Desktop (macOS, Windows, Linux beta) | All paid plans | Full Cowork experience, with access to local files and your browser |
+| Web and Claude Mobile | Pro, Max, Ultra, Team (beta), and Enterprise when an owner enables it | Select Cowork in the message box to start |
+| Claude in Chrome side panel | All paid plans | Opening the side panel starts a Cowork session directly, no selection needed |
+| The new Claude experience (chat and Cowork combined) | Pro, Max, Ultra; Team and Enterprise where unified is turned on | You have it if your message box no longer shows "Chat" and "Cowork" options |
+
+Two key changes are worth knowing:
+
+- **Starting October 6, 2026**, new Cowork tasks on Pro, Max and Ultra plans run in the cloud, and the "Only on your computer" option was removed; tasks you already started on your computer stay there until finished and show a banner saying so.
+- Desktop can reach local folders, your browser and your computer; when a task is started from web or mobile, those capabilities still run through Claude Desktop on that computer, so the desktop app needs to stay open and connected.
+
+---
+
+## How Do Cloud Sessions and Parallel Sub-Agents Work?
+
+In the official flow, Claude first **analyzes your request and creates a plan**; breaks complex work into **subtasks** when needed; runs code and shell commands in an isolated environment on Anthropic's servers; **coordinates multiple workflows in parallel** where appropriate; and delivers the finished outputs to your session for preview and download.
+
+While a task runs you can follow progress indicators and Claude's reasoning and approach, and step in at any time to correct course or add guidance; you can also open the same session on another device to monitor progress. For complex tasks, Claude may coordinate multiple sub-agents working at the same time. Local file and network access stay controlled throughout: Claude can read and write only files in folders you connected, and network access follows your configured egress settings.
+
+---
+
+## How Do I Organize Tasks with Projects?
+
+Projects group related tasks into a dedicated workspace, each with its own:
+
+- **Instructions**: tone, formatting or rules that guide how Claude works on every task in the project;
+- **Scheduled tasks**: recurring tasks specific to the project;
+- **Context**: a local folder, a linked chat project or a pasted URL for Claude to reference;
+- **Memory**: Claude remembers context from work within the project and applies it to later tasks; what it learns in one project does not carry over to other projects. Projects also share account-level memory unless you turn off "Use account memory" under Memory on the project page.
+
+You can create a project from scratch, import an existing Claude project (bulk upload is not supported), or use an existing folder on your computer. Team and Enterprise plans support project sharing (not available for projects on the new version beta), granting organization members "Can view" or "Can edit" access.
+
+---
+
+## How Do I Set Up Scheduled Tasks?
+
+Scheduled tasks fit recurring work such as daily briefings, weekly reports, recurring research on a topic, or file organization. There are two ways to create one:
+
+1. **Type /schedule in a task**: you can also click "Scheduled" in the left sidebar, or visit claude.ai/scheduled-task to view, create and manage tasks.
+2. **Set up manually**: on the Scheduled page click "New task" and choose "Set up manually", then fill in the task name, the prompt describing the task, the approval mode and the cadence (hourly, daily, weekly, weekdays or manual), optionally a model and a working folder, and save.
+
+Key points about scheduled tasks:
+
+- Each run is its own Cowork session, and you can review results just like any other task;
+- They run in the cloud, so they keep their cadence even when your computer is asleep or Claude Desktop is closed;
+- If a connector tool is set to "Always ask", a scheduled task using it may wait for your answer or finish without the tool;
+- Scheduled tasks have the same capabilities as regular Cowork tasks, including connected tools, skills and installed plugins, but cannot use accounts linked in Personal Finance.
+
+---
+
+## How Do Connectors, Plugins and Permission Modes Work Together?
+
+**Connectors and plugins** determine what tools Claude can use. A plugin bundles skills, connectors and sub-agents into one package; once added to your account it works across chat, Claude Code and Cowork. You can also set global instructions under Settings > Cowork, or write folder instructions for a local folder.
+
+**Permission modes** determine whether Claude asks before acting:
+
+| Mode | Behavior | When to use |
+| --- | --- | --- |
+| Manual | Pauses on every action that needs approval; you allow or deny each request | High-risk tasks involving money, messages sent in your name or important files |
+| Auto | Works without stopping at every step; automatically checks each action's safety (such as data exfiltration or prompt injection) and blocks what it deems unsafe | Rolling out as the default on Pro, Max, Ultra and Team; useful when efficiency matters and risk is manageable |
+| Skip all approvals | Neither pauses nor runs automatic checks | Only when you fully trust every action, connector and file involved |
+
+In auto mode, connector tools marked destructive (such as deleting data) are still checked or ask first; you can set an individual connector tool to "Always ask" so it asks every time in any mode. On Team and Enterprise plans, admins control whether auto-approve is available.
+
+---
+
+## Safety Notes: What Should Not Be Left Fully Unattended?
+
+The official documentation stresses that Cowork's agentic nature and internet access carry distinct risks:
+
+- **Isolation protects your computer, not what Claude can do with granted access**: it can read local files you give it access to and take real actions on your behalf.
+- **Auto mode is not a guarantee**: automatic checks may miss risky actions, and when Claude uses the browser or your computer the checks can see the latest screenshot, a copy of which Anthropic may keep in its review records.
+- **Deletion protection**: by default Claude asks before permanently deleting files in folders you connected, but read permission prompts carefully.
+- **Keep high-risk work manual**: for money, messages sent in your name and important files, stay close and review what Claude does, or switch back to manual approval.
+- **Usage limits**: multi-step tasks that run code, create files or use connectors and the browser consume more usage quota; group related work into one task and start a new conversation for unrelated work to save quota.
+
+To go deeper into agent context and tool design, see our articles [Context Engineering for Long-Running Agents](/en/posts/2026-12-16-context-engineering-for-long-running-agents) and [Designing MCP Tools in Practice](/en/posts/2026-12-16-designing-mcp-tools-for-llms), or browse more [tutorials](/en/topics/tutorials).
+
+---
+
+*Translation note: This English version is translated from the original Chinese article [中文原文](/posts/2026-12-17-claude-cowork-guide) first published on 2026-12-17 and last updated on 2026-12-17. In case of discrepancy, the original Chinese version prevails.*
+
+## FAQ
+
+### Which plan do I need to use Claude Cowork?
+
+A paid Claude subscription is required. Desktop (macOS, Windows, Linux beta) and the Claude in Chrome side panel work on all paid plans; web and mobile are available on Pro, Max, Ultra, Team (beta) and Enterprise plans when an owner enables them.
+
+### What is the difference between Claude Cowork and Claude Code?
+
+Cowork uses the same agent architecture as Claude Code but needs no terminal, and targets multi-step knowledge work beyond coding, such as organizing files, research, and creating spreadsheets and slide decks.
+
+### Does a Claude Cowork task keep running after I close my laptop?
+
+Yes. Cowork sessions run in an isolated environment on Anthropic's servers, and sessions and files are saved to your Claude account; however, reading local files or using the browser or computer requires Claude Desktop to stay open on that computer.
+
+### How do I make Claude Cowork run tasks automatically on a schedule?
+
+Type /schedule in a Cowork task, or open the Scheduled page in the left sidebar to create a task with a name, instructions, approval mode and cadence (hourly, daily, weekly, weekdays or manual). Scheduled tasks run in the cloud even when your computer is asleep.
+
+### What permission modes does Claude Cowork have?
+
+There are three: manual pauses to ask for approval before each action; auto reviews the safety of actions first and is rolling out as the default on Pro, Max, Ultra and Team; skip neither pauses nor runs automatic checks and should only be used when you fully trust every action involved.

@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { CodeBlock } from '@/components/code-block';
+import { GeminiAgentDemo } from '@/components/gemini-agent-demo';
+import { CoworkDemo } from '@/components/claude-cowork-demo';
 import { slugifyHeading } from '@/lib/toc';
 
 function isExternalHref(href?: string): boolean {
@@ -34,6 +36,8 @@ export function createMdxComponents() {
   };
 
   return {
+    GeminiAgentDemo,
+    CoworkDemo,
     h1: ({ children, ...props }: any) => (
       <h1 className="text-4xl font-bold mt-10 mb-6 text-foreground scroll-mt-24" {...props}>
         {children}
