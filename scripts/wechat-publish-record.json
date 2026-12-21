@@ -6,7 +6,13 @@
     "wordCount": 4262,
     "status": "draft_ready",
     "author": "Claude AI",
-    "tags": ["AI", "GPT-6", "AGI", "智能体", "深度思考"],
+    "tags": [
+      "AI",
+      "GPT-6",
+      "AGI",
+      "智能体",
+      "深度思考"
+    ],
     "description": "当 GPT-6 在 4 月 14 日全球同步发布时，一个时代正式开始了。这不仅是一个新模型的诞生，更是 AGI 时代从理论走向现实的分水岭。",
     "mediaId": "pending",
     "thumbMediaId": "pending",
@@ -25,7 +31,13 @@
     "wordCount": 2600,
     "status": "draft_created",
     "author": "Claude",
-    "tags": ["AI安全", "大模型", "国产化", "可信任", "技术主权"],
+    "tags": [
+      "AI安全",
+      "大模型",
+      "国产化",
+      "可信任",
+      "技术主权"
+    ],
     "description": "当 DELEGATE-52 基准测试揭露大模型会静默篡改 25% 文档内容时，我们需要重新思考 AI 可信任性的本质。同时，国产大模型的芯片兼容适配突破，正在改写 AI 产业的地缘政治格局。",
     "mediaId": "pending",
     "thumbMediaId": "pending",
@@ -42,5 +54,107 @@
       "2. 再次运行脚本发布到草稿箱",
       "3. 在微信公众号后台审核发布"
     ]
+  },
+  {
+    "slug": "2026-12-17-structured-outputs-for-llm-apps",
+    "article": "2026-12-17-structured-outputs-for-llm-apps.mdx",
+    "title": "结构化输出实战：让大模型稳定返回可解析 JSON 的五个方法",
+    "url": "https://blog.inig.ai/posts/2026-12-17-structured-outputs-for-llm-apps",
+    "status": "draft_only",
+    "updated_at": "2026-12-18T06:57:59.865Z",
+    "media_id": "cqt2eXqR45eddw-bEStYihRU5zWpeeN4K9Q-7f1vbCoLvoVFNixt8QR3599WUqxw",
+    "thumb_media_id": "cqt2eXqR45eddw-bEStYigwY3zD6ccb1kRrpBRG-naHQpDMwuHM0Nv4Pl3gY2k8c",
+    "created_at": "2026-12-18T06:57:59.865Z"
+  },
+  {
+    "slug": "2026-12-18-agent-clients-tips-for-china",
+    "article": "2026-12-18-agent-clients-tips-for-china.mdx",
+    "title": "WorkBuddy 实战教程：从派活到定时任务，把日常办公交给 AI",
+    "url": "https://blog.inig.ai/posts/2026-12-18-agent-clients-tips-for-china",
+    "status": "draft_only",
+    "updated_at": "2026-12-18T07:09:54.506Z",
+    "media_id": "cqt2eXqR45eddw-bEStYihh1lYDOaVmIOIvv2yZCsJ7i2RQCVnn0ZKI2kHrcOzFX",
+    "thumb_media_id": "cqt2eXqR45eddw-bEStYige0kq3EU1CA6hrUo6N3agvv84twofru6o3JBsacVSXs",
+    "created_at": "2026-12-18T07:09:54.506Z"
+  },
+  {
+    "slug": "2026-12-18-hybrid-retrieval-rag-guide",
+    "article": "2026-12-18-hybrid-retrieval-rag-guide.mdx",
+    "title": "混合检索实战：RAG 里 BM25 和向量检索怎么配合才准",
+    "url": "https://blog.inig.ai/posts/2026-12-18-hybrid-retrieval-rag-guide",
+    "status": "draft_only",
+    "updated_at": "2026-12-19T06:20:50.542Z",
+    "media_id": "cqt2eXqR45eddw-bEStYiigLTqW8C-48vdIJSxiL46sZo85Ad2S78FvaQPECdnXW",
+    "thumb_media_id": "cqt2eXqR45eddw-bEStYirSqLJwqvmSqcAulcxq3sQSf72jqXtACAayRvzd1GmYf",
+    "created_at": "2026-12-19T06:20:50.542Z"
+  },
+  {
+    "slug": "2026-12-16-context-engineering-for-long-running-agents",
+    "article": "2026-12-16-context-engineering-for-long-running-agents.mdx",
+    "title": "上下文工程实战：让 AI Agent 在长任务里不跑偏的六种手段",
+    "url": "https://blog.inig.ai/posts/2026-12-16-context-engineering-for-long-running-agents",
+    "status": "draft_only",
+    "updated_at": "2026-12-19T06:20:26.256Z",
+    "media_id": "cqt2eXqR45eddw-bEStYipSq6bnrXBvg2I8v3kZnwzjRk3Wkc_cqlNLfylNAj1le",
+    "thumb_media_id": "cqt2eXqR45eddw-bEStYirPv45J3sXC97riXEt8Dd7tQ1RT-IBsDRh-3IDjs1RJR",
+    "created_at": "2026-12-19T06:20:26.256Z"
+  },
+  {
+    "slug": "2026-12-16-designing-mcp-tools-for-llms",
+    "article": "2026-12-16-designing-mcp-tools-for-llms.mdx",
+    "title": "MCP 工具设计实战：让模型用得顺手、用得对的七条原则",
+    "url": "https://blog.inig.ai/posts/2026-12-16-designing-mcp-tools-for-llms",
+    "status": "draft_only",
+    "updated_at": "2026-12-19T06:20:31.156Z",
+    "media_id": "cqt2eXqR45eddw-bEStYivnmYqb093vQvMpr1BPbfzeVJZQvrPd9jg9ASH4C3pNR",
+    "thumb_media_id": "cqt2eXqR45eddw-bEStYilDuZdhKxKqxygRakJUCrlLyq9RvtBbnXFE_rchKwoB8",
+    "created_at": "2026-12-19T06:20:31.156Z"
+  },
+  {
+    "slug": "2026-12-17-claude-cowork-guide",
+    "article": "2026-12-17-claude-cowork-guide.mdx",
+    "title": "Claude Cowork 怎么用：把多步任务交给 Claude 的实战上手指南",
+    "url": "https://blog.inig.ai/posts/2026-12-17-claude-cowork-guide",
+    "status": "draft_only",
+    "updated_at": "2026-12-19T06:20:36.991Z",
+    "media_id": "cqt2eXqR45eddw-bEStYimIDyeUyi9ZoeQZ37juSASEii-UpUhEFn5VbFZKEhJZH",
+    "thumb_media_id": "cqt2eXqR45eddw-bEStYippZNBNGuZ17GO3xqkXUe7Gg8KB023MB26yMhBD4F7D2",
+    "created_at": "2026-12-19T06:20:36.991Z"
+  },
+  {
+    "slug": "2026-12-17-gemini-agent-guide",
+    "article": "2026-12-17-gemini-agent-guide.mdx",
+    "title": "Gemini Agent 怎么用：个人版 Gemini 应用独立 Agent 标签页上手指南",
+    "url": "https://blog.inig.ai/posts/2026-12-17-gemini-agent-guide",
+    "status": "draft_only",
+    "updated_at": "2026-12-19T06:20:43.631Z",
+    "media_id": "cqt2eXqR45eddw-bEStYiqbhkJymgWzWC5TdzvTkV1p_bFGyOQcEUjA2uvyW54cb",
+    "thumb_media_id": "cqt2eXqR45eddw-bEStYit83sd8gZh-TTiJccxsp8aWd-myuFntFPSJ_FY8WSYyE",
+    "created_at": "2026-12-19T06:20:43.631Z"
+  },
+  {
+    "slug": "2026-12-20-ai-for-everyday-people-guide",
+    "article": "2026-12-20-ai-for-everyday-people-guide.mdx",
+    "title": "腾讯 WorkBuddy 怎么用：普通人也能把一整件事交给它",
+    "url": "https://blog.inig.ai/posts/2026-12-20-ai-for-everyday-people-guide",
+    "status": "draft_only",
+    "updated_at": "2026-12-20T06:11:51.638Z",
+    "media_id": "cqt2eXqR45eddw-bEStYipOsd2e5eUXmrFXFc49gC--TcuHu78W-U6C2Ocpltter",
+    "thumb_media_id": "cqt2eXqR45eddw-bEStYitCZhQHy8QSnglG7e1KVgLj2-_hmiwpMnmLzdZtv_pz8",
+    "created_at": "2026-12-20T06:11:51.638Z",
+    "content_source_url": "https://curl.qcloud.com/GY8iVWat"
+  },
+  {
+    "slug": "2026-12-21-anthropic-pretraining-lockdown",
+    "article": "2026-12-21-anthropic-pretraining-lockdown.mdx",
+    "title": "“是时候抛弃 Claude 了”？Anthropic 突然给 AI 研究上锁，硅谷大佬集体开炮",
+    "url": "https://blog.inig.ai/posts/2026-12-21-anthropic-pretraining-lockdown",
+    "status": "draft_only",
+    "updated_at": "2026-12-20T12:18:13.291Z",
+    "media_id": "cqt2eXqR45eddw-bEStYipeyj1EU72YFTY85raWXWfURGUbMcuDTS_kBIaCBLjPP",
+    "thumb_media_id": "cqt2eXqR45eddw-bEStYihc8hfxkXWb83B7g7Q4vg8OTbS3hj9nYj5oX4h-oD508",
+    "content_source_url": "https://curl.qcloud.com/GY8iVWat",
+    "created_at": "2026-12-20T11:33:25.300Z",
+    "note": "2026-12-20T20:18Z（北京时间）按业主「增加对应发言的真实截图、SVG 动画再丰富」要求，用 draft/update 覆盖同一 media_id（未新建草稿、10 次操作均无新建）：在正文插入 4 张真实浏览器截图（Anthropic 官网公告总览、华尔街见闻快讯、新浪财经头条转凤凰网科技的杨立昆/马斯克发言、Anthropic 公告内部研究不受限段落，均 1080 宽，附来源小字标注），经 media/uploadimg 上传为 mmbiz 链接；4 处 SVG 动画保留窗口语言并加动效（锁落入门扇、脉冲环、条形增长、数字/芯片份数轮换、标签渐显等）；各方表态与三点观察合并为两只窗口组件；正文加粗改用原生 strong 以控字符数。dry-run 19578/20000 字符通过，draft/batchget 核对：存储内容 20443 字符、svg×4、animate×22、animateTransform×2、正文图 5 张（4 截图+推广图，全为 mmbiz 链接）、无 style/class/脚本、content_source_url 不变。"
   }
 ]

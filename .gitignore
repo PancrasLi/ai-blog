@@ -114,3 +114,10 @@ wechat_temp/
 # ============================================
 # End WeChat Section
 # ============================================
+
+# WeChat publisher local secrets / caches
+.env.wechat
+.env.wechat.local
+.env.wechat.*.local
+.wechat-token-cache.json
+.wechat-drafts/
