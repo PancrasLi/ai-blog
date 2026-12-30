@@ -260,5 +260,69 @@
     "content_source_url": "https://curl.qcloud.com/GY8iVWat",
     "created_at": "2026-12-29T14:15:09.412Z",
     "note": "2026-12-29 22:15（北京时间）按业主「该更新公众号了」用 draft/add 新建 12-29 草稿（未覆盖其他草稿、未发布）：同步博客当日最新文章《多模态能力怎么落地：图片理解、文档解析与语音交互的工程实践》，改写为公众号自媒体口吻，配自制动图与产品页截图。正文图 7 张均走 material/add_material：GIF×2（能力边界、语音四段流水线，480x270/8fps/5.01s）、PNG×5（五步走信息图 720x405、腾讯云文字识别 OCR 产品页截图 1280x800、腾讯云多模态文档智能产品页截图 1280x800、腾讯云语音识别产品页截图 1280x800、腾讯云推广图 900x460）；封面 900x383 两行完整。 回读草稿：存储内容 9946 字符、正文图 7 张全为 mmbiz 链接（逐一请求均 HTTP 200 可访问）、无 style/class/pre/script/svg、敏感词与 AI 套话 0 命中、content_source_url 为腾讯云推广链接；草稿箱 total_count=1（操作前为 0，12-28 草稿已不在草稿箱，非本次操作）。"
+  },
+  {
+    "slug": "2026-12-30-ai-hot-news-dec29",
+    "article": "2026-12-30-ai-hot-news-dec29.mdx",
+    "title": "支付宝首页左滑，阿宝变灵光了：昨天 AI 圈这四件热事",
+    "url": "https://blog.inig.ai/posts/2026-12-30-ai-hot-news-dec29",
+    "status": "draft_only",
+    "updated_at": "2026-12-30T02:02:42.284Z",
+    "media_id": "cqt2eXqR45eddw-bEStYiiCbK4cIpM4DttlVBwRymKB5b_gMXPwhjMkbTThswScW",
+    "thumb_media_id": "cqt2eXqR45eddw-bEStYiqvwM8fZFBrKAKr52_NZ2TT3tYbTXt6m90c5PFuOq6yZ",
+    "content_source_url": "https://curl.qcloud.com/GY8iVWat",
+    "created_at": "2026-12-30T02:02:42.284Z",
+    "hot_topic": "2026-12-29 AI 热点四件事：①蚂蚁「灵光」接入支付宝、阿宝逐步升级为灵光；②智元发布超拟人机器人 NORA；③摩尔线程 MDC 2026 发布 10 余款新品；④Kimi K3.2 Flash API 上线（2 元/8 元每百万 token）",
+    "sources": [
+      {
+        "name": "澎湃号·科创板日报",
+        "title": "独家！蚂蚁“灵光”接入支付宝",
+        "date": "2026-12-29 17:14",
+        "url": "https://www.thepaper.cn/newsDetail_forward_34809944"
+      },
+      {
+        "name": "新华网",
+        "title": "灵光事务托管量突破1000万，个人AI助理从对话走向持续服务",
+        "date": "2026-12-29 15:35:26",
+        "url": "https://www.xinhuanet.com/tech/20261229/e682a927d03f48a0b47e25d418bb2ee7/c.html"
+      },
+      {
+        "name": "新京报",
+        "title": "智元发布超拟人高阶智能机器人NORA，预计2027年推出商用版",
+        "date": "2026-12-29 17:35",
+        "url": "https://www.bjnews.com.cn/detail/1798533818129714.html"
+      },
+      {
+        "name": "中国科技网·科技日报",
+        "title": "摩尔线程发布10余款新一代智算产品",
+        "date": "2026-12-29 19:32:26",
+        "url": "https://www.stdaily.com/web/gdxw/2026-12/29/content_638001.html"
+      },
+      {
+        "name": "证券时报",
+        "title": "全链条国产化 摩尔线程发布S6000等10余款新品",
+        "date": "2026-12-29 22:35",
+        "url": "https://www.stcn.com/article/detail/4400866.html"
+      },
+      {
+        "name": "界面新闻",
+        "title": "Kimi K3.2 Flash模型API已上线",
+        "date": "2026-12-29",
+        "url": "https://www.jiemian.com/article/15497353.html"
+      },
+      {
+        "name": "人民邮电报",
+        "title": "月之暗面发布Kimi K3.2 Flash模型",
+        "date": "2026-12-29 004版",
+        "url": "https://rmydb.cnii.com.cn/html/2026/20261229/20261229_004/20261229_004_02_5826.html"
+      },
+      {
+        "name": "环球网科技",
+        "title": "Kimi K3.2 Flash API 上线报道",
+        "date": "2026-12-29",
+        "url": ""
+      }
+    ],
+    "note": "2026-12-30 10:02（北京时间）按业主「更新公众号 要求追热点新闻」用 draft/add 新建 12-30 草稿（未覆盖其他草稿、未发布）：追 12-29 一天内的 AI 热点，四件事——支付宝接入灵光（科创板日报独家，阿宝逐步升级为灵光、首页左滑对话；蚂蚁未发正式公告，文中按「媒体独家报道、有用户发现」表述）+ 新华网灵光 2.0 上线 60 天事务托管量破 1000 万项；智元 NORA（174cm/49kg/103 自由度/30 余种微表情/概念版，商用版预计 2027）；摩尔线程 MDC 2026 发 10 余款新品、开发者破 100 万；Kimi K3.2 Flash API 上线（输入 2 元、输出 8 元/百万 token，五档推理强度，发布方自列三项局限）。所有数字逐条核对原文，来源与日期在文中和图注、出处说明中注明；来源链接见 sources 字段。正文图 8 张均走 material/add_material：GIF×2（12-29 四件热事总览、灵光 2.0 成绩单，480x270/8fps/5.01s）、PNG×6（智元 NORA 关键数字信息图 720x405、澎湃号科创板日报页面截图 1280x800、新华网页面截图 1280x800、新京报页面截图 1280x800、中国科技网页面截图 1280x800、腾讯云推广图 900x460）；封面 900x383 两行完整。 dry-run 通过：标题 27 字、摘要 116 字、HTML 7457 字符、正文汉字 2174、敏感词与 AI 套话 0 命中、无 style/class/pre/script/svg。 【回读核对 2026-12-30 10:02（北京时间）draft/get：存储内容 8057 字符、正文图 8 张全为 mmbiz 链接且 HTTP 200、图注与出处说明在正文中、content_source_url 为腾讯云推广链接、thumb_media_id 与封面上传一致；draft/batchget 草稿箱 total_count=1，仅本篇 12-30 草稿（此前 12-29 草稿已被业主在后台发布、不在草稿箱）；未调用 freepublish（账号无权限，WECHAT_DRAFT_ONLY），待业主后台点发布。"
   }
 ]
