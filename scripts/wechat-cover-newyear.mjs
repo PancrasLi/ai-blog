@@ -9,7 +9,8 @@
  *   2) --base <图片>：使用 @生图助手 生成的横版红金底图（如 .wechat-drafts/wechat-cover-2026-12-30-newyear-base.jpg，
  *      左侧大面积留白、右侧金色同心圆弧与光晕，不含文字/logo），脚本按 900×383 裁切后只叠加
  *      品牌 logo、金色短线、短标题与日期——装饰交给底图，因此不再叠加印章与 ✦。
- * 两种模式共用：左上品牌 logo「inig ai」（白字 + 蓝色 ai #3b82f6，与日常封面完全一致，不改色）、
+ * 两种模式共用：左上品牌 logo 直接嵌入官方原图 public/brand/inig-logo-dark.png
+ *       （与日常封面 scripts/publish-to-wechat.js 完全同一张 PNG、同一位置与高度 x=52/y=24/h=42，不用字体拼写、不改色）、
  *       左侧金色短线 + 大号短标题（约 ≤8 字）+ 小日期。文字少、留白干净，无「元旦特辑」类花字，无「福」字和大段文案。
  *
  * 用法：
@@ -59,11 +60,19 @@ if (base && !fs.existsSync(base)) {
 const out = path.resolve(ROOT, args.out || `.wechat-drafts/wechat-cover-${date}-newyear${base ? '-base' : ''}.png`);
 
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+// 品牌 logo：与日常封面同一张官方 PNG（深色底用白色版），原样嵌入，不用字体拼写
+const LOGO_PATH = path.join(ROOT, 'public', 'brand', 'inig-logo-dark.png');
+const logoMeta = await sharp(LOGO_PATH).metadata();
+const logoH = 42;
+const logoW = Math.round((logoMeta.width / logoMeta.height) * logoH);
+const logoB64 = fs.readFileSync(LOGO_PATH).toString('base64');
+const logoTag = `<image x="52" y="24" width="${logoW}" height="${logoH}" preserveAspectRatio="xMinYMin meet" href="data:image/png;base64,${logoB64}"/>`;
 const len = [...title].length;
 if (len > 12) console.warn(`提示：标题 ${len} 字偏长，建议压到 8 字左右`);
 const size = len <= 8 ? 64 : len <= 10 ? 56 : len <= 12 ? 48 : 40;
 
-// 底图装饰由 AI 底图负责时，不再叠加印章/圆环/✦，只保留 logo + 金线 + 标题 + 日期
+// 底图装饰由 AI 底图负责时，不再叠加印章/圆环/✦，只保留官方 PNG logo + 金线 + 标题 + 日期
 const decor = base
   ? ''
   : `<circle cx="812" cy="70" r="150" fill="none" stroke="#fcd34d" stroke-opacity="0.22" stroke-width="1.5"/>
@@ -76,7 +85,7 @@ const decor = base
 
 const overlaySvg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
 ${decor}
-<text x="48" y="44" font-family="${FONT}" font-size="26" font-weight="700" fill="#ffffff">inig <tspan fill="#3b82f6">ai</tspan></text>
+${logoTag}
 <rect x="48" y="176" width="44" height="5" rx="2.5" fill="#fcd34d"/>
 <text x="48" y="${176 + 22 + size}" font-family="${FONT}" font-size="${size}" font-weight="700" fill="#fff7d6">${esc(title)}</text>
 <text x="48" y="${176 + 22 + size + 48}" font-family="${FONT}" font-size="20" fill="#fecaca" letter-spacing="3">${dateText}</text>
