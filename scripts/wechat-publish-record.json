@@ -262,69 +262,63 @@
     "note": "2026-12-29 22:15（北京时间）按业主「该更新公众号了」用 draft/add 新建 12-29 草稿（未覆盖其他草稿、未发布）：同步博客当日最新文章《多模态能力怎么落地：图片理解、文档解析与语音交互的工程实践》，改写为公众号自媒体口吻，配自制动图与产品页截图。正文图 7 张均走 material/add_material：GIF×2（能力边界、语音四段流水线，480x270/8fps/5.01s）、PNG×5（五步走信息图 720x405、腾讯云文字识别 OCR 产品页截图 1280x800、腾讯云多模态文档智能产品页截图 1280x800、腾讯云语音识别产品页截图 1280x800、腾讯云推广图 900x460）；封面 900x383 两行完整。 回读草稿：存储内容 9946 字符、正文图 7 张全为 mmbiz 链接（逐一请求均 HTTP 200 可访问）、无 style/class/pre/script/svg、敏感词与 AI 套话 0 命中、content_source_url 为腾讯云推广链接；草稿箱 total_count=1（操作前为 0，12-28 草稿已不在草稿箱，非本次操作）。"
   },
   {
-    "slug": "2026-12-30-ai-hot-news-dec29",
-    "article": "2026-12-30-ai-hot-news-dec29.mdx",
-    "title": "支付宝首页左滑，阿宝变灵光了：昨天 AI 圈这四件热事",
-    "url": "https://blog.inig.ai/posts/2026-12-30-ai-hot-news-dec29",
+    "slug": "2026-12-30-guobu-2027",
+    "article": "2026-12-30-guobu-2027.mdx",
+    "title": "明年换车最高补 2 万，六类家电和手机不在国补清单里了",
+    "url": "https://blog.inig.ai/posts/2026-12-30-guobu-2027",
     "status": "draft_only",
-    "updated_at": "2026-12-30T02:24:11.000Z",
+    "updated_at": "2026-12-30T02:44:31.000Z",
     "media_id": "cqt2eXqR45eddw-bEStYiiCbK4cIpM4DttlVBwRymKB5b_gMXPwhjMkbTThswScW",
-    "thumb_media_id": "cqt2eXqR45eddw-bEStYiqAdsOn-HZ0ngc9OYmkE9J-pl721Xgg17fLjfASZvarJ",
+    "thumb_media_id": "cqt2eXqR45eddw-bEStYiolPytEb1wvMIbgBrVzMrenMFjps-ws52cVERmqeCADw",
     "content_source_url": "https://curl.qcloud.com/GY8iVWat",
     "created_at": "2026-12-30T02:02:42.284Z",
-    "hot_topic": "2026-12-29 AI 热点四件事：①蚂蚁「灵光」接入支付宝、阿宝逐步升级为灵光；②智元发布超拟人机器人 NORA；③摩尔线程 MDC 2026 发布 10 余款新品；④Kimi K3.2 Flash API 上线（2 元/8 元每百万 token）",
+    "hot_topic": "2027 年“两新”政策 / 消费品以旧换新（贴近普通人：换车、家电、居家安全改造）：2026-12-29 国家发改委、财政部发布《关于 2027 年实施大规模设备更新和消费品以旧换新政策的通知》（发改环资〔2026〕1897 号），全国清单收窄为 3 类——①乘用车新能源替代（报废旧车换新能源乘用车/皮卡补车价 12%、每辆≤2 万元；置换补 8%、≤1.5 万元；新购补 6%、≤1.3 万元；燃油车不再在清单内）；②家庭安全节能适老更新改造与家庭清洁机器人（1 级能效燃气灶具/燃气热水器、1 级水效坐便器/淋浴器补 15%、每件≤500 元；燃气泄漏报警器/自闭阀/燃具连接软管补 50%；扶手、淋浴椅补 30%、每人≤500 元；扫地/擦窗机器人补 15%、每件≤500 元）；③北方“煤改气”壁挂炉（补 30%、每户≤1800 元；低保/特困家庭 50%、每户≤3000 元）。2026 年全国清单里的 6 类家电（冰箱、洗衣机、电视、空调、电脑、热水器）与 4 类数码（手机、平板、智能手表手环、智能眼镜）不在 2027 年全国清单内。",
     "sources": [
       {
-        "name": "澎湃号·科创板日报",
-        "title": "独家！蚂蚁“灵光”接入支付宝",
-        "date": "2026-12-29 17:14",
-        "url": "https://www.thepaper.cn/newsDetail_forward_34809944"
-      },
-      {
-        "name": "新华网",
-        "title": "灵光事务托管量突破1000万，个人AI助理从对话走向持续服务",
-        "date": "2026-12-29 15:35:26",
-        "url": "https://www.xinhuanet.com/tech/20261229/e682a927d03f48a0b47e25d418bb2ee7/c.html"
-      },
-      {
-        "name": "新京报",
-        "title": "智元发布超拟人高阶智能机器人NORA，预计2027年推出商用版",
-        "date": "2026-12-29 17:35",
-        "url": "https://www.bjnews.com.cn/detail/1798533818129714.html"
-      },
-      {
-        "name": "中国科技网·科技日报",
-        "title": "摩尔线程发布10余款新一代智算产品",
-        "date": "2026-12-29 19:32:26",
-        "url": "https://www.stdaily.com/web/gdxw/2026-12/29/content_638001.html"
-      },
-      {
-        "name": "证券时报",
-        "title": "全链条国产化 摩尔线程发布S6000等10余款新品",
-        "date": "2026-12-29 22:35",
-        "url": "https://www.stcn.com/article/detail/4400866.html"
-      },
-      {
-        "name": "界面新闻",
-        "title": "Kimi K3.2 Flash模型API已上线",
+        "name": "国家发展改革委",
+        "title": "关于2027年实施大规模设备更新和消费品以旧换新政策的通知（发改环资〔2026〕1897号）",
         "date": "2026-12-29",
-        "url": "https://www.jiemian.com/article/15497353.html"
+        "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/t20261229_1410918_ext.html"
       },
       {
-        "name": "人民邮电报",
-        "title": "月之暗面发布Kimi K3.2 Flash模型",
-        "date": "2026-12-29 004版",
-        "url": "https://rmydb.cnii.com.cn/html/2026/20261229/20261229_004/20261229_004_02_5826.html"
-      },
-      {
-        "name": "环球网科技",
-        "title": "Kimi K3.2 Flash API 上线报道",
+        "name": "国家发展改革委（附件）",
+        "title": "2027年消费品以旧换新支持内容和补助标准（PDF）",
         "date": "2026-12-29",
-        "url": ""
+        "url": "https://www.ndrc.gov.cn/xxgk/zcfb/tz/202612/P020261229649544948749.pdf"
+      },
+      {
+        "name": "国家发展改革委",
+        "title": "国家发展改革委有关负责同志就《关于2027年实施大规模设备更新和消费品以旧换新政策的通知》答记者问",
+        "date": "2026-12-29",
+        "url": "https://www.ndrc.gov.cn/xxgk/jd/jd/202612/t20261229_1410922.html"
+      },
+      {
+        "name": "中国政府网（转载新华社）",
+        "title": "2027年“两新”政策发布",
+        "date": "2026-12-29 19:33",
+        "url": "https://www.gov.cn/lianbo/202612/content_7089936.htm"
+      },
+      {
+        "name": "央视网·央视新闻",
+        "title": "2027年“两新”政策“上新”",
+        "date": "2026-12-29 19:09:02",
+        "url": "https://news.cctv.com/2026/12/29/ARTIUyRPjpAlDn5zjxaz4Vm9261229.shtml"
+      },
+      {
+        "name": "国家发展改革委（专家解读文章之三）",
+        "title": "精准化精细化实施消费品以旧换新政策",
+        "date": "2026-12-30",
+        "url": "https://www.ndrc.gov.cn/xxgk/jd/jd/202612/t20261230_1410927.html"
+      },
+      {
+        "name": "中国政府网（对比文件）",
+        "title": "国家发展改革委 财政部关于2026年实施大规模设备更新和消费品以旧换新政策的通知（发改环资〔2025〕1745号）",
+        "date": "2025-12-29",
+        "url": "https://www.gov.cn/zhengce/zhengceku/202512/content_7053236.htm"
       }
     ],
-    "note": "2026-12-30 10:02（北京时间）按业主「更新公众号 要求追热点新闻」用 draft/add 新建 12-30 草稿（未覆盖其他草稿、未发布）：追 12-29 一天内的 AI 热点，四件事——支付宝接入灵光（科创板日报独家，阿宝逐步升级为灵光、首页左滑对话；蚂蚁未发正式公告，文中按「媒体独家报道、有用户发现」表述）+ 新华网灵光 2.0 上线 60 天事务托管量破 1000 万项；智元 NORA（174cm/49kg/103 自由度/30 余种微表情/概念版，商用版预计 2027）；摩尔线程 MDC 2026 发 10 余款新品、开发者破 100 万；Kimi K3.2 Flash API 上线（输入 2 元、输出 8 元/百万 token，五档推理强度，发布方自列三项局限）。所有数字逐条核对原文，来源与日期在文中和图注、出处说明中注明；来源链接见 sources 字段。正文图 8 张均走 material/add_material：GIF×2（12-29 四件热事总览、灵光 2.0 成绩单，480x270/8fps/5.01s）、PNG×6（智元 NORA 关键数字信息图 720x405、澎湃号科创板日报页面截图 1280x800、新华网页面截图 1280x800、新京报页面截图 1280x800、中国科技网页面截图 1280x800、腾讯云推广图 900x460）；封面 900x383 两行完整。 dry-run 通过：标题 27 字、摘要 116 字、HTML 7457 字符、正文汉字 2174、敏感词与 AI 套话 0 命中、无 style/class/pre/script/svg。 【回读核对 2026-12-30 10:02（北京时间）draft/get：存储内容 8057 字符、正文图 8 张全为 mmbiz 链接且 HTTP 200、图注与出处说明在正文中、content_source_url 为腾讯云推广链接、thumb_media_id 与封面上传一致；draft/batchget 草稿箱 total_count=1，仅本篇 12-30 草稿（此前 12-29 草稿已被业主在后台发布、不在草稿箱）；未调用 freepublish（账号无权限，WECHAT_DRAFT_ONLY），待业主后台点发布。 【2026-12-30 10:06（北京时间）按业主「可不可以更新一个版面 快元旦了 按照新年风格重新排一下」用 draft/update 原地改为元旦新年版式（media_id 不变、未新建、未发布、事实数据与来源及 8 张正文配图 mmbiz 链接均未动）：主色由蓝改为红金——开篇加「✦ 元 旦 特 辑 ✦」题头与红底金字元旦祝福卡（2026 年的倒数第二天 / 元旦快乐 / 拜早年），每节前加金色 ✦ ✦ ✦ 分隔线与「元旦特辑 · 热点 ①–④ / 说两句」金色圆角角标，小标题由蓝竖线改为红底(#c81e1e)金字(#fde68a)圆角标题块，正文改为暖深灰(#292524)16px/1.85 行距、关键数字红色加粗，图注由灰改为金棕色(#b45309)，结尾新增红底金字「元旦快乐 · 新年顺遂」祝福卡；标题与摘要不变；封面换为红金新年版（900x383，红渐变+金色同心圆「福」字+「2026 → 2027」+「✦ 元旦特辑 · AI 热点 ✦」+两行标题，新 thumb_media_id cqt2eXqR45eddw-bEStYihhwDUmOE9PkhqVR5DIiiezQSkwVEjgPxB8uGRssA4vg，原封面 cqt2eXqR45eddw-bEStYiqvwM8fZFBrKAKr52_NZ2TT3tYbTXt6m90c5PFuOq6yZ 保留记录）。 【回读核对 2026-12-30 10:06（北京时间）draft/get 同一 media_id：draft/update errcode 0；标题 27 字、摘要 116 字不变；存储内容 12178 字符（汉字 2299）、正文图 8 张全为 mmbiz 链接且 HTTP 200；无 style/class/pre/script/svg，敏感词与 AI 套话 0 命中；新年版式标记齐全（红底标题块/祝福卡 7 处、金色角标 5 个、✦ 分隔线 5 条、元旦快乐 2 处）；thumb_media_id 为新年版封面；content_source_url 仍为腾讯云推广链接；draft/batchget 草稿箱 total_count=1 仅本篇，未发布，待业主后台点发布。 【2026-12-30 10:11（北京时间）按业主「不需要突出元旦特辑，首图要简洁 文字太多了」用 draft/update 再次原地修订（media_id 不变、未新建、未发布、事实数据与来源及 8 张正文配图 mmbiz 链接均未动）：淡化元旦特辑——删掉开头「✦ 元 旦 特 辑 ✦」题头与红底祝福卡、删除「元旦特辑 · 热点 ①–④ / 说两句」全部角标、删除 5 条「✦ ✦ ✦」分隔线、删除结尾红底祝福卡，只保留低调红金配色（小标题改为红色竖线(#c81e1e)+红字(#b91c1c)无底色、正文暖深灰 16px/1.85、关键数字红色加粗、图注金棕色 #b45309）与文末一句居中红字「新年将至，祝各位元旦快乐、万事顺遂。」；封面重做为极简版（900x383，红渐变底+右上单个金色细圆与圆点+「inig ai」+金色短线+大字「AI 圈四件热事」+「2026.12.29」，去掉了 福 字、同心圆、「2026 → 2027」、「✦ 元旦特辑 · AI 热点 ✦」、副标题与两行长标题，新 thumb_media_id cqt2eXqR45eddw-bEStYing2MVfHs0qTUqRkEovW0PZhV9SvXfaRsk1ZmpJ25Bsl，上一版封面 cqt2eXqR45eddw-bEStYihhwDUmOE9PkhqVR5DIiiezQSkwVEjgPxB8uGRssA4vg 保留记录）；标题与摘要不变。 【回读核对 2026-12-30 10:11（北京时间）draft/get 同一 media_id：draft/update errcode 0；标题 27 字、摘要 116 字不变；存储内容 9722 字符（汉字 2189）、正文图 8 张全为 mmbiz 链接且 HTTP 200；无 style/class/pre/script/svg，敏感词与 AI 套话 0 命中；「元旦特辑」0 处、✦ 0 处、金色角标 0 个、红底块 0 处，红竖线红字小标题 5 个，文末「元旦快乐」1 处；thumb_media_id 为极简新版封面（33531 bytes）；content_source_url 仍为腾讯云推广链接；draft/batchget 草稿箱 total_count=1 仅本篇，未发布，待业主后台点发布。 【2026-12-30 10:15（北京时间）按业主「设计一个新年专属封面 应用于今天到 27/1/3 号」用 draft/update 再次原地更换封面（media_id 不变、未新建、未发布，标题摘要正文均未动）：换成可复用的「新年专属封面」模板 scripts/wechat-cover-newyear.mjs 生成的 12-30 版（900x383，红金渐变底、左上 inig ai、右上金色「新年」小印章+细金圆+稀疏 ✦、左侧金色短线+大字短标题「AI 圈四件热事」64px+日期「2026.12.30」，36002 bytes，新 thumb_media_id cqt2eXqR45eddw-bEStYijTxKKFF9E-hymJgWfVBvfLQYZbgCZlxPnAIHzYv_p32，上一版封面 cqt2eXqR45eddw-bEStYing2MVfHs0qTUqRkEovW0PZhV9SvXfaRsk1ZmpJ25Bsl 保留记录）。模板适用 2026-12-30 至 2027-01-03 的公众号文章：期间每天新文章都用同一模板，只换主标题与日期，生成命令 node scripts/wechat-cover-newyear.mjs --title \"<短标题≤8字>\" --date YYYY-MM-DD --out .wechat-drafts/wechat-cover-<date>-newyear.png，再走 material/add_material 上传作为 thumb_media_id。 【回读核对 2026-12-30 10:16（北京时间）draft/get 同一 media_id：draft/update errcode 0；标题 27 字、摘要 116 字不变；存储内容 9722 字符（汉字 2189）、正文图 8 张全为 mmbiz 链接且 HTTP 200；无 style/class/pre/script/svg，敏感词与 AI 套话 0 命中；thumb_media_id 为新年专属封面模板首用版（cqt2eXqR45eddw-bEStYijTxKKFF9E-hymJgWfVBvfLQYZbgCZlxPnAIHzYv_p32，36002 bytes）；draft/batchget 草稿箱 total_count=1 仅本篇，未发布，待业主后台点发布。 备注：10:14 左右本机到 api.weixin.qq.com 默认出口 IP 变为 111.203.192.198，stable_token 返回 40164（not in whitelist），重试无效；改用 curl --resolve 指定微信接入 IP 101.91.34.103 后出口回到白名单线路，token/上传/draft/update 均正常。若后续再次 40164，可把 111.203.192.198 加进公众号 IP 白名单，或继续用 --resolve 指定接入 IP。 【2026-12-30 10:17（北京时间）按业主「logo 不要改呀」用 draft/update 原地更换封面（media_id 不变、未新建、未发布，标题摘要正文均未动）：scripts/wechat-cover-newyear.mjs 模板左上品牌 logo 恢复为与日常封面完全一致的「inig ai」（白字 + 蓝色 ai #3b82f6，26px，x48/y44），不再用金色改写 ai；其余版式不变。重新生成 12-30 封面并上传（36002 bytes 左右，新 thumb_media_id cqt2eXqR45eddw-bEStYihsuavtnGhSOeLef9EDGd3LVGTgiZ9i6kzGlFwIk-8OC，上一版 cqt2eXqR45eddw-bEStYijTxKKFF9E-hymJgWfVBvfLQYZbgCZlxPnAIHzYv_p32 保留记录）。 【回读核对 2026-12-30 10:18（北京时间）draft/get 同一 media_id：draft/update errcode 0；thumb_media_id 为恢复原 logo 后的模板首图 cqt2eXqR45eddw-bEStYihsuavtnGhSOeLef9EDGd3LVGTgiZ9i6kzGlFwIk-8OC（36204 bytes）；标题 27 字、摘要 116 字、存储内容 9722 字符、8 张图 mmbiz 且 HTTP 200 均未变；草稿箱 total_count=1 仅本篇，未发布。 【2026-12-30 10:23（北京时间）按业主「logo 不要改呀 可以找 @生图助手 生成一张」改用 @生图助手 生成的横版红金底图重做 12-30 封面并用 draft/update 原地更换（media_id 不变、未新建、未发布，标题摘要正文均未动）：底图由生图助手文生图（doubao-seedream-5.0-pro，2048×872，不含文字/logo/水印；左侧约 60% 深红渐变留白，右侧金色同心圆弧、柔光光晕与少量金色光斑粒子，右下淡金流光），已存入仓库 scripts/assets/wechat-cover-newyear-base.jpg；模板 scripts/wechat-cover-newyear.mjs 新增 --base 底图模式（按 900×383 居中裁切后只叠加原品牌 logo「inig ai」白字 + 蓝色 ai #3b82f6、金色短线、短标题「AI 圈四件热事」64px 与日期「2026.12.30」；底图自带装饰，故不再叠加印章/圆环/✦），原渐变底模式保留作无底图时的备选。新封面 266609 bytes，新 thumb_media_id cqt2eXqR45eddw-bEStYivlu9gEcV_7OQfcFlsnO_LNldigr7dcH6v07rdRM4QAs，上一版封面 cqt2eXqR45eddw-bEStYihsuavtnGhSOeLef9EDGd3LVGTgiZ9i6kzGlFwIk-8OC 保留记录。 【回读核对 2026-12-30 10:23（北京时间）draft/get 同一 media_id：draft/update errcode 0；thumb_media_id 为新底图封面且与上传一致；标题 27 字、摘要 116 字、content_source_url 腾讯云推广链接不变；存储内容 9746 字符（微信回写把 8 个 img 自闭合标签规范为「 />」，较 9722 字符 +24，正文文字、顺序与图片均未变，汉字 2189）；8 张图全为 mmbiz 链接且 HTTP 200；无 style/class/pre/script/svg；红竖线红字小标题 5 个、元旦快乐 1 处、元旦特辑 0 处；草稿箱 total_count=1 仅本篇，未发布，待业主后台点发布。 【2026-12-30 10:24（北京时间）按业主「logo 不对啊 要采用之前的 png」用 draft/update 原地再次换封面（media_id 不变、未新建、未发布，标题摘要正文均未动，contentUnchanged=true，存储内容仍 9746 字符）：scripts/wechat-cover-newyear.mjs 左上品牌标识改为直接嵌入官方原图 public/brand/inig-logo-dark.png（与日常封面 publish-to-wechat.js 同一张 PNG，同位置同高度 x=52/y=24/h=42，宽 86，原样不改色、不用字体拼写，去掉上版字体版「inig ai」）；其余不变（AI 红金底图 + 金色短线 + 短标题「AI 圈四件热事」64px + 日期「2026.12.30」）。新封面 268038 bytes，新 thumb_media_id cqt2eXqR45eddw-bEStYiqAdsOn-HZ0ngc9OYmkE9J-pl721Xgg17fLjfASZvarJ，上一版封面 cqt2eXqR45eddw-bEStYivlu9gEcV_7OQfcFlsnO_LNldigr7dcH6v07rdRM4QAs 保留记录。 【回读核对 2026-12-30 10:24（北京时间）draft/get 同一 media_id：draft/update errcode 0；thumb_media_id 为新封面且与上传一致；标题 27 字、摘要 116 字、content_source_url 腾讯云推广链接不变；存储内容 9746 字符（与更新前一致，汉字 2189）；8 张图全为 mmbiz 链接且 HTTP 200；无 style/class/pre/script/svg；红竖线红字小标题 5 个、元旦快乐 1 处、元旦特辑 0 处；草稿箱 total_count=1 仅本篇，未发布，待业主后台点发布。",
-    "prev_thumb_media_id": "cqt2eXqR45eddw-bEStYivlu9gEcV_7OQfcFlsnO_LNldigr7dcH6v07rdRM4QAs",
+    "note": "2026-12-30 10:02（北京时间）按业主「更新公众号 要求追热点新闻」用 draft/add 新建 12-30 草稿（未覆盖其他草稿、未发布）：追 12-29 一天内的 AI 热点，四件事——支付宝接入灵光（科创板日报独家，阿宝逐步升级为灵光、首页左滑对话；蚂蚁未发正式公告，文中按「媒体独家报道、有用户发现」表述）+ 新华网灵光 2.0 上线 60 天事务托管量破 1000 万项；智元 NORA（174cm/49kg/103 自由度/30 余种微表情/概念版，商用版预计 2027）；摩尔线程 MDC 2026 发 10 余款新品、开发者破 100 万；Kimi K3.2 Flash API 上线（输入 2 元、输出 8 元/百万 token，五档推理强度，发布方自列三项局限）。所有数字逐条核对原文，来源与日期在文中和图注、出处说明中注明；来源链接见 sources 字段。正文图 8 张均走 material/add_material：GIF×2（12-29 四件热事总览、灵光 2.0 成绩单，480x270/8fps/5.01s）、PNG×6（智元 NORA 关键数字信息图 720x405、澎湃号科创板日报页面截图 1280x800、新华网页面截图 1280x800、新京报页面截图 1280x800、中国科技网页面截图 1280x800、腾讯云推广图 900x460）；封面 900x383 两行完整。 dry-run 通过：标题 27 字、摘要 116 字、HTML 7457 字符、正文汉字 2174、敏感词与 AI 套话 0 命中、无 style/class/pre/script/svg。 【回读核对 2026-12-30 10:02（北京时间）draft/get：存储内容 8057 字符、正文图 8 张全为 mmbiz 链接且 HTTP 200、图注与出处说明在正文中、content_source_url 为腾讯云推广链接、thumb_media_id 与封面上传一致；draft/batchget 草稿箱 total_count=1，仅本篇 12-30 草稿（此前 12-29 草稿已被业主在后台发布、不在草稿箱）；未调用 freepublish（账号无权限，WECHAT_DRAFT_ONLY），待业主后台点发布。 【2026-12-30 10:06（北京时间）按业主「可不可以更新一个版面 快元旦了 按照新年风格重新排一下」用 draft/update 原地改为元旦新年版式（media_id 不变、未新建、未发布、事实数据与来源及 8 张正文配图 mmbiz 链接均未动）：主色由蓝改为红金——开篇加「✦ 元 旦 特 辑 ✦」题头与红底金字元旦祝福卡（2026 年的倒数第二天 / 元旦快乐 / 拜早年），每节前加金色 ✦ ✦ ✦ 分隔线与「元旦特辑 · 热点 ①–④ / 说两句」金色圆角角标，小标题由蓝竖线改为红底(#c81e1e)金字(#fde68a)圆角标题块，正文改为暖深灰(#292524)16px/1.85 行距、关键数字红色加粗，图注由灰改为金棕色(#b45309)，结尾新增红底金字「元旦快乐 · 新年顺遂」祝福卡；标题与摘要不变；封面换为红金新年版（900x383，红渐变+金色同心圆「福」字+「2026 → 2027」+「✦ 元旦特辑 · AI 热点 ✦」+两行标题，新 thumb_media_id cqt2eXqR45eddw-bEStYihhwDUmOE9PkhqVR5DIiiezQSkwVEjgPxB8uGRssA4vg，原封面 cqt2eXqR45eddw-bEStYiqvwM8fZFBrKAKr52_NZ2TT3tYbTXt6m90c5PFuOq6yZ 保留记录）。 【回读核对 2026-12-30 10:06（北京时间）draft/get 同一 media_id：draft/update errcode 0；标题 27 字、摘要 116 字不变；存储内容 12178 字符（汉字 2299）、正文图 8 张全为 mmbiz 链接且 HTTP 200；无 style/class/pre/script/svg，敏感词与 AI 套话 0 命中；新年版式标记齐全（红底标题块/祝福卡 7 处、金色角标 5 个、✦ 分隔线 5 条、元旦快乐 2 处）；thumb_media_id 为新年版封面；content_source_url 仍为腾讯云推广链接；draft/batchget 草稿箱 total_count=1 仅本篇，未发布，待业主后台点发布。 【2026-12-30 10:11（北京时间）按业主「不需要突出元旦特辑，首图要简洁 文字太多了」用 draft/update 再次原地修订（media_id 不变、未新建、未发布、事实数据与来源及 8 张正文配图 mmbiz 链接均未动）：淡化元旦特辑——删掉开头「✦ 元 旦 特 辑 ✦」题头与红底祝福卡、删除「元旦特辑 · 热点 ①–④ / 说两句」全部角标、删除 5 条「✦ ✦ ✦」分隔线、删除结尾红底祝福卡，只保留低调红金配色（小标题改为红色竖线(#c81e1e)+红字(#b91c1c)无底色、正文暖深灰 16px/1.85、关键数字红色加粗、图注金棕色 #b45309）与文末一句居中红字「新年将至，祝各位元旦快乐、万事顺遂。」；封面重做为极简版（900x383，红渐变底+右上单个金色细圆与圆点+「inig ai」+金色短线+大字「AI 圈四件热事」+「2026.12.29」，去掉了 福 字、同心圆、「2026 → 2027」、「✦ 元旦特辑 · AI 热点 ✦」、副标题与两行长标题，新 thumb_media_id cqt2eXqR45eddw-bEStYing2MVfHs0qTUqRkEovW0PZhV9SvXfaRsk1ZmpJ25Bsl，上一版封面 cqt2eXqR45eddw-bEStYihhwDUmOE9PkhqVR5DIiiezQSkwVEjgPxB8uGRssA4vg 保留记录）；标题与摘要不变。 【回读核对 2026-12-30 10:11（北京时间）draft/get 同一 media_id：draft/update errcode 0；标题 27 字、摘要 116 字不变；存储内容 9722 字符（汉字 2189）、正文图 8 张全为 mmbiz 链接且 HTTP 200；无 style/class/pre/script/svg，敏感词与 AI 套话 0 命中；「元旦特辑」0 处、✦ 0 处、金色角标 0 个、红底块 0 处，红竖线红字小标题 5 个，文末「元旦快乐」1 处；thumb_media_id 为极简新版封面（33531 bytes）；content_source_url 仍为腾讯云推广链接；draft/batchget 草稿箱 total_count=1 仅本篇，未发布，待业主后台点发布。 【2026-12-30 10:15（北京时间）按业主「设计一个新年专属封面 应用于今天到 27/1/3 号」用 draft/update 再次原地更换封面（media_id 不变、未新建、未发布，标题摘要正文均未动）：换成可复用的「新年专属封面」模板 scripts/wechat-cover-newyear.mjs 生成的 12-30 版（900x383，红金渐变底、左上 inig ai、右上金色「新年」小印章+细金圆+稀疏 ✦、左侧金色短线+大字短标题「AI 圈四件热事」64px+日期「2026.12.30」，36002 bytes，新 thumb_media_id cqt2eXqR45eddw-bEStYijTxKKFF9E-hymJgWfVBvfLQYZbgCZlxPnAIHzYv_p32，上一版封面 cqt2eXqR45eddw-bEStYing2MVfHs0qTUqRkEovW0PZhV9SvXfaRsk1ZmpJ25Bsl 保留记录）。模板适用 2026-12-30 至 2027-01-03 的公众号文章：期间每天新文章都用同一模板，只换主标题与日期，生成命令 node scripts/wechat-cover-newyear.mjs --title \"<短标题≤8字>\" --date YYYY-MM-DD --out .wechat-drafts/wechat-cover-<date>-newyear.png，再走 material/add_material 上传作为 thumb_media_id。 【回读核对 2026-12-30 10:16（北京时间）draft/get 同一 media_id：draft/update errcode 0；标题 27 字、摘要 116 字不变；存储内容 9722 字符（汉字 2189）、正文图 8 张全为 mmbiz 链接且 HTTP 200；无 style/class/pre/script/svg，敏感词与 AI 套话 0 命中；thumb_media_id 为新年专属封面模板首用版（cqt2eXqR45eddw-bEStYijTxKKFF9E-hymJgWfVBvfLQYZbgCZlxPnAIHzYv_p32，36002 bytes）；draft/batchget 草稿箱 total_count=1 仅本篇，未发布，待业主后台点发布。 备注：10:14 左右本机到 api.weixin.qq.com 默认出口 IP 变为 111.203.192.198，stable_token 返回 40164（not in whitelist），重试无效；改用 curl --resolve 指定微信接入 IP 101.91.34.103 后出口回到白名单线路，token/上传/draft/update 均正常。若后续再次 40164，可把 111.203.192.198 加进公众号 IP 白名单，或继续用 --resolve 指定接入 IP。 【2026-12-30 10:17（北京时间）按业主「logo 不要改呀」用 draft/update 原地更换封面（media_id 不变、未新建、未发布，标题摘要正文均未动）：scripts/wechat-cover-newyear.mjs 模板左上品牌 logo 恢复为与日常封面完全一致的「inig ai」（白字 + 蓝色 ai #3b82f6，26px，x48/y44），不再用金色改写 ai；其余版式不变。重新生成 12-30 封面并上传（36002 bytes 左右，新 thumb_media_id cqt2eXqR45eddw-bEStYihsuavtnGhSOeLef9EDGd3LVGTgiZ9i6kzGlFwIk-8OC，上一版 cqt2eXqR45eddw-bEStYijTxKKFF9E-hymJgWfVBvfLQYZbgCZlxPnAIHzYv_p32 保留记录）。 【回读核对 2026-12-30 10:18（北京时间）draft/get 同一 media_id：draft/update errcode 0；thumb_media_id 为恢复原 logo 后的模板首图 cqt2eXqR45eddw-bEStYihsuavtnGhSOeLef9EDGd3LVGTgiZ9i6kzGlFwIk-8OC（36204 bytes）；标题 27 字、摘要 116 字、存储内容 9722 字符、8 张图 mmbiz 且 HTTP 200 均未变；草稿箱 total_count=1 仅本篇，未发布。 【2026-12-30 10:23（北京时间）按业主「logo 不要改呀 可以找 @生图助手 生成一张」改用 @生图助手 生成的横版红金底图重做 12-30 封面并用 draft/update 原地更换（media_id 不变、未新建、未发布，标题摘要正文均未动）：底图由生图助手文生图（doubao-seedream-5.0-pro，2048×872，不含文字/logo/水印；左侧约 60% 深红渐变留白，右侧金色同心圆弧、柔光光晕与少量金色光斑粒子，右下淡金流光），已存入仓库 scripts/assets/wechat-cover-newyear-base.jpg；模板 scripts/wechat-cover-newyear.mjs 新增 --base 底图模式（按 900×383 居中裁切后只叠加原品牌 logo「inig ai」白字 + 蓝色 ai #3b82f6、金色短线、短标题「AI 圈四件热事」64px 与日期「2026.12.30」；底图自带装饰，故不再叠加印章/圆环/✦），原渐变底模式保留作无底图时的备选。新封面 266609 bytes，新 thumb_media_id cqt2eXqR45eddw-bEStYivlu9gEcV_7OQfcFlsnO_LNldigr7dcH6v07rdRM4QAs，上一版封面 cqt2eXqR45eddw-bEStYihsuavtnGhSOeLef9EDGd3LVGTgiZ9i6kzGlFwIk-8OC 保留记录。 【回读核对 2026-12-30 10:23（北京时间）draft/get 同一 media_id：draft/update errcode 0；thumb_media_id 为新底图封面且与上传一致；标题 27 字、摘要 116 字、content_source_url 腾讯云推广链接不变；存储内容 9746 字符（微信回写把 8 个 img 自闭合标签规范为「 />」，较 9722 字符 +24，正文文字、顺序与图片均未变，汉字 2189）；8 张图全为 mmbiz 链接且 HTTP 200；无 style/class/pre/script/svg；红竖线红字小标题 5 个、元旦快乐 1 处、元旦特辑 0 处；草稿箱 total_count=1 仅本篇，未发布，待业主后台点发布。 【2026-12-30 10:24（北京时间）按业主「logo 不对啊 要采用之前的 png」用 draft/update 原地再次换封面（media_id 不变、未新建、未发布，标题摘要正文均未动，contentUnchanged=true，存储内容仍 9746 字符）：scripts/wechat-cover-newyear.mjs 左上品牌标识改为直接嵌入官方原图 public/brand/inig-logo-dark.png（与日常封面 publish-to-wechat.js 同一张 PNG，同位置同高度 x=52/y=24/h=42，宽 86，原样不改色、不用字体拼写，去掉上版字体版「inig ai」）；其余不变（AI 红金底图 + 金色短线 + 短标题「AI 圈四件热事」64px + 日期「2026.12.30」）。新封面 268038 bytes，新 thumb_media_id cqt2eXqR45eddw-bEStYiqAdsOn-HZ0ngc9OYmkE9J-pl721Xgg17fLjfASZvarJ，上一版封面 cqt2eXqR45eddw-bEStYivlu9gEcV_7OQfcFlsnO_LNldigr7dcH6v07rdRM4QAs 保留记录。 【回读核对 2026-12-30 10:24（北京时间）draft/get 同一 media_id：draft/update errcode 0；thumb_media_id 为新封面且与上传一致；标题 27 字、摘要 116 字、content_source_url 腾讯云推广链接不变；存储内容 9746 字符（与更新前一致，汉字 2189）；8 张图全为 mmbiz 链接且 HTTP 200；无 style/class/pre/script/svg；红竖线红字小标题 5 个、元旦快乐 1 处、元旦特辑 0 处；草稿箱 total_count=1 仅本篇，未发布，待业主后台点发布。 【2026-12-30 10:44（北京时间）按业主「换内容和标题」（经 @inig-super 转交）用 draft/update 原地整篇换稿（同一 media_id 不变、未新建、未发布，草稿箱仍只有这一篇；旧草稿源文件与图片全部保留在 .wechat-drafts/，新文件另起名）：旧标题「支付宝首页左滑，阿宝变灵光了：昨天 AI 圈这四件热事」→ 新标题「明年换车最高补 2 万，六类家电和手机不在国补清单里了」（27 字）；摘要换为新 112 字：「12 月 29 日，发改委、财政部公布 2027 年以旧换新政策：报废旧车换新能源乘用车最高补 2 万元，置换最高 1.5 万元，新购也有补贴；六类家电和手机等四类数码不在全国清单里，改补燃气安全、卫浴适老和扫地擦窗机器人。」；选题改为 2027 年「两新」/消费品以旧换新政策（贴近普通人：换车、家电、居家安全改造），来源为国家发改委、财政部 2026-12-29 通知（发改环资〔2026〕1897 号）及附件、发改委答记者问、新华社/中国政府网、央视网、发改委专家解读之三，并与 2026 年通知（发改环资〔2025〕1745 号）逐项对比；所有数字逐条核对官方原文，文中示例（15 万元车价按比例试算）已注明为示例非官方数据；来源链接见 sources 字段。版式沿用 12-30 淡雅红金版式：红竖线红字小标题 5 个、无「元旦特辑」角标与 ✦ 装饰、关键数字红色加粗、图注金棕色、文末保留一句「新年将至，祝各位元旦快乐、万事顺遂。」+ 出处说明 + 推广图。正文 8 张图全部新做并重新走 material/add_material（映射见 .wechat-drafts/2026-12-30-guobu-images.json）：动图×1（480×270，4 帧，2027 年只补这 3 类 + 换新能源车三档 + 家里能补 + 北方煤改气壁挂炉）、自制信息图×2（换新能源车三档补贴 720×500、家里能补品类对比 720×656）、截图×4（发改委通知页、补助标准附件 PDF、中国政府网/新华社、央视网，均 2026-12-29）、腾讯云推广图×1（900×460）。封面用新年专属封面模板（--base 模式 + 官方 logo PNG public/brand/inig-logo-dark.png）重做：短标题「国补清单变了」（6 字，64px）、日期 2026.12.30，900×383，267632 bytes，新 thumb_media_id cqt2eXqR45eddw-bEStYiolPytEb1wvMIbgBrVzMrenMFjps-ws52cVERmqeCADw，上一版封面 cqt2eXqR45eddw-bEStYiqAdsOn-HZ0ngc9OYmkE9J-pl721Xgg17fLjfASZvarJ 保留记录。旧稿 slug 2026-12-30-ai-hot-news-dec29、旧源文件 .wechat-drafts/2026-12-30-ai-hot-news-dec29.mdx 及旧图 8 张均保留未删。 【回读核对 2026-12-30 10:44（北京时间）draft/get 同一 media_id：draft/update errcode 0；news_item 1 篇；标题 27 字、摘要 112 字与发送一致；author「inig 博客」、content_source_url 腾讯云推广链接、need_open_comment/only_fans_can_comment 均保持 0；thumb_media_id 为新封面且与上传一致；存储内容 9320 字符（汉字 2308），微信回写把 8 张 img 的 src 规范为 data-src（https + /640 尺寸，原 /0）并把 alt 前置，纯文本逐字一致（3063 字符相同），正文顺序与图片未变；8 张图全为 mmbiz 链接且逐张 HTTP 200；无 style/class/pre/script/svg 标签；红竖线红字小标题 5 个、「元旦快乐」1 处、「元旦特辑」0 处、✦ 0 处；draft/count total_count=1 仅本篇；未调用 freepublish（账号无权限，WECHAT_DRAFT_ONLY），待业主在公众号后台点「发布」。备注：本次出网经 curl --resolve 指定微信接入 IP 101.91.34.103，避免 40164。",
+    "prev_thumb_media_id": "cqt2eXqR45eddw-bEStYiqAdsOn-HZ0ngc9OYmkE9J-pl721Xgg17fLjfASZvarJ",
     "cover_template": {
       "name": "新年专属封面（2026-12-30 至 2027-01-03）",
       "file": "scripts/wechat-cover-newyear.mjs",
@@ -336,8 +330,8 @@
       "applies_to": "2026-12-30 至 2027-01-03 期间每天新建的公众号文章封面（每天换主标题与日期，其余不变）",
       "first_used": {
         "date": "2026-12-30",
-        "title": "AI 圈四件热事",
-        "thumb_media_id": "cqt2eXqR45eddw-bEStYiqAdsOn-HZ0ngc9OYmkE9J-pl721Xgg17fLjfASZvarJ"
+        "title": "国补清单变了",
+        "thumb_media_id": "cqt2eXqR45eddw-bEStYiolPytEb1wvMIbgBrVzMrenMFjps-ws52cVERmqeCADw"
       },
       "logo_rule": "封面左上 logo 必须原样嵌入官方 PNG public/brand/inig-logo-dark.png（与日常封面同一张图、同位置 x=52/y=24/h=42、宽度 86）；不得用字体拼写、不得改色、不得改写为金色",
       "base_image": "scripts/assets/wechat-cover-newyear-base.jpg（@生图助手 文生图 2048×872，不含文字/logo/水印，适用 2026-12-30 至 2027-01-03；换期时可让 @生图助手 重新生成，或在生成脚本时带 --base 指定新底图）"
