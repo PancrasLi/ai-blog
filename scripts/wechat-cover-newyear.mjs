@@ -4,7 +4,7 @@
  * 适用日期：2026-12-30 至 2027-01-03 的公众号文章；期间每天新文章都用这一套，
  * 只需换主标题与日期（每天生成一张，上传 material 后作为 thumb_media_id）。
  *
- * 设计：红金渐变底 + 左上「inig ai」+ 右上金色「新年」小印章与稀疏金色 ✦、
+ * 设计：红金渐变底 + 左上品牌 logo「inig ai」（白字 + 蓝色 ai，与日常封面完全一致，不改色）+ 右上金色「新年」小印章与稀疏金色 ✦、
  *       右侧一个细金圆；左侧金色短线 + 大号短标题（约 ≤8 字）+ 小日期。
  *       文字少、留白干净，无「元旦特辑」类花字，无「福」字和大段文案。
  *
@@ -64,7 +64,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
 <text x="770" y="338" font-family="${FONT}" font-size="10" fill="#fcd34d" opacity="0.4">✦</text>
 <rect x="764" y="34" width="92" height="34" rx="17" fill="none" stroke="#fcd34d" stroke-opacity="0.7" stroke-width="1.5"/>
 <text x="810" y="57" text-anchor="middle" font-family="${FONT}" font-size="16" fill="#fcd34d" letter-spacing="2">新年</text>
-<text x="48" y="52" font-family="${FONT}" font-size="24" font-weight="700" fill="#ffffff">inig <tspan fill="#fcd34d">ai</tspan></text>
+<text x="48" y="44" font-family="${FONT}" font-size="26" font-weight="700" fill="#ffffff">inig <tspan fill="#3b82f6">ai</tspan></text>
 <rect x="48" y="176" width="44" height="5" rx="2.5" fill="#fcd34d"/>
 <text x="48" y="${176 + 22 + size}" font-family="${FONT}" font-size="${size}" font-weight="700" fill="#fff7d6">${esc(title)}</text>
 <text x="48" y="${176 + 22 + size + 48}" font-family="${FONT}" font-size="20" fill="#fecaca" letter-spacing="3">${dateText}</text>
