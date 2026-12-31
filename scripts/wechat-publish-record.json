@@ -338,16 +338,68 @@
     }
   },
   {
-    "slug": "2026-12-30-ai-code-review-in-practice",
-    "article": "2026-12-30-ai-code-review-in-practice.mdx",
-    "title": "让 AI 参与 Code Review：能查什么、怎么少误报、五步落地",
-    "url": "https://blog.inig.ai/posts/2026-12-30-ai-code-review-in-practice",
+    "slug": "2026-12-31-kuanian-hanchao",
+    "article": "2026-12-31-kuanian-hanchao.mdx",
+    "title": "跨年寒潮局地降温超 18℃，元旦出行 7800 万人次，高速不免费",
+    "url": "https://blog.inig.ai/posts/2026-12-31-kuanian-hanchao",
     "status": "draft_only",
-    "updated_at": "2026-12-31T02:04:32.227Z",
+    "updated_at": "2026-12-31T02:38:21.000Z",
     "media_id": "cqt2eXqR45eddw-bEStYirLkL11f7BpJy7dCtg_KdGWbwlMmxf_LEu9abVij5sxo",
-    "thumb_media_id": "cqt2eXqR45eddw-bEStYitz6rGK03f4naIaDbc6uFjaj_io6ebZAWSN4E5RCw3Qd",
+    "thumb_media_id": "cqt2eXqR45eddw-bEStYio7Gbk1oCc00uuE57RTy1oxvtiCfEcCpjH-MAiJ228GL",
     "content_source_url": "https://curl.qcloud.com/GY8iVWat",
     "created_at": "2026-12-31T02:04:32.227Z",
-    "note": "2026-12-31 10:04（北京时间）按业主「更新公众号」（经 @inig-super 转交）用 draft/add 新建 12-31 草稿（操作前 draft/count total_count=0，未覆盖其他草稿、未发布）：同步博客最新文章《AI 代码审查实战：让模型参与 Code Review 的分工、流程与边界》（2026-12-30 19:00 发布，fc0c38c），改写为公众号口吻并加五步落地与常见问题。标题改为「让 AI 参与 Code Review：能查什么、怎么少误报、五步落地」（35 字）；摘要 105 字：「很多团队用 AI 审代码，要么被几十条泛泛建议淹没，要么漏掉真风险。AI 适合查一致性、常见缺陷、安全模式和测试缺口，架构取舍和业务判断还得靠人。上下文怎么给、指令怎么写、误报怎么压、五步怎么落地，这篇讲清楚。」；「阅读原文」content_source_url 为腾讯云推广链接。正文 5 张图全部新做并走 material/add_material（映射见 .wechat-drafts/2026-12-31-ai-code-review-images.json）：自制信息图×3（AI 与人工分工 720×540、减少误报 4 个做法 720×470、五步落地 720×520）、自制动图×1（5 类上下文 480×270/5 帧×1s/5s）、腾讯云推广图 900×460。封面用新年专属封面模板（--base 模式 + 官方 logo PNG public/brand/inig-logo-dark.png）：短标题「AI 代码审查」（7 字，64px）、日期 2026.12.31，900×383，267129 bytes，thumb_media_id=cqt2eXqR45eddw-bEStYitz6rGK03f4naIaDbc6uFjaj_io6ebZAWSN4E5RCw3Qd。版式沿用淡雅红金：红竖线红字小标题 7 个、正文 16px/1.85 暖深灰、关键点红色加粗、图注金棕色 + 出处说明 + 推广图。 【回读核对 2026-12-31 10:04（北京时间）draft/get 同一 media_id】：news_item 1 篇；标题 35 字、摘要 105 字与发送一致；author「inig 博客」、content_source_url 腾讯云推广链接、need_open_comment/only_fans_can_comment 均 0；thumb_media_id 与上传封面一致；存储内容 11760 字符（汉字 2597），纯文本与发送稿逐字一致（去标签后 2859 字符相同），5 张图全为 mmbiz 链接且逐张 HTTP 200；无 style/class/pre/script/svg 标签；红竖线红字小标题 7 个；draft/count total_count=1 仅本篇；未调用 freepublish（账号无权限，WECHAT_DRAFT_ONLY），待业主在公众号后台点「发布」。备注：本机直连 api.weixin.qq.com 出口 IP 111.203.192.198 不在白名单（40164），本次出网经 curl --resolve 指定微信接入 IP 101.91.34.103，token/上传/draft/add/回读均正常。"
+    "note": "2026-12-31 10:04（北京时间）按业主「更新公众号」（经 @inig-super 转交）用 draft/add 新建 12-31 草稿（操作前 draft/count total_count=0，未覆盖其他草稿、未发布）：同步博客最新文章《AI 代码审查实战：让模型参与 Code Review 的分工、流程与边界》（2026-12-30 19:00 发布，fc0c38c），改写为公众号口吻并加五步落地与常见问题。标题改为「让 AI 参与 Code Review：能查什么、怎么少误报、五步落地」（35 字）；摘要 105 字：「很多团队用 AI 审代码，要么被几十条泛泛建议淹没，要么漏掉真风险。AI 适合查一致性、常见缺陷、安全模式和测试缺口，架构取舍和业务判断还得靠人。上下文怎么给、指令怎么写、误报怎么压、五步怎么落地，这篇讲清楚。」；「阅读原文」content_source_url 为腾讯云推广链接。正文 5 张图全部新做并走 material/add_material（映射见 .wechat-drafts/2026-12-31-ai-code-review-images.json）：自制信息图×3（AI 与人工分工 720×540、减少误报 4 个做法 720×470、五步落地 720×520）、自制动图×1（5 类上下文 480×270/5 帧×1s/5s）、腾讯云推广图 900×460。封面用新年专属封面模板（--base 模式 + 官方 logo PNG public/brand/inig-logo-dark.png）：短标题「AI 代码审查」（7 字，64px）、日期 2026.12.31，900×383，267129 bytes，thumb_media_id=cqt2eXqR45eddw-bEStYitz6rGK03f4naIaDbc6uFjaj_io6ebZAWSN4E5RCw3Qd。版式沿用淡雅红金：红竖线红字小标题 7 个、正文 16px/1.85 暖深灰、关键点红色加粗、图注金棕色 + 出处说明 + 推广图。 【回读核对 2026-12-31 10:04（北京时间）draft/get 同一 media_id】：news_item 1 篇；标题 35 字、摘要 105 字与发送一致；author「inig 博客」、content_source_url 腾讯云推广链接、need_open_comment/only_fans_can_comment 均 0；thumb_media_id 与上传封面一致；存储内容 11760 字符（汉字 2597），纯文本与发送稿逐字一致（去标签后 2859 字符相同），5 张图全为 mmbiz 链接且逐张 HTTP 200；无 style/class/pre/script/svg 标签；红竖线红字小标题 7 个；draft/count total_count=1 仅本篇；未调用 freepublish（账号无权限，WECHAT_DRAFT_ONLY），待业主在公众号后台点「发布」。备注：本机直连 api.weixin.qq.com 出口 IP 111.203.192.198 不在白名单（40164），本次出网经 curl --resolve 指定微信接入 IP 101.91.34.103，token/上传/draft/add/回读均正常。 【2026-12-31 10:38（北京时间）按业主「公众号还是更新热点 不要写这么专业的知识了」（经 @inig-super 转交）用 draft/update 原地整篇换稿（同一 media_id 不变、未新建第二篇、未发布；操作前 draft/count total_count=1、草稿箱仅此篇 Code Review 稿）：旧标题「让 AI 参与 Code Review：能查什么、怎么少误报、五步落地」（35 字）→ 新标题「跨年寒潮局地降温超 18℃，元旦出行 7800 万人次，高速不免费」（33 字）；摘要换为新 104 字：「12 月 31 日，中央气象台把寒潮预警升级为黄色，中东部大部降温 6～8℃，东北局地超 18℃；铁路元旦假期运输今天启动，5 天预计发送旅客 7800 万人次；公安部交管局发布四类出行风险，元旦高速不免费。」；选题改为 12-31 当天的大众热点「跨年寒潮 + 元旦假期出行」（民生/出行，贴近普通人），不再写技术干货；事实来源：中央气象台 12-31 10 时寒潮黄色预警、06 时大风蓝色预警、每日天气提示，中国天气网 12-30《2027 元旦天气地图》《中国气象局启动重大气象灾害寒潮大风四级应急响应》，国铁集团消息（转引自中新网 12-31 10:11），公安部交管局元旦交通安全预警（转引自中新网 12-30 11:26），国务院办公厅 2027 年部分节假日安排通知，现行重大节假日免收小型客车通行费政策，2027 年度个税专项附加扣除确认 12 月 31 日截止；所有数字逐条核对原文，来源与日期写入文中、图注与出处说明，链接见 sources 字段。版式沿用 12-31 淡雅红金版式：红竖线红字小标题 6 个、正文 16px/1.85 暖深灰、关键数字红色加粗、图注金棕色、出处说明 + 腾讯云推广图，「阅读原文」为腾讯云推广链接。正文 8 张图全部新做并重新走 material/add_material（映射见 .wechat-drafts/2026-12-31-kuanian-images.json）：自制动图×1（480×270，4 帧×1.25s，寒潮+出行三个重点/寒潮降温三档/铁路/自驾四类风险+高速不免费）、自制信息图×2（跨年寒潮哪里降得最猛 720×620、元旦出门前清单 720×600）、截图×4（中央气象台寒潮预警页、中国天气网元旦天气地图、中新网铁路运输稿、中新网公安部交管局预警稿，均 1280×800 实拍页面）、腾讯云推广图×1（900×460，148795 bytes）。封面用新年专属封面模板（--base 模式 + 官方 logo PNG public/brand/inig-logo-dark.png）重做：短标题「跨年寒潮」（4 字，64px）、日期 2026.12.31，900×383，267252 bytes，新 thumb_media_id cqt2eXqR45eddw-bEStYio7Gbk1oCc00uuE57RTy1oxvtiCfEcCpjH-MAiJ228GL，上一版封面 cqt2eXqR45eddw-bEStYitz6rGK03f4naIaDbc6uFjaj_io6ebZAWSN4E5RCw3Qd 保留记录（见 prev_thumb_media_id）。新稿本地图引用版本另存为 .wechat-drafts/2026-12-31-kuanian-hanchao.local.mdx，旧 Code Review 稿 .wechat-drafts/2026-12-30-ai-code-review-in-practice.mdx、.wechat-drafts/2026-12-31-ai-code-review-images.json、wechat-cover-2026-12-31-ai-code-review.png 及旧图 5 张均保留未删；博客站内没有这篇热点文章（noSourceUrl: true），仅公众号草稿。 【回读核对 2026-12-31 10:38（北京时间）draft/get 同一 media_id：draft/update errcode 0；news_item 1 篇；标题 33 字、摘要 104 字与发送一致；author「inig 博客」、content_source_url 腾讯云推广链接、need_open_comment/only_fans_can_comment 均保持 0；thumb_media_id 为新封面且与上传一致；存储内容 10916 字符（汉字 3320），纯文本与发送稿逐字一致（去标签后 3865 字符相同），8 张图全为 mmbiz 链接且逐张 HTTP 200；无 style/class/pre/script/svg 标签；红竖线红字小标题 6 个；正文已无 Code Review 旧稿任何文字与旧图；draft/count total_count=1 仅本篇，draft/batchget 仅本篇且标题已更新、update_time=1798684701（2026-12-31T02:38:21Z）；未调用 freepublish（账号无权限，WECHAT_DRAFT_ONLY），待业主在公众号后台点「发布」。备注：本机直连出口 IP 111.203.192.198 不在白名单（40164），本次出网经 curl --resolve 指定微信接入 IP 101.91.34.103，token/上传/draft/update/回读均正常。",
+    "prev_thumb_media_id": "cqt2eXqR45eddw-bEStYitz6rGK03f4naIaDbc6uFjaj_io6ebZAWSN4E5RCw3Qd",
+    "hot_topic": "12-31 当天的大众热点：跨年寒潮 + 元旦假期出行（降温、雨雪、铁路、高速、居家取暖）。①中央气象台 2026-12-31 10 时发布寒潮黄色预警：12 月 31 日 14 时至 2027 年 1 月 2 日 20 时，中东部大部降温 6～8℃，山西、东北地区、黄淮东部、江淮、江南东部、福建等地部分地区降 8～12℃，黑龙江中部和南部、吉林东部等地部分地区降 12～16℃、局地 16℃ 以上；1 月 2 日早晨最低气温 0℃ 线南压至贵州中部、湖南北部至福建北部一带。同日 06 时继续发布大风蓝色预警（陆上 5～7 级、阵风 8～9 级；海上 7～8 级、阵风 9～10 级，台湾海峡部分海域 9 级、阵风 10～11 级）。每日天气提示：今晨内蒙古中东部、青藏高原等地降 6～10℃、局地 12～18℃，黑龙江中西部、吉林东部、辽宁东部等地部分地区降 12～14℃、局地 18℃ 以上；江淮、江南中东部、西南地区东南部等地部分地区降 8～10℃、局地 12℃ 以上；1 月 3 日早晨 0℃ 线南压到贵州南部至江南中部。②中国气象局 2026-12-30 9 时启动重大气象灾害（寒潮、大风）四级应急响应；中国天气网 2026-12-30《2027 元旦天气地图：全国大部以晴为主 跨年寒潮来袭》。③国铁集团：铁路元旦假期运输 2026-12-31 启动，至 2027-01-04 共 5 天，预计发送旅客 7800 万人次、日均 1560 万人次，1 月 1 日为客流最高峰、预计 1850 万人次；日均安排旅客列车超 1.3 万列，加开 518 列；夕发朝至动卧、「爱宠行」高铁宠物托运（180 站 435 列）、「轻装行」（300 站）、「雪具便利行」（56 站 48 列）。④公安部交通管理局 2026-12-30 发布元旦交通安全预警：旅游探亲增多，点名四类风险（旅游客运安全风险中引用多家在线旅游平台数据：2027 年元旦假期旅游关键词搜索热度月环比增长 284%）；近 3 年元旦假期较大事故均涉及货车。⑤国务院办公厅《关于 2027 年部分节假日安排的通知》（国办发明电〔2026〕10 号，2026-11-05）：元旦 1 月 1 日（周五）至 3 日（周日）放假共 3 天。⑥元旦高速不免费：现行《重大节假日免收小型客车通行费实施方案》免费仅覆盖春节、清明、劳动节、国庆节 4 个法定节假日及连休日（7 座及以下小型客车）。⑦2027 年度个税专项附加扣除信息确认 12 月 31 日截止（个人所得税 App）。所有数字逐条核对官方或权威媒体原文，来源与日期在文中、图注和出处说明中注明；来源链接见 sources 字段。",
+    "sources": [
+      {
+        "name": "中央气象台",
+        "title": "寒潮预警（2026-12-31 10 时发布寒潮黄色预警）",
+        "date": "2026-12-31 10:00",
+        "url": "https://www.nmc.cn/publish/country/warning/cold.html"
+      },
+      {
+        "name": "中央气象台",
+        "title": "大风预警（2026-12-31 06 时继续发布大风蓝色预警）",
+        "date": "2026-12-31 06:00",
+        "url": "https://www.nmc.cn/publish/country/warning/wind.html"
+      },
+      {
+        "name": "中央气象台",
+        "title": "每日天气提示",
+        "date": "2026-12-31",
+        "url": "https://www.nmc.cn/publish/weatherperday/index.htm"
+      },
+      {
+        "name": "中国天气网",
+        "title": "2027元旦天气地图：全国大部以晴为主 跨年寒潮来袭",
+        "date": "2026-12-30 10:35",
+        "url": "https://news.weather.com.cn/2026/12/4914551.shtml"
+      },
+      {
+        "name": "中国天气网",
+        "title": "中国气象局启动重大气象灾害寒潮大风四级应急响应",
+        "date": "2026-12-30 10:01",
+        "url": "https://news.weather.com.cn/2026/12/4915122.shtml"
+      },
+      {
+        "name": "中国新闻网",
+        "title": "铁路元旦假期运输今日启动，预计发送旅客7800万人次",
+        "date": "2026-12-31 10:11",
+        "url": "https://www.chinanews.com.cn/gn/2026/12-31/10757724.shtml"
+      },
+      {
+        "name": "中国新闻网",
+        "title": "假期旅游探亲增多 公安部交通管理局发布元旦交通安全预警",
+        "date": "2026-12-30 11:26",
+        "url": "https://www.chinanews.com.cn/sh/2026/12-30/10757111.shtml"
+      },
+      {
+        "name": "中国政府网",
+        "title": "国务院办公厅关于2027年部分节假日安排的通知（国办发明电〔2026〕10号）",
+        "date": "2026-11-05",
+        "url": "https://www.gov.cn/zhengce/zhengceku/202611/content_7085102.htm"
+      }
+    ]
   }
 ]
