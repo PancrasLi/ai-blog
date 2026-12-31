@@ -336,5 +336,18 @@
       "logo_rule": "封面左上 logo 必须原样嵌入官方 PNG public/brand/inig-logo-dark.png（与日常封面同一张图、同位置 x=52/y=24/h=42、宽度 86）；不得用字体拼写、不得改色、不得改写为金色",
       "base_image": "scripts/assets/wechat-cover-newyear-base.jpg（@生图助手 文生图 2048×872，不含文字/logo/水印，适用 2026-12-30 至 2027-01-03；换期时可让 @生图助手 重新生成，或在生成脚本时带 --base 指定新底图）"
     }
+  },
+  {
+    "slug": "2026-12-30-ai-code-review-in-practice",
+    "article": "2026-12-30-ai-code-review-in-practice.mdx",
+    "title": "让 AI 参与 Code Review：能查什么、怎么少误报、五步落地",
+    "url": "https://blog.inig.ai/posts/2026-12-30-ai-code-review-in-practice",
+    "status": "draft_only",
+    "updated_at": "2026-12-31T02:04:32.227Z",
+    "media_id": "cqt2eXqR45eddw-bEStYirLkL11f7BpJy7dCtg_KdGWbwlMmxf_LEu9abVij5sxo",
+    "thumb_media_id": "cqt2eXqR45eddw-bEStYitz6rGK03f4naIaDbc6uFjaj_io6ebZAWSN4E5RCw3Qd",
+    "content_source_url": "https://curl.qcloud.com/GY8iVWat",
+    "created_at": "2026-12-31T02:04:32.227Z",
+    "note": "2026-12-31 10:04（北京时间）按业主「更新公众号」（经 @inig-super 转交）用 draft/add 新建 12-31 草稿（操作前 draft/count total_count=0，未覆盖其他草稿、未发布）：同步博客最新文章《AI 代码审查实战：让模型参与 Code Review 的分工、流程与边界》（2026-12-30 19:00 发布，fc0c38c），改写为公众号口吻并加五步落地与常见问题。标题改为「让 AI 参与 Code Review：能查什么、怎么少误报、五步落地」（35 字）；摘要 105 字：「很多团队用 AI 审代码，要么被几十条泛泛建议淹没，要么漏掉真风险。AI 适合查一致性、常见缺陷、安全模式和测试缺口，架构取舍和业务判断还得靠人。上下文怎么给、指令怎么写、误报怎么压、五步怎么落地，这篇讲清楚。」；「阅读原文」content_source_url 为腾讯云推广链接。正文 5 张图全部新做并走 material/add_material（映射见 .wechat-drafts/2026-12-31-ai-code-review-images.json）：自制信息图×3（AI 与人工分工 720×540、减少误报 4 个做法 720×470、五步落地 720×520）、自制动图×1（5 类上下文 480×270/5 帧×1s/5s）、腾讯云推广图 900×460。封面用新年专属封面模板（--base 模式 + 官方 logo PNG public/brand/inig-logo-dark.png）：短标题「AI 代码审查」（7 字，64px）、日期 2026.12.31，900×383，267129 bytes，thumb_media_id=cqt2eXqR45eddw-bEStYitz6rGK03f4naIaDbc6uFjaj_io6ebZAWSN4E5RCw3Qd。版式沿用淡雅红金：红竖线红字小标题 7 个、正文 16px/1.85 暖深灰、关键点红色加粗、图注金棕色 + 出处说明 + 推广图。 【回读核对 2026-12-31 10:04（北京时间）draft/get 同一 media_id】：news_item 1 篇；标题 35 字、摘要 105 字与发送一致；author「inig 博客」、content_source_url 腾讯云推广链接、need_open_comment/only_fans_can_comment 均 0；thumb_media_id 与上传封面一致；存储内容 11760 字符（汉字 2597），纯文本与发送稿逐字一致（去标签后 2859 字符相同），5 张图全为 mmbiz 链接且逐张 HTTP 200；无 style/class/pre/script/svg 标签；红竖线红字小标题 7 个；draft/count total_count=1 仅本篇；未调用 freepublish（账号无权限，WECHAT_DRAFT_ONLY），待业主在公众号后台点「发布」。备注：本机直连 api.weixin.qq.com 出口 IP 111.203.192.198 不在白名单（40164），本次出网经 curl --resolve 指定微信接入 IP 101.91.34.103，token/上传/draft/add/回读均正常。"
   }
 ]
