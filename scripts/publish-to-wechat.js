@@ -397,7 +397,10 @@ async function inspectImage(src, articleFile) {
     info.needsConvert = true;
     return info;
   }
-  if (!['jpeg', 'png'].includes(info.format)) {
+  if (info.format === 'gif' && info.bytes < LIMITS.uploadImgBytes) {
+    // 动图（GIF）保持原样，发布时走 material/add_material 上传以保留动画
+    info.note = 'GIF 动图：走 material/add_material 上传';
+  } else if (!['jpeg', 'png'].includes(info.format)) {
     info.needsConvert = true;
     info.reason = `格式 ${info.format} 不是 jpg/png`;
   } else if (info.bytes >= LIMITS.uploadImgBytes) {
@@ -421,6 +424,9 @@ async function prepareImageBuffer(src, articleFile) {
     buf = fs.readFileSync(resolved.value);
   }
   const meta = await sharp(buf).metadata();
+  if (meta.format === 'gif' && buf.length < LIMITS.uploadImgBytes) {
+    return { buffer: buf, filename: path.basename(resolved.value || 'image'), mime: 'image/gif' };
+  }
   const okFormat = ['jpeg', 'png'].includes(meta.format);
   if (okFormat && buf.length < LIMITS.uploadImgBytes) {
     return { buffer: buf, filename: path.basename(resolved.value || 'image'), mime: meta.format === 'png' ? 'image/png' : 'image/jpeg' };
@@ -666,6 +672,15 @@ async function uploadCoverMaterial(token, buffer, filename, mime) {
   const json = await wxJson(`${API}/material/add_material?access_token=${token}&type=image`, { method: 'POST', body: form }, 'material/add_material');
   if (!json.media_id) throw new Error('material/add_material 未返回 media_id');
   return json.media_id;
+}
+
+// 正文 GIF 动图：走永久素材上传，保留动画，返回可用于正文的 url
+async function uploadBodyGifMaterial(token, buffer, filename, mime) {
+  const form = new FormData();
+  form.append('media', new Blob([buffer], { type: mime }), filename);
+  const json = await wxJson(`${API}/material/add_material?access_token=${token}&type=image`, { method: 'POST', body: form }, 'material/add_material');
+  if (!json.url) throw new Error('material/add_material 未返回 url');
+  return json.url;
 }
 
 async function addDraft(token, article) {
@@ -931,7 +946,10 @@ async function main() {
         const im = preview.imageChecks[i];
         console.log(`🖼️  上传正文图片 ${i + 1}/${preview.imageChecks.length}: ${im.src}`);
         const prepared = await prepareImageBuffer(im.src, article.file);
-        const url = await uploadBodyImage(token, prepared.buffer, prepared.filename, prepared.mime);
+        const url =
+          prepared.mime === 'image/gif'
+            ? await uploadBodyGifMaterial(token, prepared.buffer, prepared.filename, prepared.mime)
+            : await uploadBodyImage(token, prepared.buffer, prepared.filename, prepared.mime);
         html = html.replaceAll(im.token, url);
       }
       return html;
