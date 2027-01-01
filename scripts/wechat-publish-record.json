@@ -509,9 +509,9 @@
     "title": "84岁老太认定AI男星爱上自己，独自离家去寻人！医生：这是钟情妄想，不是老糊涂",
     "url": "https://blog.inig.ai/posts/2027-01-01-ai-nanxing-zhongqing-wangxiang",
     "status": "draft_only",
-    "updated_at": "2027-01-01T10:41:15.030Z",
+    "updated_at": "2027-01-01T10:46:21.200Z",
     "media_id": "cqt2eXqR45eddw-bEStYimXUZw05t0hkvzB5tRxYo_-ejVgxxw6wCnUAGVauIDy9",
-    "thumb_media_id": "cqt2eXqR45eddw-bEStYiqxYW1xBANjCC7Cd9rgi3f42pJ07wpK7r5ukh7OXvBZ0",
+    "thumb_media_id": "cqt2eXqR45eddw-bEStYinIgjeyVoy22ND5IIXE-Rnt-ngiS8k61tJi78fVUsAHv",
     "content_source_url": "https://curl.qcloud.com/GY8iVWat",
     "created_at": "2027-01-01T10:09:03.304Z",
     "rewritten_at": "2027-01-01T10:41:15.030Z",
@@ -573,6 +573,25 @@
         "url": "https://www.cac.gov.cn/2025-03/14/c_1743654685899683.htm"
       }
     ],
-    "note": "2027-01-01 18:37 业主说“写点儿别的”，对原 01-01 元旦出行热点稿不满意，原地换稿（draft/update，media_id 不变，未新建、未发表）。原稿为 2027-01-01-yuandan-shouji《元旦第一天，2 亿多人次在路上！……》（media_id 同上，thumb 原为 cqt2eXqR45eddw-bEStYirKIcJYuamb_qN4DSCrm0QzGlLE1XtPnwCvw7nS3Ues9）；换稿后 slug 改为 2027-01-01-ai-nanxing-zhongqing-wangxiang，新 thumb_media_id=cqt2eXqR45eddw-bEStYiqxYW1xBANjCC7Cd9rgi3f42pJ07wpK7r5ukh7OXvBZ0。选题与已写过的元旦升旗/出行/文旅/票房/天气、新规清单、国补完全不重叠，是 2027-01-01 微博热搜上的社会民生 + 老年人精神健康 + AI 生活话题。成稿：标题 39 字；摘要 90 字；作者 inig 博客；阅读原文 https://curl.qcloud.com/GY8iVWat；正文为公众号内联样式 HTML（淡雅红金：p 16px/1.85 #292524，h2 红竖线 #c81e1e，重点红字 #c81e1e，图注 12px #b45309 居中，出处说明 13px #78716c），7 个 h2 小标题（一 事情经过 / 二 医生：钟情妄想 / 三 AI 是放大器 / 四 不止一例：围猎银发族 / 五 家人怎么办 4 条建议 / 六 国家已出手：AI 内容标识 / 七 写在最后：陪伴比禁止更有效）。配图 11 张（全 HTTP 200 回读）：自制动图 1（2027-01-01-ai-wangxiang-gif-overview.gif，480×270，4 帧×1.25s 循环，走 material/add_material 保留 GIF89a 动画，草稿内为 mmbiz_gif，回读下载确认 4 帧仍在）+ 自制信息图 4（chart-story 事情经过时间线 720×1026、chart-amplifier AI 放大器机制 720×798、chart-data 银发短剧数据 720×790、chart-help 家人 4 条建议 720×858，SVG→sharp 渲染，生成脚本 .wechat-drafts/2027-01-01-ai-wangxiang-gen.mjs）+ 来源截图 5（澎湃新闻桌面版、杭州网·每日商报、光明网转上海新闻广播、新华网客户端转人民日报、中央网信办，1280×800 headless Chrome 截图，2027-01-01 18:39 前后拍摄）+ 推广图 1（沿用 2026-12-31 新年版 promo）。封面：wechat-cover-2027-01-01-ai-wangxiang.png，沿用新年红金模板底图 wechat-cover-2026-12-30-newyear-base.jpg + 官方 logo，短标题「AI 男星妄想」（7 字含空格，64px），日期 2027.01.01，900×383，266706 bytes。回读核对（draft/get 同一 media_id）：草稿箱 total_count=1 仅此篇；标题/摘要/作者/阅读原文/封面 thumb 一致；正文 13183 字符 / 21063 字节（上限 20000 字符 / 1MB）；纯文本 4491 字与 dry-run 发送稿逐字一致；11 张图全部 200 且类型/魔数与源文件一致（1 GIF89a + 10 PNG）；无 <style>/class/<pre>/<script>/<svg>/<iframe>/<link>；83 处内联 style；7 个 h2。未调用 freepublish/submit（订阅号无发布接口权限，历史返回 48001），需业主在公众号后台草稿箱手动点「发布」。"
+    "note": "2027-01-01 18:37 业主说“写点儿别的”，对原 01-01 元旦出行热点稿不满意，原地换稿（draft/update，media_id 不变，未新建、未发表）。原稿为 2027-01-01-yuandan-shouji《元旦第一天，2 亿多人次在路上！……》（media_id 同上，thumb 原为 cqt2eXqR45eddw-bEStYirKIcJYuamb_qN4DSCrm0QzGlLE1XtPnwCvw7nS3Ues9）；换稿后 slug 改为 2027-01-01-ai-nanxing-zhongqing-wangxiang。选题与已写过的元旦升旗/出行/文旅/票房/天气、新规清单、国补完全不重叠，是 2027-01-01 微博热搜上的社会民生 + 老年人精神健康 + AI 生活话题。成稿：标题 39 字；摘要 90 字；作者 inig 博客；阅读原文 https://curl.qcloud.com/GY8iVWat；正文为公众号内联样式 HTML（淡雅红金：p 16px/1.85 #292524，h2 红竖线 #c81e1e，重点红字 #c81e1e，图注 12px #b45309 居中，出处说明 13px #78716c），7 个 h2 小标题（一 事情经过 / 二 医生：钟情妄想 / 三 AI 是放大器 / 四 不止一例：围猎银发族 / 五 家人怎么办 4 条建议 / 六 国家已出手：AI 内容标识 / 七 写在最后：陪伴比禁止更有效）。【2027-01-01 18:45 第二次更新】业主说“去掉动图，可以让生图助手出两张”：撤下自制动图 2027-01-01-ai-wangxiang-gif-overview.gif 及其图注（草稿正文已无 GIF、无 mmbiz_gif），改为插入生图助手交付的两张 1280×720 静态插画——illus-01-laoren.jpg 放在导语之后、「一、事情经过」之前（原动图位置）；illus-02-peiban.jpg 放在「七、写在最后」陈溪例子之后、末段之前；两图各配一行图注并注明“AI 生成插画、人物为虚构”。出处说明同步改为“两张插画由生图助手生成（AI 生成插画，人物为虚构，仅作示意），四张信息图为 inig 博客自制，五张截图分别来自……”。标题、摘要、封面图、其余正文文字均未变。当前配图 12 张（全 HTTP 200 回读）：生图助手插画 2（JPEG 1280×720，回读草稿内为 640 宽 image/jpeg）+ 自制信息图 4（chart-story 事情经过时间线 720×1026、chart-amplifier AI 放大器机制 720×798、chart-data 银发短剧数据 720×790、chart-help 家人 4 条建议 720×858，SVG→sharp 渲染，生成脚本 .wechat-drafts/2027-01-01-ai-wangxiang-gen.mjs）+ 来源截图 5（澎湃新闻桌面版、杭州网·每日商报、光明网转上海新闻广播、新华网客户端转人民日报、中央网信办，1280×800 headless Chrome 截图）+ 推广图 1（沿用 2026-12-31 新年版 promo）。封面：wechat-cover-2027-01-01-ai-wangxiang.png，沿用新年红金模板底图 wechat-cover-2026-12-30-newyear-base.jpg + 官方 logo，短标题「AI 男星妄想」（7 字含空格，64px），日期 2027.01.01，900×383；本次 draft/update 重新上传同一封面文件，thumb_media_id 换为 cqt2eXqR45eddw-bEStYinIgjeyVoy22ND5IIXE-Rnt-ngiS8k61tJi78fVUsAHv（封面图片本身未变）。回读核对（draft/get 同一 media_id，2027-01-01 18:47 前后）：草稿箱 total_count=1 仅此篇；标题/摘要/作者/阅读原文/封面 thumb 与记录一致；正文 13636 字符 / 21651 字节（上限 20000 字符 / 1MB）；纯文本 4576 字与 dry-run 发送稿逐字一致；12 张图全部 200 且类型/魔数正确（2 JPEG + 10 PNG，无 GIF）；两张插画位于预期位置（第一张在导语后、h2 一之前；第二张在陈溪段后、末段前）；无 <style>/class/<pre>/<script>/<svg>/<iframe>/<link>；85 处内联 style；7 个 h2。未调用 freepublish/submit（订阅号无发布接口权限，历史返回 48001），需业主在公众号后台草稿箱手动点「发布」。",
+    "illustrated_at": "2027-01-01T10:46:21.200Z",
+    "previous_thumb_media_id": "cqt2eXqR45eddw-bEStYiqxYW1xBANjCC7Cd9rgi3f42pJ07wpK7r5ukh7OXvBZ0",
+    "thumb_note": "封面图片文件未变（wechat-cover-2027-01-01-ai-wangxiang.png），draft/update 重新上传同一文件后 thumb_media_id 由 cqt2eXqR45eddw-bEStYiqxYW1xBANjCC7Cd9rgi3f42pJ07wpK7r5ukh7OXvBZ0 换为 cqt2eXqR45eddw-bEStYinIgjeyVoy22ND5IIXE-Rnt-ngiS8k61tJi78fVUsAHv。",
+    "illustrations": [
+      {
+        "file": "2027-01-01-ai-wangxiang-illus-01-laoren.jpg",
+        "source": "生图助手（bot 2a748385-3e8d-4410-a06a-a2dcdb30fc8d）2027-01-01 18:45 交付，原文件 01_laorenmi_ai_duanju_1280x720.jpg，185 KB，1280×720，暖色写实插画风，无文字/水印",
+        "description": "夜晚客厅，白发老奶奶坐在沙发上捧着手机微笑，屏幕里是一位虚构的古装仙侠男星",
+        "position": "正文开头导语之后、「一、事情经过」之前，替换原自制动图的位置",
+        "caption": "AI 生成插画：老人捧着手机，屏幕里是虚构的古装男星（人物为虚构，仅作示意）｜ inig 博客生图助手生成"
+      },
+      {
+        "file": "2027-01-01-ai-wangxiang-illus-02-peiban.jpg",
+        "source": "生图助手（bot 2a748385-3e8d-4410-a06a-a2dcdb30fc8d）2027-01-01 18:45 交付，原文件 02_peiban_douzhi_1280x720.jpg，191 KB，1280×720，暖色写实插画风，无文字/水印",
+        "description": "白天客厅，女儿握着老母亲的手、拿着手机与她对视而笑，茶几上有热茶和水果",
+        "position": "「七、写在最后：陪伴比禁止更有效」一节内，陈溪与父亲约定视频聊天的例子之后、末段之前",
+        "caption": "AI 生成插画：女儿握着母亲的手陪她聊天（人物为虚构，仅作示意）｜ inig 博客生图助手生成"
+      }
+    ]
   }
 ]
