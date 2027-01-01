@@ -1,0 +1,214 @@
+---
+title: "从零写一个 MCP Server：工具、资源与提示模板的完整实现步骤"
+date: "2027-01-01"
+updated: "2027-01-01"
+tags: ["MCP", "AI Agent", "教程", "TypeScript"]
+summary: "想让 AI 助手真正调用你的业务系统，最直接的方式是写一个 MCP Server。本文用一个 TypeScript 示例，从初始化项目、注册工具、返回结构化结果，到添加资源与提示模板、接入客户端实测，一步步走完最小可用实现。"
+tldr:
+  - "MCP Server 通过 JSON-RPC 向客户端暴露三类能力：工具（Tools）、资源（Resources）和提示模板（Prompts），日常最常用的是工具。"
+  - "用官方 TypeScript SDK 的 McpServer 与 zod 定义参数，几十行代码就能跑起一个 stdio 模式的本地 Server。"
+  - "stdio 模式下标准输出是协议通道，任何日志都必须写到标准错误，否则会直接破坏通信。"
+  - "先用 MCP Inspector 或任意支持 MCP 的客户端实测成功，再考虑部署为远程的 Streamable HTTP 服务。"
+faq:
+  - q: "写一个 MCP Server 需要准备什么环境？"
+    a: "一个 Node.js 运行环境、TypeScript 工具链和官方 SDK @modelcontextprotocol/sdk，再配合 zod 做参数校验即可；调试时可以借助 MCP Inspector，不依赖任何特定的大模型客户端。"
+  - q: "为什么我的 MCP Server 一连上就断，或者客户端解析报错？"
+    a: "stdio 模式下标准输出被用来传输 JSON-RPC 消息，如果代码里用普通打印往标准输出写日志，就会污染协议流。把所有日志改写到标准错误输出后通常就能解决。"
+  - q: "MCP 的工具、资源和提示模板分别适合什么场景？"
+    a: "工具用于执行动作或查询，由模型决定何时调用；资源用于向用户或模型提供只读的上下文数据，比如文档和配置；提示模板则是预先写好的可复用提示词，供用户主动选取。"
+  - q: "本地 stdio 的 MCP Server 怎么给远程客户端用？"
+    a: "需要改用 SDK 提供的 Streamable HTTP 传输方式，把 Server 挂到 HTTP 服务的某个路径上，再在客户端里配置对应的地址；同时要补上认证与访问控制。"
+  - q: "MCP Server 返回错误时应该怎么处理？"
+    a: "对预期内的业务错误，返回带有说明文字的结果并把 isError 标记为 true，让模型能读懂原因并决定下一步；只有协议级或未预期的异常才让它作为错误抛出。"
+howto:
+  - name: "初始化项目并安装 SDK"
+    text: "新建 Node.js 项目，安装 @modelcontextprotocol/sdk、zod 以及 TypeScript 相关依赖，并在 package.json 中开启 ES 模块。"
+  - name: "注册第一个工具"
+    text: "用 McpServer 实例的 registerTool 方法定义工具名称、描述和 zod 参数结构，在处理函数里实现具体逻辑并返回文本内容。"
+  - name: "把日志写到标准错误"
+    text: "stdio 模式下标准输出是协议通道，所有调试与运行日志都改用 console.error 或写入标准错误。"
+  - name: "补充资源与提示模板"
+    text: "按需用 registerResource 暴露只读数据，用 registerPrompt 提供可复用的提示模板。"
+  - name: "用检查器与客户端实测"
+    text: "通过 MCP Inspector 或支持 MCP 的客户端连接 Server，逐个调用工具核对输入输出与错误路径。"
+type: "tutorial"
+---
+
+# 从零写一个 MCP Server：工具、资源与提示模板的完整实现步骤
+
+## 先说结论
+
+想让 AI 助手调用你自己的系统——查订单、读文档、发通知——最直接的方式是写一个 MCP Server。它不难，核心工作只有三件：
+
+- **选对要暴露的能力**：工具（Tools）、资源（Resources）、提示模板（Prompts）三类，日常最常用的是工具。
+- **用官方 SDK 定义清楚**：`McpServer` 加 zod 参数校验，几十行代码就能跑起一个 stdio 模式的本地 Server。
+- **别踩输出通道的坑**：stdio 模式下标准输出走的是协议消息，日志一律写到标准错误。
+
+下面用一个“待办事项”示例，从零走完最小可用实现。
+
+---
+
+## MCP Server 的三类能力分别是什么？
+
+MCP 协议把 Server 能提供的东西分成三类，职责不同：
+
+| 能力 | 由谁发起 | 典型用途 | 是否有副作用 |
+| --- | --- | --- | --- |
+| 工具 Tools | 模型决定调用 | 查询数据、执行操作、调用外部 API | 可以有 |
+| 资源 Resources | 客户端或用户读取 | 提供只读上下文，如文档、配置、表结构 | 无 |
+| 提示模板 Prompts | 用户主动选择 | 预置可复用的提示词 | 无 |
+
+多数业务场景先做好工具就够了；资源适合“让模型随时读到某份资料”，提示模板适合“给团队沉淀标准提问方式”。工具怎么设计得更易用，可以对照 [MCP 工具设计实战](/posts/2026-12-16-designing-mcp-tools-for-llms) 里的原则。
+
+---
+
+## 动手前需要准备什么环境？
+
+只需要：
+
+- Node.js 运行环境；
+- 官方 SDK `@modelcontextprotocol/sdk`，以及参数校验库 `zod`；
+- TypeScript 与一个能直接运行 TS 的工具（如 `tsx`），方便开发调试；
+- 一个调试客户端，MCP Inspector 即可，不必依赖特定大模型产品。
+
+初始化项目：
+
+```bash
+mkdir todo-mcp && cd todo-mcp
+npm init -y
+npm pkg set type=module
+npm install @modelcontextprotocol/sdk zod
+npm install -D typescript tsx @types/node
+```
+
+---
+
+## 怎么用 SDK 写出第一个工具？
+
+核心代码只有三段：创建 Server、注册工具、接入传输层。
+
+```ts
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { z } from "zod";
+
+const server = new McpServer({ name: "todo-mcp", version: "1.0.0" });
+
+server.registerTool(
+  "add_todo",
+  {
+    title: "添加待办",
+    description: "新增一条待办事项。用户说“记一下”“加到待办”时使用。",
+    inputSchema: {
+      title: z.string().min(1).describe("待办内容"),
+      due: z.string().optional().describe("截止日期，YYYY-MM-DD"),
+    },
+  },
+  async ({ title, due }) => {
+    // 这里替换成你真实的存储逻辑
+    return {
+      content: [{ type: "text", text: `已添加：${title}${due ? `（截止 ${due}）` : ""}` }],
+    };
+  }
+);
+
+const transport = new StdioServerTransport();
+await server.connect(transport);
+console.error("todo-mcp 已启动");
+```
+
+几个要点：
+
+- **描述要说清“什么时候用”**，模型据此判断是否调用，而不只是重复工具名。
+- **参数用 zod 约束并加 `describe`**，能显著降低模型填错参数的概率。
+- **返回值给摘要**，比如“已添加：写周报（截止 2027-01-05）”，而不是整段数据结构转储。
+- **日志用 `console.error`**：stdio 模式下 `console.log` 会写进协议流，导致客户端解析失败。这是新手最常遇到的问题。
+
+---
+
+## 资源与提示模板怎么加？
+
+如果希望客户端能直接读取某些只读数据，可以用 `registerResource` 暴露；如果想把常用提问方式固化下来，用 `registerPrompt`：
+
+```ts
+server.registerResource(
+  "todo-list",
+  "todo://list",
+  { title: "待办清单", description: "当前全部待办事项", mimeType: "application/json" },
+  async (uri) => ({
+    contents: [{ uri: uri.href, text: JSON.stringify([{ title: "写周报", due: "2027-01-05" }]) }],
+  })
+);
+
+server.registerPrompt(
+  "weekly_review",
+  { title: "周回顾", description: "根据待办完成情况生成周回顾", argsSchema: { week: z.string() } },
+  ({ week }) => ({
+    messages: [{
+      role: "user",
+      content: { type: "text", text: `请根据第 ${week} 周的待办完成情况，帮我写一份周回顾。` },
+    }],
+  })
+);
+```
+
+资源适合放“需要被反复引用的事实”，提示模板适合放“团队约定的提问方式”，两者都不需要模型自行决定调用时机。
+
+---
+
+## 错误处理和远程部署怎么考虑？
+
+**错误处理**分两类：
+
+- 预期内的业务错误（找不到记录、参数不合法），返回带说明的文本结果，并把 `isError` 设为 `true`，让模型读懂原因；
+- 协议级或程序异常，交给 SDK 抛错处理即可。
+
+**远程部署**时，本地 stdio 方式不再适用，需要把传输层换成 SDK 里的 Streamable HTTP：在 HTTP 服务的某个路径上创建对应的传输对象，把 Server 接上去，再在客户端配置该地址。远程服务涉及回调外部系统、写操作时，务必加上认证、访问控制和操作确认，相关风险可参考 [提示注入防御实战](/posts/2026-12-21-defending-llm-apps-against-prompt-injection)。更多 MCP 相关文章见 [MCP 与工具专题](/topics/mcp-tools)。
+
+---
+
+## 五步完成一个可用的 MCP Server
+
+### 第一步：初始化项目并安装 SDK
+
+新建 Node.js 项目，安装 `@modelcontextprotocol/sdk`、zod 以及 TypeScript 相关依赖，并在 `package.json` 中开启 ES 模块。
+
+### 第二步：注册第一个工具
+
+用 `McpServer` 实例的 `registerTool` 方法定义工具名称、描述和 zod 参数结构，在处理函数里实现具体逻辑并返回文本内容。
+
+### 第三步：把日志写到标准错误
+
+stdio 模式下标准输出是协议通道，所有调试与运行日志都改用 `console.error` 或写入标准错误。
+
+### 第四步：补充资源与提示模板
+
+按需用 `registerResource` 暴露只读数据，用 `registerPrompt` 提供可复用的提示模板。
+
+### 第五步：用检查器与客户端实测
+
+通过 MCP Inspector 或支持 MCP 的客户端连接 Server，逐个调用工具核对输入输出与错误路径，重点确认：正常参数返回是否符合预期、缺参数时是否正确报错、日志没有污染标准输出。
+
+---
+
+## 常见问题
+
+### 写一个 MCP Server 需要准备什么环境？
+
+一个 Node.js 运行环境、TypeScript 工具链和官方 SDK @modelcontextprotocol/sdk，再配合 zod 做参数校验即可；调试时可以借助 MCP Inspector，不依赖任何特定的大模型客户端。
+
+### 为什么我的 MCP Server 一连上就断，或者客户端解析报错？
+
+stdio 模式下标准输出被用来传输 JSON-RPC 消息，如果代码里用普通打印往标准输出写日志，就会污染协议流。把所有日志改写到标准错误输出后通常就能解决。
+
+### MCP 的工具、资源和提示模板分别适合什么场景？
+
+工具用于执行动作或查询，由模型决定何时调用；资源用于向用户或模型提供只读的上下文数据，比如文档和配置；提示模板则是预先写好的可复用提示词，供用户主动选取。
+
+### 本地 stdio 的 MCP Server 怎么给远程客户端用？
+
+需要改用 SDK 提供的 Streamable HTTP 传输方式，把 Server 挂到 HTTP 服务的某个路径上，再在客户端里配置对应的地址；同时要补上认证与访问控制。
+
+### MCP Server 返回错误时应该怎么处理？
+
+对预期内的业务错误，返回带有说明文字的结果并把 isError 标记为 true，让模型能读懂原因并决定下一步；只有协议级或未预期的异常才让它作为错误抛出。
