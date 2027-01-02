@@ -609,11 +609,11 @@
     "title": "2027首个“生娃红包”来了！无痛分娩全国可报销，生娃到底能省多少钱？",
     "url": "https://blog.inig.ai/posts/2027-01-02-shengwa-hongbao-wutong-fenmian",
     "status": "draft_only",
-    "updated_at": "2027-01-02T07:59:10.200Z",
+    "updated_at": "2027-01-02T08:01:40.000Z",
     "media_id": "cqt2eXqR45eddw-bEStYivbBkoZYJnLgvBm3QNeBW94sLaoInFb_GLagX4rIrwLt",
-    "thumb_media_id": "cqt2eXqR45eddw-bEStYipH04Pdo9gwexeIqJVvukcyXLT_YW76J4adrgwSVEict",
+    "thumb_media_id": "cqt2eXqR45eddw-bEStYisNj_Bgd1_m7CS4d33KJ8Dm7D016zJc8AN3M9dKOXflx",
     "content_source_url": "https://curl.qcloud.com/GY8iVWat",
-    "created_at": "2027-01-02T07:59:10.200Z",
+    "created_at": "2027-01-02T08:01:40.698Z",
     "hot_topic": "2027-01-02 微博热搜/财经热搜话题：“2027首个生娃红包来了：无痛分娩可全国报销，生育保险扩围”。背景：2027-01-01《中华人民共和国医疗保障法》正式施行，明确职工参加生育保险（个人不缴费）、未就业配偶按国家规定享受生育医疗费用待遇、推进扩大生育保险覆盖范围；国家医保局 2027 新年献词称全国基本实现生育保险政策范围内住院分娩“无自付”，分娩镇痛、辅助生殖纳入医保报销，一年支持近 32 万新生儿，生育津贴直发个人；分娩镇痛已自 2026-08-01 青海纳入后实现全国覆盖，政府指导价集中在 600—900 元，2026 年前三季度医保结算 163.10 万人次、基金支出 11.18 亿元。选题与已发过的元旦出行/文旅/票房/天气、新规清单、国补、AI 精神病热点不重叠，属社会民生 + 生育友好 + 健康科普，贴近生活、实用。",
     "sources": [
       {
@@ -671,7 +671,7 @@
         "url": "https://www.gov.cn/zhengce/202609/content_7080253.htm"
       }
     ],
-    "thumb_note": "封面 wechat-cover-2027-01-02-shengwa-hongbao.png（新年红金模板，底图 scripts/assets/wechat-cover-newyear-base.jpg + 官方 logo，短标题「生娃红包来了」6 字 64px，日期 2027.01.02，900×383），draft/add 时随稿一次上传，thumb_media_id=cqt2eXqR45eddw-bEStYipH04Pdo9gwexeIqJVvukcyXLT_YW76J4adrgwSVEict；未自动生成默认封面、未做 draft/update。",
+    "thumb_note": "封面 wechat-cover-2027-01-02-shengwa-hongbao.png（新年红金模板，底图 scripts/assets/wechat-cover-newyear-base.jpg + 官方 logo，短标题「生娃红包来了」6 字 64px，日期 2027.01.02，900×383），draft/add 时随稿一次上传，thumb_media_id=cqt2eXqR45eddw-bEStYipH04Pdo9gwexeIqJVvukcyXLT_YW76J4adrgwSVEict；未自动生成默认封面、未做 draft/update。2027-01-02 16:01 加入关注引导时走 --update 重新上传同一封面文件，thumb_media_id 换为 cqt2eXqR45eddw-bEStYisNj_Bgd1_m7CS4d33KJ8Dm7D016zJc8AN3M9dKOXflx（封面图片本身未变，media_id 不变）。",
     "illustrations": [
       {
         "file": "2027-01-02-shengwa-illus-01-wutong.jpg",
@@ -689,6 +689,13 @@
       }
     ],
     "illustrated_at": "2027-01-02T07:58:00.000Z",
-    "note": "2027-01-02 15:55 业主通过 inig-super 派工“更新一篇公众号”：写今天（2027-01-02）新一篇公众号文章并建进草稿箱，不动 01-01 旧草稿。选题：当天热搜「2027首个“生娃红包”来了：无痛分娩全国可报销，生育保险扩围」，确定后再写稿。稿源 MDX 在 .wechat-drafts/2027-01-02-shengwa-hongbao-wutong-fenmian.mdx（仓库未提交 .wechat-drafts 的惯例同前）。成稿：标题 35 字；摘要 104 字（上限 120）；作者 inig 博客；阅读原文 https://curl.qcloud.com/GY8iVWat；正文公众号内联样式 HTML（延续淡雅红金：p 16px/1.85 #292524，h2 红竖线 #c81e1e，重点红字 #c81e1e / 黑字 #111，图注 12px #b45309 居中，出处说明 13px #78716c），7 个 h2（一 这个“生娃红包”到底是什么 / 二 无痛分娩：从“自费选项”到全国可报销 / 三 生娃还能省哪些钱？一张清单看懂 / 四 无痛分娩安全吗？四个常见疑问一次说清 / 五 从试点到全国覆盖，这条路走了 8 年多 / 六 准备生娃的家庭，可以提前做这几件事 / 七 写在最后）。配图 12 张（全部 HTTP 200 回读）：生图助手插画 2（JPEG 1280×720，draft 回读为 640 宽 mmbiz_jpg）+ 自制信息图 3（chart-money 生娃能省哪些钱清单 720×1183、chart-faq 无痛分娩四个疑问 720×966、chart-timeline 无痛分娩进医保时间线 720×1297，SVG→sharp，生成脚本 .wechat-drafts/2027-01-02-shengwa-gen.mjs）+ 来源截图 6（1280×800 headless Chrome：正义网转北京日报·医保法今起施行、第一财经·2027首个生娃红包、国家医保局·分娩镇痛全面纳入医保 2026-12-18、新华网 2026-12-19、科普中国 2026-12-08、中国政府网·全面推进分娩镇痛工作的通知 2025-05-19）+ 推广图 1（沿用 2026-12-31 新年版 promo，复制为 2027-01-02-shengwa-promo.png）。封面：wechat-cover-2027-01-02-shengwa-hongbao.png（新年红金模板底图 + 官方 logo，短标题「生娃红包来了」，日期 2027.01.02，900×383），draft/add 时一次上传。dry-run 校验：HTML 12252 字符 / 19.1 KB，内联 style 81 处，无 <style>/class/<pre>/<script>/<svg>/<iframe>/<link>，无占位符残留；纯文本 4223 字与稿源逐字一致。draft/add 新建成功，未触碰草稿箱中另一篇 01-01 旧草稿（回读 draft/count total_count=2，旧稿 update_time 仍为 2027-01-01）。回读核对（draft/get 新 media_id，2027-01-02 16:02 前后）：标题 35 字、摘要 104 字、作者 inig 博客、阅读原文、封面 thumb 与记录一致；正文 13141 字符 / 20460 字节（上限 20000 字符 / 1MB）；纯文本 4223 字与 dry-run 发送稿逐字一致；12 张配图按稿源顺序排列且全部 HTTP 200、类型/魔数正确（2 JPEG + 10 PNG，无 GIF）；插画位置：第 1 张在导语后、h2 一之前，第 2 张在 h2 七首段后、末段前；无 <style>/class/<pre>/<script>/<svg>/<iframe>/<link>；81 处内联 style；7 个 h2。按要求未调用 freepublish/submit（订阅号无发布接口权限，历史返回 48001），status=draft_only，无 publish_id；需业主在公众号后台草稿箱手动点「发布」。"
+    "note": "2027-01-02 15:55 业主通过 inig-super 派工“更新一篇公众号”：写今天（2027-01-02）新一篇公众号文章并建进草稿箱，不动 01-01 旧草稿。选题：当天热搜「2027首个“生娃红包”来了：无痛分娩全国可报销，生育保险扩围」，确定后再写稿。稿源 MDX 在 .wechat-drafts/2027-01-02-shengwa-hongbao-wutong-fenmian.mdx（仓库未提交 .wechat-drafts 的惯例同前）。成稿：标题 35 字；摘要 104 字（上限 120）；作者 inig 博客；阅读原文 https://curl.qcloud.com/GY8iVWat；正文公众号内联样式 HTML（延续淡雅红金：p 16px/1.85 #292524，h2 红竖线 #c81e1e，重点红字 #c81e1e / 黑字 #111，图注 12px #b45309 居中，出处说明 13px #78716c），7 个 h2（一 这个“生娃红包”到底是什么 / 二 无痛分娩：从“自费选项”到全国可报销 / 三 生娃还能省哪些钱？一张清单看懂 / 四 无痛分娩安全吗？四个常见疑问一次说清 / 五 从试点到全国覆盖，这条路走了 8 年多 / 六 准备生娃的家庭，可以提前做这几件事 / 七 写在最后）。配图 12 张（全部 HTTP 200 回读）：生图助手插画 2（JPEG 1280×720，draft 回读为 640 宽 mmbiz_jpg）+ 自制信息图 3（chart-money 生娃能省哪些钱清单 720×1183、chart-faq 无痛分娩四个疑问 720×966、chart-timeline 无痛分娩进医保时间线 720×1297，SVG→sharp，生成脚本 .wechat-drafts/2027-01-02-shengwa-gen.mjs）+ 来源截图 6（1280×800 headless Chrome：正义网转北京日报·医保法今起施行、第一财经·2027首个生娃红包、国家医保局·分娩镇痛全面纳入医保 2026-12-18、新华网 2026-12-19、科普中国 2026-12-08、中国政府网·全面推进分娩镇痛工作的通知 2025-05-19）+ 推广图 1（沿用 2026-12-31 新年版 promo，复制为 2027-01-02-shengwa-promo.png）。封面：wechat-cover-2027-01-02-shengwa-hongbao.png（新年红金模板底图 + 官方 logo，短标题「生娃红包来了」，日期 2027.01.02，900×383），draft/add 时一次上传。dry-run 校验：HTML 12252 字符 / 19.1 KB，内联 style 81 处，无 <style>/class/<pre>/<script>/<svg>/<iframe>/<link>，无占位符残留；纯文本 4223 字与稿源逐字一致。draft/add 新建成功，未触碰草稿箱中另一篇 01-01 旧草稿（回读 draft/count total_count=2，旧稿 update_time 仍为 2027-01-01）。回读核对（draft/get 新 media_id，2027-01-02 16:02 前后）：标题 35 字、摘要 104 字、作者 inig 博客、阅读原文、封面 thumb 与记录一致；正文 13141 字符 / 20460 字节（上限 20000 字符 / 1MB）；纯文本 4223 字与 dry-run 发送稿逐字一致；12 张配图按稿源顺序排列且全部 HTTP 200、类型/魔数正确（2 JPEG + 10 PNG，无 GIF）；插画位置：第 1 张在导语后、h2 一之前，第 2 张在 h2 七首段后、末段前；无 <style>/class/<pre>/<script>/<svg>/<iframe>/<link>；81 处内联 style；7 个 h2。按要求未调用 freepublish/submit（订阅号无发布接口权限，历史返回 48001），status=draft_only，无 publish_id；需业主在公众号后台草稿箱手动点「发布」。 【2027-01-02 16:01 加入关注引导】业主反馈“内容可以 想加点关注引导”。在原稿 .wechat-drafts/2027-01-02-shengwa-hongbao-wutong-fenmian.mdx 正文新增两处内联样式段落：①文首导语第 3 段之后、第 1 张插画之前（浅橙底 #fff7ed + 左侧金色竖线 #f59e0b）：点标题下方蓝字「关注」我们，再设为星标，医保、生育、民生实用解读不错过。②「七、写在最后」末段之后、出处说明之前（浅红底 #fef2f2 卡片）：觉得有用，就点个「赞」和「在看」，转发给身边备孕、带娃的朋友。关注我们，医保、生育、民生政策，帮你读懂、用上。标题/摘要/作者/阅读原文/封面文件/12 张配图均未改动。dry-run：HTML 12720 字符 / 19.7 KB，内联 style 84 处，无 <style>/class/<pre>/<script>/<svg>/<iframe>/<link>，纯文本 4314 字与稿源逐字一致（原 4223 字 + 新增引导 91 字）。走 publish-to-wechat.js --update --draft-only 原地更新（未新建、未试探 freepublish），media_id 保持 cqt2eXqR45eddw-bEStYivbBkoZYJnLgvBm3QNeBW94sLaoInFb_GLagX4rIrwLt 不变，thumb 因同一封面重新上传换为 cqt2eXqR45eddw-bEStYisNj_Bgd1_m7CS4d33KJ8Dm7D016zJc8AN3M9dKOXflx。回读核对（draft/count、draft/batchget、draft/get，2027-01-02 16:04 前后）：草稿箱仍 total_count=2（本篇 + 01-01 旧稿，旧稿 update_time 仍为 2027-01-01 未动）；标题 35 字、摘要 104 字、作者、阅读原文、封面 thumb 与记录一致；正文 13604 字符 / 21105 字节（上限 20000 字符 / 1MB）；纯文本 4314 字与 v2 发送稿逐字一致；两处关注引导位于预期位置（文首导语后/第一张图前；末段后/出处说明前）；12 张配图重新上传后全部 HTTP 200、类型正确（2 JPEG + 10 PNG）；84 处内联 style、7 个 h2、无违规标签。status 仍为 draft_only。",
+    "follow_guide": {
+      "added_at": "2027-01-02T08:01:40.000Z",
+      "request": "业主反馈“内容可以 想加点关注引导”，原地 draft/update，media_id 不变，配图/封面/标题/摘要未动",
+      "top": "导语第 3 段之后、第 1 张插画之前，浅橙底左侧金色竖线提示条：点标题下方蓝字「关注」我们，再设为星标，医保、生育、民生实用解读不错过。",
+      "end": "「七、写在最后」末段之后、出处说明之前，浅红底卡片：觉得有用，就点个「赞」和「在看」，转发给身边备孕、带娃的朋友。关注我们，医保、生育、民生政策，帮你读懂、用上。"
+    },
+    "previous_thumb_media_id": "cqt2eXqR45eddw-bEStYipH04Pdo9gwexeIqJVvukcyXLT_YW76J4adrgwSVEict"
   }
 ]
